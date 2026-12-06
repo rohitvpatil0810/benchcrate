@@ -130,12 +130,19 @@ export function Select({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
 }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  const textOf = (node: ReactNode): string =>
+    typeof node === "string" || typeof node === "number"
+      ? String(node)
+      : Array.isArray(node)
+        ? node.map(textOf).join("")
+        : isValidElement(node)
+          ? textOf((node.props as { children?: ReactNode }).children)
+          : "";
   const options: SelectOption[] = [];
   Children.forEach(children, (child) => {
     if (isValidElement(child) && child.type === "option") {
       const p = child.props as { value?: string; disabled?: boolean; children?: ReactNode };
-      const label =
-        typeof p.children === "string" || typeof p.children === "number" ? String(p.children) : "";
+      const label = textOf(p.children);
       options.push({ value: p.value ?? label, label, disabled: Boolean(p.disabled) });
     }
   });
