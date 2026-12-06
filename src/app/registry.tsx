@@ -12,6 +12,7 @@ import {
   Clock,
   Table,
   Code,
+  Database,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -27,6 +28,7 @@ import { DataStudio } from "@/features/data-studio/components/DataStudio";
 import { CronBuilder } from "@/features/cron-builder/components/CronBuilder";
 import { CsvStudio } from "@/features/csv-studio/components/CsvStudio";
 import { CodeConverter } from "@/features/code-converter/components/CodeConverter";
+import { SqlStudio } from "@/features/sql-studio/components/SqlStudio";
 
 export type ModuleId =
   | "home"
@@ -41,7 +43,8 @@ export type ModuleId =
   | "data-studio"
   | "cron-builder"
   | "csv-studio"
-  | "code-converter";
+  | "code-converter"
+  | "sql-studio";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -136,6 +139,13 @@ export const MODULES: ModuleMeta[] = [
     icon: Code,
     keywords: "json to code typescript java go python model class interface struct",
   },
+  {
+    id: "sql-studio",
+    title: "SQL Studio",
+    description: "Format, minify and check SQL for common dialects.",
+    icon: Database,
+    keywords: "sql format query postgresql mysql sqlite beautify",
+  },
 ];
 
 /** Replaced per-feature as each unit lands; placeholder keeps shell honest meanwhile. */
@@ -152,6 +162,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "cron-builder": CronBuilder,
   "csv-studio": CsvStudio,
   "code-converter": CodeConverter,
+  "sql-studio": SqlStudio,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
