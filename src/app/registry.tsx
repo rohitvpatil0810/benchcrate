@@ -13,6 +13,7 @@ import {
   Table,
   Code,
   Database,
+  Timer,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -27,6 +28,7 @@ import { ApiWorkbench } from "@/features/api-workbench/components/ApiWorkbench";
 import { CronBuilder } from "@/features/cron-builder/components/CronBuilder";
 import { CsvStudio } from "@/features/csv-studio/components/CsvStudio";
 import { CodeConverter } from "@/features/code-converter/components/CodeConverter";
+import { TimeStudio } from "@/features/time-studio/components/TimeStudio";
 
 export type ModuleId =
   | "home"
@@ -42,7 +44,8 @@ export type ModuleId =
   | "cron-builder"
   | "csv-studio"
   | "code-converter"
-  | "sql-studio";
+  | "sql-studio"
+  | "time-studio";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -144,6 +147,13 @@ export const MODULES: ModuleMeta[] = [
     icon: Database,
     keywords: "sql format query postgresql mysql sqlite beautify",
   },
+  {
+    id: "time-studio",
+    title: "Time Studio",
+    description: "Timestamps, timezones, arithmetic and durations.",
+    icon: Timer,
+    keywords: "time unix timestamp epoch date timezone utc iso relative duration",
+  },
 ];
 
 /** Heavy parser/formatter libraries load only when their tool is opened. */
@@ -170,6 +180,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "csv-studio": CsvStudio,
   "code-converter": CodeConverter,
   "sql-studio": LazySqlStudio,
+  "time-studio": TimeStudio,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
