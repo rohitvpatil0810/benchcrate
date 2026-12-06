@@ -1,4 +1,4 @@
-import { memo, type ComponentType } from "react";
+import { lazy, memo, Suspense, type ComponentType } from "react";
 import {
   Braces,
   Radio,
@@ -24,11 +24,9 @@ import { RegexStudio } from "@/features/regex-studio/components/RegexStudio";
 import { TextToolkit } from "@/features/text-toolkit/components/TextToolkit";
 import { ColorLab } from "@/features/color-lab/components/ColorLab";
 import { ApiWorkbench } from "@/features/api-workbench/components/ApiWorkbench";
-import { DataStudio } from "@/features/data-studio/components/DataStudio";
 import { CronBuilder } from "@/features/cron-builder/components/CronBuilder";
 import { CsvStudio } from "@/features/csv-studio/components/CsvStudio";
 import { CodeConverter } from "@/features/code-converter/components/CodeConverter";
-import { SqlStudio } from "@/features/sql-studio/components/SqlStudio";
 
 export type ModuleId =
   | "home"
@@ -148,6 +146,15 @@ export const MODULES: ModuleMeta[] = [
   },
 ];
 
+/** Heavy parser/formatter libraries load only when their tool is opened. */
+const LazyDataStudio = lazy(() =>
+  import("@/features/data-studio/components/DataStudio").then((m) => ({ default: m.DataStudio })),
+) as unknown as ComponentType;
+const LazySqlStudio = lazy(() =>
+  import("@/features/sql-studio/components/SqlStudio").then((m) => ({ default: m.SqlStudio })),
+) as unknown as ComponentType;
+const LAZY_IDS = new Set(["data-studio", "sql-studio"]);
+
 /** Replaced per-feature as each unit lands; placeholder keeps shell honest meanwhile. */
 const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "json-studio": JsonStudio,
@@ -158,17 +165,24 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "text-toolkit": TextToolkit,
   "color-lab": ColorLab,
   "api-workbench": ApiWorkbench,
-  "data-studio": DataStudio,
+  "data-studio": LazyDataStudio,
   "cron-builder": CronBuilder,
   "csv-studio": CsvStudio,
   "code-converter": CodeConverter,
-  "sql-studio": SqlStudio,
+  "sql-studio": LazySqlStudio,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
 export const ModuleView = memo(function ModuleView({ id }: { id: ModuleMeta["id"] }) {
   const C = COMPONENTS[id];
-  if (C) return <C />;
+  if (C)
+    return LAZY_IDS.has(id) ? (
+      <Suspense fallback={<EmptyState title="Loading tool…" />}>
+        <C />
+      </Suspense>
+    ) : (
+      <C />
+    );
   const m = MODULES.find((x) => x.id === id)!;
   return <EmptyState title={`${m.title} — coming in its unit`} hint={m.description} />;
 });
