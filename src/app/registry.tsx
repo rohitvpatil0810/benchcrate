@@ -18,6 +18,7 @@ import { JwtInspector } from "@/features/jwt-inspector/components/JwtInspector";
 import { RegexStudio } from "@/features/regex-studio/components/RegexStudio";
 import { TextToolkit } from "@/features/text-toolkit/components/TextToolkit";
 import { ColorLab } from "@/features/color-lab/components/ColorLab";
+import { ApiWorkbench } from "@/features/api-workbench/components/ApiWorkbench";
 
 export type ModuleId =
   | "home"
@@ -106,6 +107,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "regex-studio": RegexStudio,
   "text-toolkit": TextToolkit,
   "color-lab": ColorLab,
+  "api-workbench": ApiWorkbench,
 };
 
 export function ModuleView({ id }: { id: ModuleMeta["id"] }) {
