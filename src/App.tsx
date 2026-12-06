@@ -185,7 +185,7 @@ function Shell() {
                 <span
                   key={id}
                   className={cx(
-                    "group flex shrink-0 items-center gap-1.5 rounded-md py-1 pl-2.5 pr-1 text-[13px]",
+                    "group flex shrink-0 items-center gap-1.5 rounded-md py-1 px-2.5 text-[13px]",
                     active === id
                       ? "bg-zinc-100 font-medium dark:bg-zinc-800"
                       : "text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900",
