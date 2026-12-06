@@ -16,6 +16,7 @@ import {
   Timer,
   Terminal,
   GitBranch,
+  ScrollText,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -33,6 +34,7 @@ import { CodeConverter } from "@/features/code-converter/components/CodeConverte
 import { TimeStudio } from "@/features/time-studio/components/TimeStudio";
 import { CurlConverter } from "@/features/curl-converter/components/CurlConverter";
 import { GitHelper } from "@/features/git-helper/components/GitHelper";
+import { LogAnalyzer } from "@/features/log-analyzer/components/LogAnalyzer";
 
 export type ModuleId =
   | "home"
@@ -51,7 +53,8 @@ export type ModuleId =
   | "sql-studio"
   | "time-studio"
   | "curl-converter"
-  | "git-helper";
+  | "git-helper"
+  | "log-analyzer";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -174,6 +177,13 @@ export const MODULES: ModuleMeta[] = [
     icon: GitBranch,
     keywords: "git gitignore commit branch semver version commands",
   },
+  {
+    id: "log-analyzer",
+    title: "Log Analyzer",
+    description: "Parse, filter and search local log files.",
+    icon: ScrollText,
+    keywords: "logs log analyzer parse filter error warn spring node json",
+  },
 ];
 
 /** Heavy parser/formatter libraries load only when their tool is opened. */
@@ -203,6 +213,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "time-studio": TimeStudio,
   "curl-converter": CurlConverter,
   "git-helper": GitHelper,
+  "log-analyzer": LogAnalyzer,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
