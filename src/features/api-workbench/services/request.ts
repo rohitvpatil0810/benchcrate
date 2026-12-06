@@ -1,7 +1,12 @@
 import type { ApiRequestDraft, ApiResponseData } from "../types/types";
-import { buildUrl, headersToRecord, substituteEnv } from "../utils/request";
-
-const BODY_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+import {
+  buildFormData,
+  buildUrl,
+  effectiveTextBody,
+  headersToRecord,
+  isMultipart,
+  methodCanHaveBody,
+} from "../utils/request";
 
 export interface SendOutcome {
   response?: ApiResponseData;
@@ -27,8 +32,14 @@ export async function sendRequest(
     };
 
   const init: RequestInit = { method: draft.method, headers: headersToRecord(draft, env) };
-  if (BODY_METHODS.has(draft.method) && draft.body.trim())
-    init.body = substituteEnv(draft.body, env);
+  if (methodCanHaveBody(draft.method)) {
+    if (isMultipart(draft)) {
+      init.body = buildFormData(draft, env);
+    } else {
+      const textBody = effectiveTextBody(draft, env);
+      if (textBody) init.body = textBody;
+    }
+  }
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

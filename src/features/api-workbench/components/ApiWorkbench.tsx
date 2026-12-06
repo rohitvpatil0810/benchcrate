@@ -23,9 +23,18 @@ import {
   type StoredRecord,
 } from "@/storage/db";
 import type { ApiRequestDraft, ApiResponseData, HttpMethod } from "../types/types";
-import { emptyRow, prettyBody, statusClass } from "../utils/request";
+import {
+  emptyFormField,
+  emptyRow,
+  isMultipart,
+  isUrlEncoded,
+  methodCanHaveBody,
+  prettyBody,
+  statusClass,
+} from "../utils/request";
 import { sendRequest } from "../services/request";
 import { KeyValueEditor } from "./KeyValueEditor";
+import { FormDataEditor } from "./FormDataEditor";
 
 const METHODS: HttpMethod[] = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"];
 type Tab = "params" | "headers" | "body" | "env";
@@ -37,6 +46,16 @@ const defaultDraft = (): ApiRequestDraft => ({
   headers: [{ ...emptyRow(), key: "Accept", value: "application/json" }],
   body: '{\n  "title": "Write Benchcrate docs"\n}',
   contentType: "application/json",
+  formFields: [emptyFormField()],
+});
+
+/** Fill defaults for drafts saved before form fields existed. */
+const normalizeDraft = (d: ApiRequestDraft): ApiRequestDraft => ({
+  ...defaultDraft(),
+  ...d,
+  params: d.params?.length ? d.params : [emptyRow()],
+  headers: d.headers?.length ? d.headers : [],
+  formFields: d.formFields?.length ? d.formFields : [emptyFormField()],
 });
 
 interface HistoryEntry extends StoredRecord {
@@ -247,30 +266,74 @@ export function ApiWorkbench() {
               )}
               {tab === "body" && (
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-medium tracking-wide text-zinc-500 uppercase">
-                      Content-Type
-                    </span>
-                    <Select
-                      aria-label="Content type"
-                      className="w-56 font-mono"
-                      value={draft.contentType}
-                      onChange={(e) => set({ contentType: e.target.value })}
+                  {!methodCanHaveBody(draft.method) && (
+                    <p
+                      role="note"
+                      className="flex items-center gap-2 rounded-md border border-amber-200 border-l-4 border-l-amber-400 bg-amber-50 px-3 py-1.5 text-xs text-amber-900 dark:border-amber-900 dark:border-l-amber-500 dark:bg-amber-950/30 dark:text-amber-100"
                     >
-                      <option>application/json</option>
-                      <option>text/plain</option>
-                      <option>application/x-www-form-urlencoded</option>
-                    </Select>
-                  </div>
-                  <TextArea
-                    monospace
-                    rows={3}
-                    className="resize-y"
-                    aria-label="Request body"
-                    value={draft.body}
-                    onChange={(e) => set({ body: e.target.value })}
-                    placeholder="Request body (ignored for GET/HEAD)"
-                  />
+                      <Info size={14} className="shrink-0" aria-hidden />
+                      {draft.method} requests can't carry a body in browsers — fetch rejects it.
+                      Your draft is kept but not sent; switch to POST, PUT or PATCH to send it.
+                    </p>
+                  )}
+                  <fieldset
+                    disabled={!methodCanHaveBody(draft.method)}
+                    className="space-y-2 disabled:opacity-50"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-medium tracking-wide text-zinc-500 uppercase">
+                        Content-Type
+                      </span>
+                      <Select
+                        aria-label="Content type"
+                        className="w-56 font-mono"
+                        value={draft.contentType}
+                        onChange={(e) => set({ contentType: e.target.value })}
+                      >
+                        <option>application/json</option>
+                        <option>multipart/form-data</option>
+                        <option>application/x-www-form-urlencoded</option>
+                        <option>text/plain</option>
+                      </Select>
+                    </div>
+                    {isMultipart(draft) ? (
+                      <FormDataEditor
+                        fields={draft.formFields}
+                        onChange={(formFields) => set({ formFields })}
+                      />
+                    ) : isUrlEncoded(draft) ? (
+                      <KeyValueEditor
+                        label="Form field"
+                        rows={draft.formFields.map((f) => ({
+                          id: f.id,
+                          key: f.key,
+                          value: f.value,
+                          enabled: true,
+                        }))}
+                        onChange={(rows) =>
+                          set({
+                            formFields: rows.map((r) => ({
+                              ...(draft.formFields.find((f) => f.id === r.id) ?? emptyFormField()),
+                              id: r.id,
+                              key: r.key,
+                              value: r.value,
+                              kind: "text" as const,
+                            })),
+                          })
+                        }
+                      />
+                    ) : (
+                      <TextArea
+                        monospace
+                        rows={3}
+                        className="resize-y"
+                        aria-label="Request body"
+                        value={draft.body}
+                        onChange={(e) => set({ body: e.target.value })}
+                        placeholder="Request body"
+                      />
+                    )}
+                  </fieldset>
                 </div>
               )}
               {tab === "env" && (
@@ -412,7 +475,7 @@ export function ApiWorkbench() {
                       type="button"
                       className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left font-mono text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800"
                       onClick={() => {
-                        if (h.draft) setDraft(h.draft);
+                        if (h.draft) setDraft(normalizeDraft(h.draft));
                         toast("Loaded request from history.");
                       }}
                     >
@@ -451,7 +514,7 @@ export function ApiWorkbench() {
                       type="button"
                       className="min-w-0 flex-1 rounded px-2 py-1.5 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800"
                       onClick={() => {
-                        if (c.draft) setDraft(c.draft);
+                        if (c.draft) setDraft(normalizeDraft(c.draft));
                       }}
                     >
                       <span className="block truncate text-[13px] font-medium">

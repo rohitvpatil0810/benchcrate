@@ -7,6 +7,16 @@ export interface KvRow {
   enabled: boolean;
 }
 
+export interface FormField {
+  id: string;
+  key: string;
+  value: string;
+  kind: "text" | "file";
+  /** Held in memory (and IndexedDB via structured clone where supported);
+   *  JSON workspace export keeps only its file name. */
+  file?: File;
+}
+
 export interface ApiRequestDraft {
   method: HttpMethod;
   url: string;
@@ -14,6 +24,8 @@ export interface ApiRequestDraft {
   headers: KvRow[];
   body: string;
   contentType: string;
+  /** Rows for multipart/form-data and application/x-www-form-urlencoded bodies. */
+  formFields: FormField[];
 }
 
 export interface ApiResponseData {
