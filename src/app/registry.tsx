@@ -8,6 +8,7 @@ import {
   Type,
   Palette,
   Lock,
+  FileCode,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -19,6 +20,7 @@ import { RegexStudio } from "@/features/regex-studio/components/RegexStudio";
 import { TextToolkit } from "@/features/text-toolkit/components/TextToolkit";
 import { ColorLab } from "@/features/color-lab/components/ColorLab";
 import { ApiWorkbench } from "@/features/api-workbench/components/ApiWorkbench";
+import { DataStudio } from "@/features/data-studio/components/DataStudio";
 
 export type ModuleId =
   | "home"
@@ -29,7 +31,8 @@ export type ModuleId =
   | "regex-studio"
   | "jwt-inspector"
   | "text-toolkit"
-  | "color-lab";
+  | "color-lab"
+  | "data-studio";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -96,6 +99,13 @@ export const MODULES: ModuleMeta[] = [
     icon: Palette,
     keywords: "color hex rgb hsl picker palette contrast wcag gradient",
   },
+  {
+    id: "data-studio",
+    title: "Data Studio",
+    description: "YAML, TOML, XML and JSON formatting and conversion.",
+    icon: FileCode,
+    keywords: "yaml toml xml json convert format validate",
+  },
 ];
 
 /** Replaced per-feature as each unit lands; placeholder keeps shell honest meanwhile. */
@@ -108,6 +118,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "text-toolkit": TextToolkit,
   "color-lab": ColorLab,
   "api-workbench": ApiWorkbench,
+  "data-studio": DataStudio,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
