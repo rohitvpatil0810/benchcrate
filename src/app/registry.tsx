@@ -10,6 +10,7 @@ import {
   Lock,
   FileCode,
   Clock,
+  Table,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -23,6 +24,7 @@ import { ColorLab } from "@/features/color-lab/components/ColorLab";
 import { ApiWorkbench } from "@/features/api-workbench/components/ApiWorkbench";
 import { DataStudio } from "@/features/data-studio/components/DataStudio";
 import { CronBuilder } from "@/features/cron-builder/components/CronBuilder";
+import { CsvStudio } from "@/features/csv-studio/components/CsvStudio";
 
 export type ModuleId =
   | "home"
@@ -35,7 +37,8 @@ export type ModuleId =
   | "text-toolkit"
   | "color-lab"
   | "data-studio"
-  | "cron-builder";
+  | "cron-builder"
+  | "csv-studio";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -116,6 +119,13 @@ export const MODULES: ModuleMeta[] = [
     icon: Clock,
     keywords: "cron schedule recurring timer jobs",
   },
+  {
+    id: "csv-studio",
+    title: "CSV Studio",
+    description: "Parse, view, filter and convert CSV data.",
+    icon: Table,
+    keywords: "csv spreadsheet table tsv excel import",
+  },
 ];
 
 /** Replaced per-feature as each unit lands; placeholder keeps shell honest meanwhile. */
@@ -130,6 +140,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "api-workbench": ApiWorkbench,
   "data-studio": DataStudio,
   "cron-builder": CronBuilder,
+  "csv-studio": CsvStudio,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
