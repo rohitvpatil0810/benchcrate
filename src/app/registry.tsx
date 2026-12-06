@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
+import { JsonStudio } from "@/features/json-studio/components/JsonStudio";
 
 export type ModuleId =
   | "home"
@@ -91,7 +92,7 @@ export const MODULES: ModuleMeta[] = [
 ];
 
 /** Replaced per-feature as each unit lands; placeholder keeps shell honest meanwhile. */
-const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {};
+const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = { "json-studio": JsonStudio };
 
 export function ModuleView({ id }: { id: ModuleMeta["id"] }) {
   const C = COMPONENTS[id];
