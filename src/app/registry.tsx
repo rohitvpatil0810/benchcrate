@@ -1,0 +1,101 @@
+import type { ComponentType } from "react";
+import {
+  Braces,
+  Radio,
+  KeyRound,
+  ShieldCheck,
+  Regex,
+  Type,
+  Palette,
+  Lock,
+  type LucideIcon,
+} from "lucide-react";
+import { EmptyState } from "@/components/common/ui";
+
+export type ModuleId =
+  | "home"
+  | "json-studio"
+  | "api-workbench"
+  | "encoding-lab"
+  | "crypto-lab"
+  | "regex-studio"
+  | "jwt-inspector"
+  | "text-toolkit"
+  | "color-lab";
+
+export interface ModuleMeta {
+  id: Exclude<ModuleId, "home">;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  keywords: string;
+}
+
+export const MODULES: ModuleMeta[] = [
+  {
+    id: "json-studio",
+    title: "JSON Studio",
+    description: "Format, validate, tree-view, diff and query JSON.",
+    icon: Braces,
+    keywords: "json format beautify minify validate diff jsonpath tree",
+  },
+  {
+    id: "api-workbench",
+    title: "API Workbench",
+    description: "HTTP requests, headers, history and collections.",
+    icon: Radio,
+    keywords: "api http request fetch rest curl headers",
+  },
+  {
+    id: "encoding-lab",
+    title: "Encoding Lab",
+    description: "Base64, URL, HTML entities, hex, binary and Unicode.",
+    icon: KeyRound,
+    keywords: "base64 url encode decode hex binary unicode html entity",
+  },
+  {
+    id: "crypto-lab",
+    title: "Crypto Lab",
+    description: "SHA hashes, HMAC, UUIDs and secure random bytes.",
+    icon: Lock,
+    keywords: "sha256 sha512 hmac hash uuid random crypto",
+  },
+  {
+    id: "regex-studio",
+    title: "Regex Studio",
+    description: "Live testing, captures, replacement and examples.",
+    icon: Regex,
+    keywords: "regex regexp pattern match replace",
+  },
+  {
+    id: "jwt-inspector",
+    title: "JWT Inspector",
+    description: "Decode header and claims; check expiry — not signature verification.",
+    icon: ShieldCheck,
+    keywords: "jwt token decode claims expiry",
+  },
+  {
+    id: "text-toolkit",
+    title: "Text Toolkit",
+    description: "Diff, sort, dedupe, case, whitespace and counts.",
+    icon: Type,
+    keywords: "text diff sort dedupe case lines words",
+  },
+  {
+    id: "color-lab",
+    title: "Color Lab",
+    description: "Convert, pick, palette, contrast and gradients.",
+    icon: Palette,
+    keywords: "color hex rgb hsl picker palette contrast wcag gradient",
+  },
+];
+
+/** Replaced per-feature as each unit lands; placeholder keeps shell honest meanwhile. */
+const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {};
+
+export function ModuleView({ id }: { id: ModuleMeta["id"] }) {
+  const C = COMPONENTS[id];
+  if (C) return <C />;
+  const m = MODULES.find((x) => x.id === id)!;
+  return <EmptyState title={`${m.title} — coming in its unit`} hint={m.description} />;
+}
