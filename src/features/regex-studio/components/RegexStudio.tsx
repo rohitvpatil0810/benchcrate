@@ -7,6 +7,7 @@ import {
   Field,
   Input,
   Panel,
+  Select,
   TextArea,
 } from "@/components/common/ui";
 import { useToast } from "@/app/toast";
@@ -127,9 +128,9 @@ export function RegexStudio() {
             </Button>
             {saved.length > 0 && (
               <>
-                <select
+                <Select
                   aria-label="Saved patterns"
-                  className="hex-select h-8 cursor-pointer rounded-md border border-zinc-300 bg-white pr-8 pl-2 text-[13px] hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-500"
+                  className="w-52"
                   defaultValue=""
                   onChange={(e) => {
                     const r = saved.find((s) => s.id === e.target.value);
@@ -145,7 +146,7 @@ export function RegexStudio() {
                       {String(s.pattern ?? "").slice(0, 40)}
                     </option>
                   ))}
-                </select>
+                </Select>
                 <Button
                   variant="danger"
                   onClick={async () => {

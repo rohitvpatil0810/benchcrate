@@ -4,8 +4,8 @@ import type {
   ReactNode,
   TextareaHTMLAttributes,
 } from "react";
-import { useEffect, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Children, isValidElement, useEffect, useId, useRef, useState } from "react";
+import { Check, ChevronDown, Copy } from "lucide-react";
 import { copyText, cx } from "@/lib/browser";
 
 const base =
@@ -107,19 +107,205 @@ export function TextArea({
   );
 }
 
-export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  // fieldCls carries w-full for Input/TextArea; for Select the caller-supplied
-  // width (w-28, w-48…) must win, so swap w-full out instead of stacking both.
-  const base = fieldCls.replace("w-full ", "");
+interface SelectOption {
+  value: string;
+  label: string;
+  disabled: boolean;
+}
+
+/**
+ * Custom dropdown (button + listbox) with the same props as a native
+ * <select>. The opened native option list cannot be styled, so this renders
+ * its own listbox: theme-aware, keyboard navigable (↑↓ ↵ Esc, type-ahead),
+ * and dependency-free. `children` must be <option> elements.
+ */
+export function Select({
+  className,
+  value: valueProp,
+  defaultValue,
+  onChange,
+  children,
+  disabled,
+  id,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+}: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  const options: SelectOption[] = [];
+  Children.forEach(children, (child) => {
+    if (isValidElement(child) && child.type === "option") {
+      const p = child.props as { value?: string; disabled?: boolean; children?: ReactNode };
+      const label =
+        typeof p.children === "string" || typeof p.children === "number" ? String(p.children) : "";
+      options.push({ value: p.value ?? label, label, disabled: Boolean(p.disabled) });
+    }
+  });
+
+  const controlled = valueProp !== undefined;
+  const [internal, setInternal] = useState<string>(String(defaultValue ?? ""));
+  const current = controlled ? String(valueProp) : internal;
+  const selected = options.find((o) => o.value === current) ?? options[0];
+
+  const [open, setOpen] = useState(false);
+  const [highlight, setHighlight] = useState(0);
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const listId = useId();
+  const triggerId = useId();
+
+  const openList = () => {
+    if (disabled) return;
+    setHighlight(
+      Math.max(
+        0,
+        options.findIndex((o) => o.value === (selected?.value ?? current)),
+      ),
+    );
+    setOpen(true);
+  };
+  const closeList = (refocus = false) => {
+    setOpen(false);
+    if (refocus) triggerRef.current?.focus();
+  };
+  const choose = (opt: SelectOption) => {
+    if (opt.disabled) return;
+    if (!controlled) setInternal(opt.value);
+    onChange?.({ target: { value: opt.value } } as unknown as React.ChangeEvent<HTMLSelectElement>);
+    closeList(true);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [open]);
+
+  const move = (dir: 1 | -1) => {
+    setHighlight((h) => {
+      let next = h;
+      for (let step = 0; step < options.length; step++) {
+        next = (next + dir + options.length) % options.length;
+        if (!options[next]?.disabled) break;
+      }
+      return next;
+    });
+  };
+
+  const isMono = className?.includes("font-mono");
+
   return (
-    <select
-      className={cx(
-        base,
-        "hex-select h-8 cursor-pointer hover:border-zinc-400 dark:hover:border-zinc-500",
-        className ?? "w-full",
+    <span ref={rootRef} className={cx("relative inline-block align-top", className ?? "w-full")}>
+      <button
+        ref={triggerRef}
+        type="button"
+        id={id ?? triggerId}
+        disabled={disabled}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => (open ? closeList() : openList())}
+        onKeyDown={(e) => {
+          if (disabled) return;
+          if (
+            !open &&
+            (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ")
+          ) {
+            e.preventDefault();
+            openList();
+          }
+        }}
+        className={cx(
+          "flex h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-zinc-300 bg-white px-2.5 text-left text-[13px] text-zinc-900 hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500",
+          isMono && "font-mono",
+        )}
+      >
+        <span className="min-w-0 flex-1 truncate">{selected?.label ?? "—"}</span>
+        <ChevronDown
+          size={14}
+          aria-hidden
+          className={cx("shrink-0 text-zinc-400 transition-transform", open && "rotate-180")}
+        />
+      </button>
+
+      {open && (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-labelledby={id ?? triggerId}
+          tabIndex={-1}
+          ref={(el) => el?.focus({ preventScroll: true })}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              move(1);
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              move(-1);
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              setHighlight(0);
+            } else if (e.key === "End") {
+              e.preventDefault();
+              setHighlight(options.length - 1);
+            } else if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              const opt = options[highlight];
+              if (opt) choose(opt);
+            } else if (e.key === "Escape") {
+              e.preventDefault();
+              closeList(true);
+            } else if (e.key === "Tab") setOpen(false);
+            else if (e.key.length === 1) {
+              const idx = options.findIndex(
+                (o, i) => i > highlight && o.label.toLowerCase().startsWith(e.key.toLowerCase()),
+              );
+              const first = options.findIndex((o) =>
+                o.label.toLowerCase().startsWith(e.key.toLowerCase()),
+              );
+              const target = idx >= 0 ? idx : first;
+              if (target >= 0) setHighlight(target);
+            }
+          }}
+          className="hex-listbox absolute top-full left-0 z-50 mt-1 max-h-56 w-full min-w-full overflow-auto rounded-md border border-zinc-300 bg-white p-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+        >
+          {options.length === 0 && (
+            <li className="px-2 py-1.5 text-[13px] text-zinc-400">No options</li>
+          )}
+          {options.map((opt, i) => (
+            <li
+              key={`${opt.value}-${i}`}
+              role="option"
+              aria-selected={opt.value === selected?.value}
+              aria-disabled={opt.disabled || undefined}
+              onMouseEnter={() => setHighlight(i)}
+              onClick={() => choose(opt)}
+              className={cx(
+                "flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-[13px]",
+                opt.disabled && "cursor-not-allowed opacity-40",
+                i === highlight && !opt.disabled
+                  ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+                  : "text-zinc-700 dark:text-zinc-300",
+                isMono && "font-mono text-xs",
+              )}
+            >
+              <Check
+                size={13}
+                aria-hidden
+                className={cx(
+                  "shrink-0",
+                  opt.value === selected?.value ? "opacity-100" : "opacity-0",
+                )}
+              />
+              <span className="min-w-0 flex-1 truncate">{opt.label}</span>
+            </li>
+          ))}
+        </ul>
       )}
-      {...props}
-    />
+    </span>
   );
 }
 
