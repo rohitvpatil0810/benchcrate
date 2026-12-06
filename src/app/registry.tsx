@@ -9,6 +9,7 @@ import {
   Palette,
   Lock,
   FileCode,
+  Clock,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -21,6 +22,7 @@ import { TextToolkit } from "@/features/text-toolkit/components/TextToolkit";
 import { ColorLab } from "@/features/color-lab/components/ColorLab";
 import { ApiWorkbench } from "@/features/api-workbench/components/ApiWorkbench";
 import { DataStudio } from "@/features/data-studio/components/DataStudio";
+import { CronBuilder } from "@/features/cron-builder/components/CronBuilder";
 
 export type ModuleId =
   | "home"
@@ -32,7 +34,8 @@ export type ModuleId =
   | "jwt-inspector"
   | "text-toolkit"
   | "color-lab"
-  | "data-studio";
+  | "data-studio"
+  | "cron-builder";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -106,6 +109,13 @@ export const MODULES: ModuleMeta[] = [
     icon: FileCode,
     keywords: "yaml toml xml json convert format validate",
   },
+  {
+    id: "cron-builder",
+    title: "Cron Builder",
+    description: "Visual cron editor, descriptions and next-run preview.",
+    icon: Clock,
+    keywords: "cron schedule recurring timer jobs",
+  },
 ];
 
 /** Replaced per-feature as each unit lands; placeholder keeps shell honest meanwhile. */
@@ -119,6 +129,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "color-lab": ColorLab,
   "api-workbench": ApiWorkbench,
   "data-studio": DataStudio,
+  "cron-builder": CronBuilder,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
