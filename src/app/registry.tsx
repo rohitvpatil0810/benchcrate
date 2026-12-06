@@ -17,6 +17,7 @@ import {
   Terminal,
   GitBranch,
   ScrollText,
+  Dices,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -35,6 +36,7 @@ import { TimeStudio } from "@/features/time-studio/components/TimeStudio";
 import { CurlConverter } from "@/features/curl-converter/components/CurlConverter";
 import { GitHelper } from "@/features/git-helper/components/GitHelper";
 import { LogAnalyzer } from "@/features/log-analyzer/components/LogAnalyzer";
+import { MockGenerator } from "@/features/mock-data/components/MockGenerator";
 
 export type ModuleId =
   | "home"
@@ -54,7 +56,8 @@ export type ModuleId =
   | "time-studio"
   | "curl-converter"
   | "git-helper"
-  | "log-analyzer";
+  | "log-analyzer"
+  | "mock-data";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -184,6 +187,13 @@ export const MODULES: ModuleMeta[] = [
     icon: ScrollText,
     keywords: "logs log analyzer parse filter error warn spring node json",
   },
+  {
+    id: "mock-data",
+    title: "Mock Data Generator",
+    description: "Seeded synthetic JSON and CSV datasets from fields or schemas.",
+    icon: Dices,
+    keywords: "mock fake data generator seed dummy test schema",
+  },
 ];
 
 /** Heavy parser/formatter libraries load only when their tool is opened. */
@@ -214,6 +224,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "curl-converter": CurlConverter,
   "git-helper": GitHelper,
   "log-analyzer": LogAnalyzer,
+  "mock-data": MockGenerator,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
