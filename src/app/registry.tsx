@@ -97,6 +97,7 @@ export const MODULES: ModuleMeta[] = [
 const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "json-studio": JsonStudio,
   "encoding-lab": EncodingLab,
+  "crypto-lab": CryptoLab,
 };
 
 export function ModuleView({ id }: { id: ModuleMeta["id"] }) {

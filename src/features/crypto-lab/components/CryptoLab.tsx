@@ -133,7 +133,7 @@ export function CryptoLab() {
                 >
                   Generate HMAC ({algo})
                 </Button>
-                <CopyButton text={hmacOut} disabled={!hmacOut} />
+                {hmacOut && <CopyButton text={hmacOut} />}
               </div>
               {hmacOut && (
                 <code className="block break-all rounded bg-zinc-50 px-2 py-1.5 font-mono text-xs dark:bg-zinc-950">
