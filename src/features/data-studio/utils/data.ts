@@ -1,5 +1,5 @@
 import { parse as parseYamlText, stringify as stringifyYamlText } from "yaml";
-import { parse as parseTomlText, stringify as stringifyTomlText } from "@iarna/toml";
+import { parse as parseTomlText, stringify as stringifyTomlText } from "smol-toml";
 
 export type DataFormat = "yaml" | "toml" | "xml" | "json";
 
@@ -16,14 +16,19 @@ export interface ParsedData {
 
 const err = (e: unknown, fallback: string): DataError => {
   if (e && typeof e === "object") {
-    const anyE = e as { message?: string; linePos?: Array<{ line: number; col: number }> };
+    const anyE = e as {
+      message?: string;
+      linePos?: Array<{ line: number; col: number }>;
+      line?: number;
+      column?: number;
+    };
     const m = anyE.linePos?.[0];
     const msg = anyE.message ?? fallback;
     const lineCol = /line (\d+).*?col(?:umn)? (\d+)/i.exec(msg);
     return {
       message: msg.split("\n")[0],
-      line: m?.line ?? (lineCol ? Number(lineCol[1]) : undefined),
-      column: m?.col ?? (lineCol ? Number(lineCol[2]) : undefined),
+      line: anyE.line ?? m?.line ?? (lineCol ? Number(lineCol[1]) : undefined),
+      column: anyE.column ?? m?.col ?? (lineCol ? Number(lineCol[2]) : undefined),
     };
   }
   return { message: e instanceof Error ? e.message : fallback };
