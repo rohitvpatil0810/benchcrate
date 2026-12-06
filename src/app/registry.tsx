@@ -13,6 +13,7 @@ import {
 import { EmptyState } from "@/components/common/ui";
 import { JsonStudio } from "@/features/json-studio/components/JsonStudio";
 import { EncodingLab } from "@/features/encoding-lab/components/EncodingLab";
+import { CryptoLab } from "@/features/crypto-lab/components/CryptoLab";
 
 export type ModuleId =
   | "home"
