@@ -11,6 +11,7 @@ import {
   FileCode,
   Clock,
   Table,
+  Code,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -25,6 +26,7 @@ import { ApiWorkbench } from "@/features/api-workbench/components/ApiWorkbench";
 import { DataStudio } from "@/features/data-studio/components/DataStudio";
 import { CronBuilder } from "@/features/cron-builder/components/CronBuilder";
 import { CsvStudio } from "@/features/csv-studio/components/CsvStudio";
+import { CodeConverter } from "@/features/code-converter/components/CodeConverter";
 
 export type ModuleId =
   | "home"
@@ -38,7 +40,8 @@ export type ModuleId =
   | "color-lab"
   | "data-studio"
   | "cron-builder"
-  | "csv-studio";
+  | "csv-studio"
+  | "code-converter";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -126,6 +129,13 @@ export const MODULES: ModuleMeta[] = [
     icon: Table,
     keywords: "csv spreadsheet table tsv excel import",
   },
+  {
+    id: "code-converter",
+    title: "Code Converter",
+    description: "Generate TypeScript, Java, Go and Python models from JSON.",
+    icon: Code,
+    keywords: "json to code typescript java go python model class interface struct",
+  },
 ];
 
 /** Replaced per-feature as each unit lands; placeholder keeps shell honest meanwhile. */
@@ -141,6 +151,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "data-studio": DataStudio,
   "cron-builder": CronBuilder,
   "csv-studio": CsvStudio,
+  "code-converter": CodeConverter,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
