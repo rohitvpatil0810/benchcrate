@@ -129,7 +129,7 @@ export function RegexStudio() {
               <>
                 <select
                   aria-label="Saved patterns"
-                  className="h-8 rounded-md border border-zinc-300 bg-white px-2 text-[13px] dark:border-zinc-700 dark:bg-zinc-900"
+                  className="hex-select h-8 cursor-pointer rounded-md border border-zinc-300 bg-white pr-8 pl-2 text-[13px] hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-500"
                   defaultValue=""
                   onChange={(e) => {
                     const r = saved.find((s) => s.id === e.target.value);

@@ -108,7 +108,19 @@ export function TextArea({
 }
 
 export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={cx(fieldCls, "h-8", className)} {...props} />;
+  // fieldCls carries w-full for Input/TextArea; for Select the caller-supplied
+  // width (w-28, w-48…) must win, so swap w-full out instead of stacking both.
+  const base = fieldCls.replace("w-full ", "");
+  return (
+    <select
+      className={cx(
+        base,
+        "hex-select h-8 cursor-pointer hover:border-zinc-400 dark:hover:border-zinc-500",
+        className ?? "w-full",
+      )}
+      {...props}
+    />
+  );
 }
 
 export function Segmented<T extends string>({
