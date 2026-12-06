@@ -3,7 +3,7 @@ import { diffLines, findReplace, lineOps, textStats } from "./text";
 
 describe("text toolkit", () => {
   it("counts words, lines and falls back sanely on empty text", () => {
-    expect(textStats("hello world\nagain.")).toMatchObject({ words: 3, lines: 2, chars: 19 });
+    expect(textStats("hello world\nagain.")).toMatchObject({ words: 3, lines: 2, chars: 18 });
     expect(textStats("").words).toBe(0);
   });
   it("diffs lines with context, additions and removals", () => {
