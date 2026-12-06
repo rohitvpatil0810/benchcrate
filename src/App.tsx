@@ -200,8 +200,9 @@ function Shell() {
               return (
                 <span
                   key={id}
+                  onClick={() => setActive(id)}
                   className={cx(
-                    "group flex shrink-0 items-center gap-1.5 rounded-md py-1 text-[13px]",
+                    "group flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md py-1 text-[13px]",
                     // Home has no close button, so it needs right padding too;
                     // closable tabs keep the tight 4px after the × button.
                     id === "home" ? "px-2.5" : "pl-2.5 pr-1",
@@ -210,24 +211,30 @@ function Shell() {
                       : "text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900",
                   )}
                 >
-                  {Icon ? (
-                    <Icon size={14} aria-hidden />
-                  ) : (
-                    <LogoMark className="h-3.5 w-3.5 shrink-0" />
-                  )}
+                  {/* Whole capsule (icon + label) is the click target — previously
+                      only the text was a button, so icon/padding clicks did nothing. */}
                   <button
                     type="button"
                     role="tab"
                     aria-selected={active === id}
                     onClick={() => setActive(id)}
+                    className="flex items-center gap-1.5"
                   >
+                    {Icon ? (
+                      <Icon size={14} aria-hidden />
+                    ) : (
+                      <LogoMark className="h-3.5 w-3.5 shrink-0" />
+                    )}
                     {label}
                   </button>
                   {id !== "home" && (
                     <button
                       type="button"
                       aria-label={`Close ${label}`}
-                      onClick={() => closeTab(id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        closeTab(id);
+                      }}
                       className="rounded p-0.5 text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100"
                     >
                       <X size={13} />
