@@ -2,14 +2,16 @@ import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { CopyButton } from "@/components/common/ui";
 import { cx } from "@/lib/browser";
-import type { JsonValue } from "../utils/json";
+/** Structural JSON value (features pass their own equivalent types). */
+export type JsonTreeValue =
+  string | number | boolean | null | JsonTreeValue[] | { [k: string]: JsonTreeValue };
 
-function scalarLabel(v: JsonValue): string {
+function scalarLabel(v: JsonTreeValue): string {
   if (v === null) return "null";
   if (typeof v === "string") return JSON.stringify(v);
   return String(v);
 }
-function scalarClass(v: JsonValue): string {
+function scalarClass(v: JsonTreeValue): string {
   if (v === null) return "text-zinc-400";
   if (typeof v === "string") return "text-emerald-700 dark:text-emerald-400";
   if (typeof v === "number") return "text-amber-700 dark:text-amber-400";
@@ -23,12 +25,12 @@ function TreeNode({
   depth,
 }: {
   name: string;
-  value: JsonValue;
+  value: JsonTreeValue;
   path: string;
   depth: number;
 }) {
   const isObj = value !== null && typeof value === "object";
-  const entries: Array<[string, JsonValue]> = isObj
+  const entries: Array<[string, JsonTreeValue]> = isObj
     ? Array.isArray(value)
       ? value.map((v, i) => [String(i), v])
       : Object.entries(value)
@@ -88,6 +90,6 @@ function TreeNode({
   );
 }
 
-export function JsonTree({ value }: { value: JsonValue }) {
+export function JsonTree({ value }: { value: JsonTreeValue }) {
   return <TreeNode name="$" value={value} path="$" depth={0} />;
 }

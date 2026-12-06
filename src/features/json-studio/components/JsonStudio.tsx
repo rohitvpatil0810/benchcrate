@@ -23,7 +23,7 @@ import {
   minifyJson,
   parseJson,
 } from "../utils/json";
-import { JsonTree } from "./JsonTree";
+import { JsonTree } from "@/components/editor/JsonTree";
 
 type Mode = "formatted" | "tree" | "diff" | "path";
 
