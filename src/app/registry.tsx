@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import { memo, type ComponentType } from "react";
 import {
   Braces,
   Radio,
@@ -110,9 +110,10 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "api-workbench": ApiWorkbench,
 };
 
-export function ModuleView({ id }: { id: ModuleMeta["id"] }) {
+/** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
+export const ModuleView = memo(function ModuleView({ id }: { id: ModuleMeta["id"] }) {
   const C = COMPONENTS[id];
   if (C) return <C />;
   const m = MODULES.find((x) => x.id === id)!;
   return <EmptyState title={`${m.title} — coming in its unit`} hint={m.description} />;
-}
+});

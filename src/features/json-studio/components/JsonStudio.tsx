@@ -76,6 +76,7 @@ export function JsonStudio() {
   const parsed2 = useMemo(() => parseJson(second), [second]);
   const indentVal = indent === "tab" ? "\t" : Number(indent);
   const formatted = parsed.value ? formatJson(parsed.value, indentVal as 2 | 4 | "\t") : "";
+  const highlighted = useMemo(() => highlightJson(formatted), [formatted]);
   const results = useMemo(
     () => (parsed.value && mode === "path" ? jsonPathQuery(parsed.value, query) : []),
     [parsed.value, query, mode],
@@ -341,7 +342,7 @@ export function JsonStudio() {
                 aria-label="Formatted JSON"
                 className="overflow-auto font-mono text-xs leading-relaxed whitespace-pre"
               >
-                {highlightJson(formatted)}
+                {highlighted}
               </pre>
             )}
           </Panel>
