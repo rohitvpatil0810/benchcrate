@@ -39,17 +39,18 @@ export function decodeJwt(token: string): DecodedJwt {
     throw new Error("Header must be a JSON object.");
   if (!payload || typeof payload !== "object" || Array.isArray(payload))
     throw new Error("Payload must be a JSON object.");
-  let signatureBytes = 0;
-  try {
-    signatureBytes = atob(
-      s
-        .replace(/-/g, "+")
-        .replace(/_/g, "/")
-        .padEnd(Math.ceil(s.length / 4) * 4, "="),
-    ).length;
-  } catch {
-    signatureBytes = 0;
-  }
+  const signatureBytes = (() => {
+    try {
+      return atob(
+        s
+          .replace(/-/g, "+")
+          .replace(/_/g, "/")
+          .padEnd(Math.ceil(s.length / 4) * 4, "="),
+      ).length;
+    } catch {
+      return 0;
+    }
+  })();
   return {
     header: header as Record<string, unknown>,
     payload: payload as Record<string, unknown>,
