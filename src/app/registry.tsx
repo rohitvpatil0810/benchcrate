@@ -14,6 +14,7 @@ import {
   Code,
   Database,
   Timer,
+  Terminal,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -29,6 +30,7 @@ import { CronBuilder } from "@/features/cron-builder/components/CronBuilder";
 import { CsvStudio } from "@/features/csv-studio/components/CsvStudio";
 import { CodeConverter } from "@/features/code-converter/components/CodeConverter";
 import { TimeStudio } from "@/features/time-studio/components/TimeStudio";
+import { CurlConverter } from "@/features/curl-converter/components/CurlConverter";
 
 export type ModuleId =
   | "home"
@@ -45,7 +47,8 @@ export type ModuleId =
   | "csv-studio"
   | "code-converter"
   | "sql-studio"
-  | "time-studio";
+  | "time-studio"
+  | "curl-converter";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -154,6 +157,13 @@ export const MODULES: ModuleMeta[] = [
     icon: Timer,
     keywords: "time unix timestamp epoch date timezone utc iso relative duration",
   },
+  {
+    id: "curl-converter",
+    title: "cURL Converter",
+    description: "Turn curl commands into Fetch, Axios, Python or Java code.",
+    icon: Terminal,
+    keywords: "curl fetch axios python java http convert request",
+  },
 ];
 
 /** Heavy parser/formatter libraries load only when their tool is opened. */
@@ -181,6 +191,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "code-converter": CodeConverter,
   "sql-studio": LazySqlStudio,
   "time-studio": TimeStudio,
+  "curl-converter": CurlConverter,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */

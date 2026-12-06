@@ -33,7 +33,7 @@ import {
   statusClass,
 } from "../utils/request";
 import { sendRequest } from "../services/request";
-import { KeyValueEditor } from "./KeyValueEditor";
+import { KeyValueEditor } from "@/components/editor/KeyValueEditor";
 import { FormDataEditor } from "./FormDataEditor";
 
 const METHODS: HttpMethod[] = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"];
