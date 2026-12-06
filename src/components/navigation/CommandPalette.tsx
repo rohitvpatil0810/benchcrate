@@ -90,7 +90,7 @@ export function CommandPalette({ open, onClose, onOpen, dark, onToggleTheme }: P
               } else if (e.key === "Escape") onClose();
             }}
             placeholder="Jump to a tool or action…"
-            className="h-11 w-full bg-transparent text-sm outline-none placeholder:text-zinc-400"
+            className="palette-search h-11 w-full bg-transparent text-sm outline-none placeholder:text-zinc-400"
             aria-label="Search tools and actions"
           />
           <kbd className="rounded border border-zinc-300 px-1.5 py-0.5 text-[10px] text-zinc-500 dark:border-zinc-700">
