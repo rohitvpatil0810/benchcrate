@@ -5,7 +5,6 @@ import {
   CopyButton,
   EmptyState,
   ErrorNotice,
-  Field,
   Input,
   Panel,
   Segmented,
@@ -229,57 +228,65 @@ export function ApiWorkbench() {
               onChange={setTab}
             />
 
-            {tab === "params" && (
-              <KeyValueEditor
-                label="Query parameter"
-                rows={draft.params}
-                onChange={(params) => set({ params })}
-              />
-            )}
-            {tab === "headers" && (
-              <KeyValueEditor
-                label="Header"
-                rows={draft.headers}
-                onChange={(headers) => set({ headers })}
-              />
-            )}
-            {tab === "body" && (
-              <div className="space-y-2">
-                <Field label="Content-Type">
-                  <Select
-                    aria-label="Content type"
-                    className="w-56 font-mono"
-                    value={draft.contentType}
-                    onChange={(e) => set({ contentType: e.target.value })}
-                  >
-                    <option>application/json</option>
-                    <option>text/plain</option>
-                    <option>application/x-www-form-urlencoded</option>
-                  </Select>
-                </Field>
-                <TextArea
-                  monospace
-                  rows={5}
-                  aria-label="Request body"
-                  value={draft.body}
-                  onChange={(e) => set({ body: e.target.value })}
-                  placeholder="Request body (ignored for GET/HEAD)"
-                />
-              </div>
-            )}
-            {tab === "env" && (
-              <div className="space-y-2">
-                <p className="text-[13px] text-zinc-500">
-                  Values substitute <code className="font-mono text-xs">{"{{name}}"}</code> in URL,
-                  params, headers and body. Stored locally in IndexedDB.
-                </p>
+            {/* Reserved height (tallest tab = compact Body) so switching tabs
+                never shifts the Response panel below. */}
+            <div className="min-h-33">
+              {tab === "params" && (
                 <KeyValueEditor
-                  label="Environment variable"
-                  rows={envRows.length ? envRows : [emptyRow()]}
-                  onChange={setEnvRows}
+                  label="Query parameter"
+                  rows={draft.params}
+                  onChange={(params) => set({ params })}
                 />
-              </div>
-            )}
+              )}
+              {tab === "headers" && (
+                <KeyValueEditor
+                  label="Header"
+                  rows={draft.headers}
+                  onChange={(headers) => set({ headers })}
+                />
+              )}
+              {tab === "body" && (
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-medium tracking-wide text-zinc-500 uppercase">
+                      Content-Type
+                    </span>
+                    <Select
+                      aria-label="Content type"
+                      className="w-56 font-mono"
+                      value={draft.contentType}
+                      onChange={(e) => set({ contentType: e.target.value })}
+                    >
+                      <option>application/json</option>
+                      <option>text/plain</option>
+                      <option>application/x-www-form-urlencoded</option>
+                    </Select>
+                  </div>
+                  <TextArea
+                    monospace
+                    rows={3}
+                    className="resize-y"
+                    aria-label="Request body"
+                    value={draft.body}
+                    onChange={(e) => set({ body: e.target.value })}
+                    placeholder="Request body (ignored for GET/HEAD)"
+                  />
+                </div>
+              )}
+              {tab === "env" && (
+                <div className="space-y-2">
+                  <p className="truncate text-[13px] text-zinc-500">
+                    Replaces <code className="font-mono text-xs">{"{{name}}"}</code> in URL, params,
+                    headers &amp; body.
+                  </p>
+                  <KeyValueEditor
+                    label="Environment variable"
+                    rows={envRows.length ? envRows : [emptyRow()]}
+                    onChange={setEnvRows}
+                  />
+                </div>
+              )}
+            </div>
 
             <div className="flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3 dark:border-zinc-800">
               <Input
