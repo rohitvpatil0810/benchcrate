@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Send } from "lucide-react";
+import { Info, Send, X } from "lucide-react";
 import {
   Button,
   CopyButton,
@@ -66,6 +66,7 @@ export function ApiWorkbench() {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [collections, setCollections] = useState<CollectionEntry[]>([]);
   const [collectionName, setCollectionName] = useState("My request");
+  const [showCorsNote, setShowCorsNote] = useState(true);
   const importRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -190,17 +191,6 @@ export function ApiWorkbench() {
   return (
     <div className="h-full overflow-auto p-3 md:p-4">
       <div className="mx-auto grid max-w-6xl gap-3">
-        <p
-          className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-[13px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300"
-          role="note"
-        >
-          Requests run through the browser <code className="font-mono text-xs">fetch</code>. If a
-          server omits CORS headers (
-          <code className="font-mono text-xs">Access-Control-Allow-Origin</code>), the browser
-          blocks reading the response — the same URL may work in curl/Postman. Hexbench never
-          proxies or stores your traffic anywhere except this browser.
-        </p>
-
         <Panel title="Request">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -482,6 +472,27 @@ export function ApiWorkbench() {
             )}
           </Panel>
         </div>
+
+        {showCorsNote && (
+          <p
+            role="note"
+            className="flex items-center gap-2 rounded-md border border-amber-200 border-l-4 border-l-amber-400 bg-amber-50 px-3 py-1.5 text-xs text-amber-900 dark:border-amber-900 dark:border-l-amber-500 dark:bg-amber-950/30 dark:text-amber-100"
+          >
+            <Info size={14} className="shrink-0" aria-hidden />
+            <span className="flex-1">
+              Browser <code className="font-mono">fetch</code> respects CORS — servers without CORS
+              headers will fail here. Nothing is proxied.
+            </span>
+            <button
+              type="button"
+              aria-label="Dismiss CORS note"
+              onClick={() => setShowCorsNote(false)}
+              className="shrink-0 rounded p-0.5 opacity-70 hover:opacity-100"
+            >
+              <X size={13} aria-hidden />
+            </button>
+          </p>
+        )}
       </div>
     </div>
   );
