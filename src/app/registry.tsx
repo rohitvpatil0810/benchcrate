@@ -14,6 +14,7 @@ import { EmptyState } from "@/components/common/ui";
 import { JsonStudio } from "@/features/json-studio/components/JsonStudio";
 import { EncodingLab } from "@/features/encoding-lab/components/EncodingLab";
 import { CryptoLab } from "@/features/crypto-lab/components/CryptoLab";
+import { JwtInspector } from "@/features/jwt-inspector/components/JwtInspector";
 
 export type ModuleId =
   | "home"
@@ -98,6 +99,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "json-studio": JsonStudio,
   "encoding-lab": EncodingLab,
   "crypto-lab": CryptoLab,
+  "jwt-inspector": JwtInspector,
 };
 
 export function ModuleView({ id }: { id: ModuleMeta["id"] }) {
