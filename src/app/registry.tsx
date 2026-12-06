@@ -15,6 +15,7 @@ import {
   Database,
   Timer,
   Terminal,
+  GitBranch,
   type LucideIcon,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/ui";
@@ -31,6 +32,7 @@ import { CsvStudio } from "@/features/csv-studio/components/CsvStudio";
 import { CodeConverter } from "@/features/code-converter/components/CodeConverter";
 import { TimeStudio } from "@/features/time-studio/components/TimeStudio";
 import { CurlConverter } from "@/features/curl-converter/components/CurlConverter";
+import { GitHelper } from "@/features/git-helper/components/GitHelper";
 
 export type ModuleId =
   | "home"
@@ -48,7 +50,8 @@ export type ModuleId =
   | "code-converter"
   | "sql-studio"
   | "time-studio"
-  | "curl-converter";
+  | "curl-converter"
+  | "git-helper";
 
 export interface ModuleMeta {
   id: Exclude<ModuleId, "home">;
@@ -164,6 +167,13 @@ export const MODULES: ModuleMeta[] = [
     icon: Terminal,
     keywords: "curl fetch axios python java http convert request",
   },
+  {
+    id: "git-helper",
+    title: "Git Helper",
+    description: "gitignore, commit, branch and semver generators plus references.",
+    icon: GitBranch,
+    keywords: "git gitignore commit branch semver version commands",
+  },
 ];
 
 /** Heavy parser/formatter libraries load only when their tool is opened. */
@@ -192,6 +202,7 @@ const COMPONENTS: Partial<Record<ModuleMeta["id"], ComponentType>> = {
   "sql-studio": LazySqlStudio,
   "time-studio": TimeStudio,
   "curl-converter": CurlConverter,
+  "git-helper": GitHelper,
 };
 
 /** Memoized so switching tabs does not re-render every mounted (hidden) feature. */
