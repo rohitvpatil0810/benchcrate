@@ -1,4 +1,4 @@
-# Hexbench
+# Benchcrate
 
 A premium, **local-first** developer utilities platform that runs entirely in the browser. No backend, no accounts, no cloud processing — the only network traffic is HTTP requests you explicitly send from API Workbench.
 
@@ -46,7 +46,7 @@ npm run format     # Prettier
 
 Feature-based React + Vite + TypeScript + Tailwind CSS v4. Features live in `src/features/<name>/` (`components/`, `utils/`, `services/`, `types/`) and depend only on shared `src/lib`, `src/hooks`, `src/components`, and `src/storage` — never on each other. See [`AGENTS.md`](AGENTS.md) for conventions and [`.agents/skills/ui-design/SKILL.md`](.agents/skills/ui-design/SKILL.md) for the mandatory UI rules every screen follows.
 
-Durable data (saved JSON docs, API history/collections/env, saved regex patterns) is stored in a versioned IndexedDB database (`hexbench`, v1) via a small dependency-free wrapper in `src/storage/db.ts`. Small preferences (theme, open tabs, favorites, recents) use `localStorage`. Everything is processed locally; there is no telemetry.
+Durable data (saved JSON docs, API history/collections/env, saved regex patterns) is stored in a versioned IndexedDB database (`benchcrate`, v1) via a small dependency-free wrapper in `src/storage/db.ts`. Small preferences (theme, open tabs, favorites, recents) use `localStorage`. Everything is processed locally; there is no telemetry.
 
 ## Design
 

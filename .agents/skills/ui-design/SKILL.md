@@ -1,9 +1,9 @@
 ---
 name: ui-design
-description: Mandatory design rules for every Hexbench UI component, page, layout or visual interaction. Read before any UI work and run its review checklist before marking UI complete.
+description: Mandatory design rules for every Benchcrate UI component, page, layout or visual interaction. Read before any UI work and run its review checklist before marking UI complete.
 ---
 
-# Hexbench UI Design Skill
+# Benchcrate UI Design Skill
 
 Read this file before **every** UI task. When an interface looks like a generic AI-generated dashboard, redesign it.
 
@@ -24,7 +24,7 @@ No excessive gradients, no random glowing elements, no unnecessary glassmorphism
 
 ## D. Developer-tool aesthetics
 
-Reference: Linear, Raycast, VS Code, Sublime Text, Vercel Dashboard, GitHub. Study their restraint, density and keyboard-first feel — but do not copy. Hexbench identity: flat surfaces, hairline borders, compact density, mono data, single accent (`#2563eb`-family blue / restrained green for success).
+Reference: Linear, Raycast, VS Code, Sublime Text, Vercel Dashboard, GitHub. Study their restraint, density and keyboard-first feel — but do not copy. Benchcrate identity: flat surfaces, hairline borders, compact density, mono data, single accent (`#2563eb`-family blue / restrained green for success).
 
 ## E. Components
 

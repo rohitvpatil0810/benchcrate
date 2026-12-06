@@ -63,7 +63,7 @@ export function JsonStudio() {
   const toast = useToast();
   const [input, setInput] = useState(SAMPLE_JSON);
   const [second, setSecond] = useState(
-    '{\n  "project": "hexbench",\n  "version": "0.2.0",\n  "extra": true\n}',
+    '{\n  "project": "benchcrate",\n  "version": "0.2.0",\n  "extra": true\n}',
   );
   const [mode, setMode] = useState<Mode>("formatted");
   const [indent, setIndent] = useState<"2" | "4" | "tab">("2");
@@ -169,7 +169,7 @@ export function JsonStudio() {
           <Button
             variant="ghost"
             disabled={!parsed.ok}
-            onClick={() => downloadText("hexbench.json", formatted, "application/json")}
+            onClick={() => downloadText("benchcrate.json", formatted, "application/json")}
           >
             Export
           </Button>
@@ -179,7 +179,7 @@ export function JsonStudio() {
 
       {!parsed.ok && (
         <ErrorNotice
-          message={`Could not parse: ${parsed.error} Fix the input and Hexbench will re-validate as you type.`}
+          message={`Could not parse: ${parsed.error} Fix the input and Benchcrate will re-validate as you type.`}
         />
       )}
 

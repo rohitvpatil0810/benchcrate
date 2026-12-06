@@ -5,7 +5,7 @@ import App from "../App";
 describe("application shell", () => {
   it("renders navigation and opens the command palette with Ctrl+K", () => {
     render(<App />);
-    expect(screen.getByText("Hexbench")).toBeTruthy();
+    expect(screen.getByText("Benchcrate")).toBeTruthy();
     expect(screen.getAllByText("JSON Studio").length).toBeGreaterThan(0);
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     expect(screen.getByRole("dialog", { name: "Command palette" })).toBeTruthy();

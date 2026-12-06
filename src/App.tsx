@@ -6,10 +6,24 @@ import { ToastProvider } from "@/app/toast";
 import { usePersistentState } from "@/hooks/usePersistentState";
 import { cx } from "@/lib/browser";
 
+/** Benchcrate B mark, inlined so `currentColor` follows the theme
+ *  (an <img>-loaded SVG always renders black, invisible on dark). */
+function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" className={className}>
+      <rect x="6" y="4" width="5" height="24" rx="1" />
+      <rect x="11" y="4" width="15" height="4.5" rx="1" />
+      <rect x="21" y="8.5" width="5" height="15" rx="1" />
+      <rect x="11" y="13.75" width="15" height="4.5" rx="1" />
+      <rect x="11" y="23.5" width="15" height="4.5" rx="1" />
+    </svg>
+  );
+}
+
 function applyTheme(dark: boolean) {
   document.documentElement.classList.toggle("dark", dark);
   try {
-    localStorage.setItem("hexbench-theme", dark ? "dark" : "light");
+    localStorage.setItem("benchcrate-theme", dark ? "dark" : "light");
   } catch {
     /* ignore */
   }
@@ -18,15 +32,17 @@ function applyTheme(dark: boolean) {
 function Shell() {
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem("hexbench-theme") === "dark";
+      const saved =
+        localStorage.getItem("benchcrate-theme") ?? localStorage.getItem("hexbench-theme");
+      return saved === "dark";
     } catch {
       return false;
     }
   });
-  const [tabs, setTabs] = usePersistentState<ModuleId[]>("hexbench-tabs", ["home"]);
-  const [active, setActive] = usePersistentState<ModuleId>("hexbench-active", "home");
-  const [favorites, setFavorites] = usePersistentState<ModuleId[]>("hexbench-favorites", []);
-  const [recent, setRecent] = usePersistentState<ModuleId[]>("hexbench-recent", []);
+  const [tabs, setTabs] = usePersistentState<ModuleId[]>("benchcrate-tabs", ["home"]);
+  const [active, setActive] = usePersistentState<ModuleId>("benchcrate-active", "home");
+  const [favorites, setFavorites] = usePersistentState<ModuleId[]>("benchcrate-favorites", []);
+  const [recent, setRecent] = usePersistentState<ModuleId[]>("benchcrate-recent", []);
   const [palette, setPalette] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
 
@@ -87,7 +103,7 @@ function Shell() {
             : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800/60",
         )}
       >
-        <img src="/assets/logo.svg" alt="" className="h-4 w-4" /> Home
+        <LogoMark className="h-4 w-4 shrink-0" /> Home
       </button>
       {recent.length > 0 && (
         <>
@@ -197,7 +213,7 @@ function Shell() {
                   {Icon ? (
                     <Icon size={14} aria-hidden />
                   ) : (
-                    <img src="/assets/logo.svg" alt="" className="h-3.5 w-3.5" />
+                    <LogoMark className="h-3.5 w-3.5 shrink-0" />
                   )}
                   <button
                     type="button"
@@ -271,8 +287,8 @@ function SidebarHeader({
   return (
     <div className="space-y-2 p-3">
       <div className="flex items-center gap-2 px-1">
-        <img src="/assets/logo.svg" alt="" className="h-6 w-6 text-zinc-900 dark:text-zinc-100" />
-        <span className="flex-1 text-[15px] font-semibold tracking-tight">Hexbench</span>
+        <LogoMark className="h-6 w-6 text-zinc-900 dark:text-zinc-100" />
+        <span className="flex-1 text-[15px] font-semibold tracking-tight">Benchcrate</span>
         <button
           type="button"
           aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}

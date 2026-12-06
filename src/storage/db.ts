@@ -5,7 +5,7 @@
  * All failures are caught by callers via kvSafe helpers or propagated
  * as rejected promises with an actionable message.
  */
-const DB_NAME = "hexbench";
+const DB_NAME = "benchcrate";
 const DB_VERSION = 1;
 
 export type RecordKind =

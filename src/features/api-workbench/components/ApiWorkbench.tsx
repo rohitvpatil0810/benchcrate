@@ -35,7 +35,7 @@ const defaultDraft = (): ApiRequestDraft => ({
   url: "{{base}}/todos/1",
   params: [emptyRow()],
   headers: [{ ...emptyRow(), key: "Accept", value: "application/json" }],
-  body: '{\n  "title": "Write Hexbench docs"\n}',
+  body: '{\n  "title": "Write Benchcrate docs"\n}',
   contentType: "application/json",
 });
 
@@ -140,7 +140,7 @@ export function ApiWorkbench() {
 
   const exportWorkspace = () => {
     downloadText(
-      "hexbench-api-workspace.json",
+      "benchcrate-api-workspace.json",
       JSON.stringify(
         {
           env,
@@ -175,7 +175,7 @@ export function ApiWorkbench() {
       setCollections(await allRecords<CollectionEntry>("api-collection"));
       toast("Workspace imported.");
     } catch {
-      toast("Import failed — file is not a valid Hexbench API workspace export.", "err");
+      toast("Import failed — file is not a valid Benchcrate API workspace export.", "err");
     }
   };
 

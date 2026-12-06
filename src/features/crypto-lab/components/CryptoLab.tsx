@@ -25,7 +25,7 @@ import {
 export function CryptoLab() {
   const toast = useToast();
   const [algo, setAlgo] = useState<HashAlgo>("SHA-256");
-  const [text, setText] = useState("Hello, Hexbench");
+  const [text, setText] = useState("Hello, Benchcrate");
   const [hash, setHash] = useState("");
   const [error, setError] = useState("");
   const [hmacKey, setHmacKey] = useState("s3cret");
@@ -142,7 +142,7 @@ export function CryptoLab() {
               )}
               <Field
                 label="Verify against (hex)"
-                hint="Paste an expected HMAC; Hexbench recomputes and compares."
+                hint="Paste an expected HMAC; Benchcrate recomputes and compares."
               >
                 <Input
                   className="font-mono"

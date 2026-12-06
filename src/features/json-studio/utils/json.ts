@@ -116,7 +116,7 @@ export function diffJson(
 }
 
 export const SAMPLE_JSON = `{
-  "project": "hexbench",
+  "project": "benchcrate",
   "version": "0.1.0",
   "features": ["json", "api", "crypto"],
   "meta": { "local": true, "tags": ["devtools", "browser"] }

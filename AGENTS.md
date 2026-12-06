@@ -1,8 +1,8 @@
-# Hexbench — Agent Instructions
+# Benchcrate — Agent Instructions
 
 ## Project overview
 
-Hexbench is a premium, local-first developer utilities platform that runs entirely in the browser. No backend, no accounts, no cloud processing. All computation happens locally (the only network call is user-initiated HTTP in API Workbench). Goal: genuinely useful daily tools, not a mockup.
+Benchcrate is a premium, local-first developer utilities platform that runs entirely in the browser. No backend, no accounts, no cloud processing. All computation happens locally (the only network call is user-initiated HTTP in API Workbench). Goal: genuinely useful daily tools, not a mockup.
 
 Modules: JSON Studio, API Workbench, Encoding Lab, Crypto Lab, Regex Studio, JWT Inspector, Text Toolkit, Color Lab.
 

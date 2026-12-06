@@ -6,12 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Hexbench — local-first developer utilities. JSON, API, encoding, crypto, regex, JWT, text and color tools in your browser."
+      content="Benchcrate — local-first developer utilities. JSON, API, encoding, crypto, regex, JWT, text and color tools in your browser."
     />
-    <title>Hexbench</title>
+    <title>Benchcrate</title>
     <script>
       try {
-        if (localStorage.getItem("hexbench-theme") === "dark")
+        if (
+          localStorage.getItem("benchcrate-theme") === "dark" ||
+          localStorage.getItem("hexbench-theme") === "dark"
+        )
           document.documentElement.classList.add("dark");
       } catch (e) {}
     </script>

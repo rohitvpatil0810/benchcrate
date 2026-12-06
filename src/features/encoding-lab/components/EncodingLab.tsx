@@ -52,7 +52,7 @@ const PAIRS: Partial<
 export function EncodingLab() {
   const [tool, setTool] = useState<ToolId>("base64");
   const [direction, setDirection] = useState<0 | 1>(0);
-  const [input, setInput] = useState("Hello, Hexbench ✓");
+  const [input, setInput] = useState("Hello, Benchcrate ✓");
   const [transformName, setTransformName] = useState("Title Case");
 
   const pair = PAIRS[tool];
