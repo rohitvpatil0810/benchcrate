@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Menu, Moon, Search, Star, Sun, X } from "lucide-react";
 import { MODULES, ModuleView, type ModuleId } from "@/app/registry";
+import {
+  SITE_NAME,
+  SITE_URL,
+  buildJsonLd,
+  canonicalUrl,
+  metaForRoute,
+  routeFromPath,
+  toolPath,
+  type Route,
+} from "@/seo/seo";
+import { GuideView, NotFoundView, StaticArticleView, ToolDocDetails } from "@/seo/StaticPage";
 import { CommandPalette } from "@/components/navigation/CommandPalette";
 import { ToastProvider } from "@/app/toast";
 import { usePersistentState } from "@/hooks/usePersistentState";
@@ -39,8 +50,16 @@ function Shell() {
       return false;
     }
   });
-  const [tabs, setTabs] = usePersistentState<ModuleId[]>("benchcrate-tabs", ["home"]);
-  const [active, setActive] = usePersistentState<ModuleId>("benchcrate-active", "home");
+  const [route, setRoute] = useState<Route>(() => routeFromPath(window.location.pathname));
+  const initialToolId = route.kind === "tool" ? (route.id as ModuleId) : undefined;
+  const [tabs, setTabs] = usePersistentState<ModuleId[]>(
+    "benchcrate-tabs",
+    initialToolId ? ["home", initialToolId] : ["home"],
+  );
+  const [active, setActive] = usePersistentState<ModuleId>(
+    "benchcrate-active",
+    initialToolId ?? "home",
+  );
   const [favorites, setFavorites] = usePersistentState<ModuleId[]>("benchcrate-favorites", []);
   const [recent, setRecent] = usePersistentState<ModuleId[]>("benchcrate-recent", []);
   const [palette, setPalette] = useState(false);
@@ -48,6 +67,76 @@ function Shell() {
   const tabListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => applyTheme(dark), [dark]);
+
+  const navigate = (path: string) => {
+    if (window.location.pathname !== path) window.history.pushState({}, "", path);
+    setRoute(routeFromPath(path));
+  };
+
+  // Keep workspace in sync with the URL (deep links, back/forward buttons).
+  useEffect(() => {
+    if (route.kind === "tool") {
+      const id = route.id as ModuleId;
+      setTabs((tb) => (tb.includes(id) ? tb : [...tb, id]));
+      setActive(id);
+    } else if (route.kind === "home") {
+      setActive("home");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route]);
+
+  useEffect(() => {
+    const onPop = () => setRoute(routeFromPath(window.location.pathname));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // Route metadata: title, description, canonical, social tags, JSON-LD.
+  useEffect(() => {
+    const meta = metaForRoute(route);
+    document.title = meta.title;
+    const ensureMeta = (attr: "name" | "property", key: string, content: string) => {
+      let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+    ensureMeta("name", "description", meta.description);
+    ensureMeta("property", "og:title", meta.title);
+    ensureMeta("property", "og:description", meta.description);
+    ensureMeta("property", "og:url", canonicalUrl(meta.path));
+    ensureMeta("property", "og:type", "website");
+    ensureMeta("property", "og:site_name", SITE_NAME);
+    ensureMeta("property", "og:image", `${SITE_URL}/og-image.png`);
+    ensureMeta("name", "twitter:card", "summary_large_image");
+    ensureMeta("name", "twitter:title", meta.title);
+    ensureMeta("name", "twitter:description", meta.description);
+    ensureMeta("name", "twitter:image", `${SITE_URL}/og-image.png`);
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", canonicalUrl(meta.path));
+    const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (route.kind === "notfound") {
+      if (robots) robots.setAttribute("content", "noindex, follow");
+    } else if (robots) {
+      robots.remove();
+    }
+    let ld = document.getElementById("benchcrate-jsonld") as HTMLScriptElement | null;
+    if (!ld) {
+      ld = document.createElement("script");
+      ld.id = "benchcrate-jsonld";
+      ld.type = "application/ld+json";
+      document.head.appendChild(ld);
+    }
+    ld.textContent = JSON.stringify(buildJsonLd(route));
+  }, [route]);
 
   // Normal mouse wheel over the (scrollbar-less) tab strip scrolls it
   // horizontally. Non-passive listener so we can preventDefault only while
@@ -79,13 +168,20 @@ function Shell() {
     setActive(id);
     setNavOpen(false);
     if (id !== "home") setRecent((r) => [id, ...r.filter((x) => x !== id)].slice(0, 5));
+    navigate(id === "home" ? "/" : toolPath(id));
+  };
+  const activateTab = (id: ModuleId) => {
+    setActive(id);
+    navigate(id === "home" ? "/" : toolPath(id));
   };
   const closeTab = (id: ModuleId) => {
-    setTabs((t) => {
-      const next = t.filter((x) => x !== id);
-      if (active === id) setActive(next[next.length - 1] ?? "home");
-      return next.length ? next : ["home"];
-    });
+    const next = tabs.filter((x) => x !== id);
+    const fallback: ModuleId = next[next.length - 1] ?? "home";
+    setTabs(next.length ? next : ["home"]);
+    if (active === id) {
+      setActive(fallback);
+      navigate(fallback === "home" ? "/" : toolPath(fallback));
+    }
   };
   const toggleFav = (id: ModuleId) =>
     setFavorites((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
@@ -109,6 +205,8 @@ function Shell() {
   });
 
   const metaOf = (id: ModuleId) => MODULES.find((m) => m.id === id);
+  const viewId: ModuleId =
+    route.kind === "tool" ? (route.id as ModuleId) : route.kind === "home" ? "home" : active;
   const orderedNav = useMemo(
     () =>
       [...MODULES].sort(
@@ -119,18 +217,21 @@ function Shell() {
 
   const navList = (
     <nav aria-label="Tools" className="flex-1 space-y-0.5 overflow-auto px-2">
-      <button
-        type="button"
-        onClick={() => openModule("home")}
+      <a
+        href="/"
+        onClick={(e) => {
+          e.preventDefault();
+          openModule("home");
+        }}
         className={cx(
           "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[13px]",
-          active === "home"
+          viewId === "home"
             ? "bg-zinc-200/70 font-medium dark:bg-zinc-800"
             : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800/60",
         )}
       >
         <LogoMark className="h-4 w-4 shrink-0" /> Home
-      </button>
+      </a>
       {recent.length > 0 && (
         <>
           <p className="px-2.5 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
@@ -142,7 +243,7 @@ function Shell() {
               <NavItem
                 key={`r-${id}`}
                 id={id}
-                active={active === id}
+                active={viewId === id}
                 fav={favorites.includes(id)}
                 onOpen={openModule}
                 onFav={toggleFav}
@@ -158,7 +259,7 @@ function Shell() {
         <NavItem
           key={m.id}
           id={m.id}
-          active={active === m.id}
+          active={viewId === m.id}
           fav={favorites.includes(m.id)}
           onOpen={openModule}
           onFav={toggleFav}
@@ -227,13 +328,13 @@ function Shell() {
               return (
                 <span
                   key={id}
-                  onClick={() => setActive(id)}
+                  onClick={() => activateTab(id)}
                   className={cx(
                     "group flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md py-1 text-[13px]",
                     // Home has no close button, so it needs right padding too;
                     // closable tabs keep the tight 4px after the × button.
                     id === "home" ? "px-2.5" : "pl-2.5 pr-1",
-                    active === id
+                    viewId === id
                       ? "bg-zinc-100 font-medium dark:bg-zinc-800"
                       : "text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900",
                   )}
@@ -243,8 +344,8 @@ function Shell() {
                   <button
                     type="button"
                     role="tab"
-                    aria-selected={active === id}
-                    onClick={() => setActive(id)}
+                    aria-selected={viewId === id}
+                    onClick={() => activateTab(id)}
                     className="flex items-center gap-1.5"
                   >
                     {Icon ? (
@@ -284,17 +385,63 @@ function Shell() {
           </button>
         </header>
 
-        <main className="min-h-0 flex-1 overflow-auto">
-          {active === "home" && (
-            <Home recent={recent} favorites={favorites} onOpen={openModule} onFav={toggleFav} />
+        <main className="flex min-h-0 flex-1 flex-col">
+          {route.kind === "tool" && (
+            <header className="shrink-0 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+              <nav aria-label="Breadcrumb">
+                <ol className="flex items-center gap-1 text-xs text-zinc-500">
+                  <li>
+                    <a
+                      href="/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate("/");
+                      }}
+                      className="hover:text-zinc-800 hover:underline dark:hover:text-zinc-200"
+                    >
+                      Home
+                    </a>
+                  </li>
+                  <li aria-hidden>/</li>
+                  <li aria-current="page" className="font-medium text-zinc-700 dark:text-zinc-300">
+                    {route.page.h1}
+                  </li>
+                </ol>
+              </nav>
+              <h1 className="mt-1 text-base font-semibold tracking-tight">{route.page.h1}</h1>
+              <p className="mt-0.5 max-w-3xl text-[13px] leading-relaxed text-zinc-500">
+                {route.page.intro}
+              </p>
+            </header>
           )}
-          {tabs
-            .filter((t) => t !== "home")
-            .map((id) => (
-              <div key={id} hidden={active !== id} className="h-full">
-                <ModuleView id={id as Exclude<ModuleId, "home">} />
-              </div>
-            ))}
+          <div className="min-h-0 flex-1 overflow-auto">
+            {route.kind === "page" ? (
+              <StaticArticleView page={route.page} onNavigate={navigate} />
+            ) : route.kind === "guide" ? (
+              <GuideView guide={route.page} onNavigate={navigate} />
+            ) : route.kind === "notfound" ? (
+              <NotFoundView onNavigate={navigate} />
+            ) : (
+              <>
+                {viewId === "home" && (
+                  <Home
+                    recent={recent}
+                    favorites={favorites}
+                    onOpen={openModule}
+                    onFav={toggleFav}
+                  />
+                )}
+                {tabs
+                  .filter((t) => t !== "home")
+                  .map((id) => (
+                    <div key={id} hidden={viewId !== id} className="h-full">
+                      <ModuleView id={id as Exclude<ModuleId, "home">} />
+                    </div>
+                  ))}
+              </>
+            )}
+          </div>
+          {route.kind === "tool" && <ToolDocDetails page={route.page} onNavigate={navigate} />}
         </main>
       </div>
 
@@ -377,9 +524,12 @@ function NavItem({
         active ? "bg-zinc-200/70 dark:bg-zinc-800" : "hover:bg-zinc-100 dark:hover:bg-zinc-800/60",
       )}
     >
-      <button
-        type="button"
-        onClick={() => onOpen(id)}
+      <a
+        href={toolPath(id)}
+        onClick={(e) => {
+          e.preventDefault();
+          onOpen(id);
+        }}
         aria-current={active ? "page" : undefined}
         className={cx(
           "flex min-w-0 flex-1 items-center gap-2.5 px-2.5 py-1.5 text-left text-[13px]",
@@ -388,7 +538,7 @@ function NavItem({
       >
         <Icon size={15} className="shrink-0 text-zinc-500" aria-hidden />
         <span className="truncate">{m.title}</span>
-      </button>
+      </a>
       <button
         type="button"
         aria-label={fav ? `Unpin ${m.title}` : `Pin ${m.title}`}
@@ -424,8 +574,8 @@ function Home({
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-xl font-semibold tracking-tight">Developer utilities, entirely local.</h1>
       <p className="mt-1 text-sm text-zinc-500">
-        Eight tools for JSON, requests, encoding, crypto, regex, JWTs, text and color. Nothing
-        leaves this browser unless you send an API request.
+        Eighteen tools for JSON, requests, encoding, crypto, regex, JWTs, data formats, SQL, time,
+        logs and more. Nothing leaves this browser unless you send an API request.
       </p>
       {favorites.length > 0 && (
         <section className="mt-8" aria-label="Pinned tools">
@@ -480,9 +630,12 @@ function ToolRows({
         const fav = favorites.includes(mod.id);
         return (
           <li key={mod.id} className="flex items-center">
-            <button
-              type="button"
-              onClick={() => onOpen(mod.id)}
+            <a
+              href={toolPath(mod.id)}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpen(mod.id);
+              }}
               className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
             >
               <Icon size={17} className="shrink-0 text-zinc-500" aria-hidden />
@@ -490,7 +643,7 @@ function ToolRows({
                 <span className="block text-[13px] font-medium">{mod.title}</span>
                 <span className="block truncate text-xs text-zinc-500">{mod.description}</span>
               </span>
-            </button>
+            </a>
             <button
               type="button"
               aria-label={fav ? `Unpin ${mod.title}` : `Pin ${mod.title}`}
