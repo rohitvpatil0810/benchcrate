@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Menu, Moon, Search, Star, Sun, X } from "lucide-react";
 import { MODULES, ModuleView, type ModuleId } from "@/app/registry";
 import { CommandPalette } from "@/components/navigation/CommandPalette";
@@ -45,8 +45,34 @@ function Shell() {
   const [recent, setRecent] = usePersistentState<ModuleId[]>("benchcrate-recent", []);
   const [palette, setPalette] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const tabListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => applyTheme(dark), [dark]);
+
+  // Normal mouse wheel over the (scrollbar-less) tab strip scrolls it
+  // horizontally. Non-passive listener so we can preventDefault only while
+  // the strip can scroll in that direction; at the ends, the page scrolls.
+  useEffect(() => {
+    const el = tabListRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!delta) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? el.clientHeight : 1;
+      const next = el.scrollLeft + delta * unit;
+      if (next < 0 || next > max) {
+        // Still consume when partially scrollable in this direction... only
+        // when moving away from the end we're already at do we let it pass.
+        if ((delta > 0 && el.scrollLeft >= max) || (delta < 0 && el.scrollLeft <= 0)) return;
+      }
+      e.preventDefault();
+      el.scrollLeft = next;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
 
   const openModule = (id: ModuleId) => {
     setTabs((t) => (t.includes(id) ? t : [...t, id]));
@@ -189,6 +215,7 @@ function Shell() {
             <Menu size={18} />
           </button>
           <div
+            ref={tabListRef}
             role="tablist"
             aria-label="Open tools"
             className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
