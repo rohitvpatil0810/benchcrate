@@ -53,8 +53,15 @@ export function CodeConverter() {
 
   return (
     <div className="flex h-full flex-col gap-3 p-3 md:p-4">
-      <div className="flex flex-wrap items-end gap-2">
-        <Segmented label="Target language" options={TARGETS} value={target} onChange={setTarget} />
+      <div className="flex flex-wrap items-start gap-2">
+        <span className="mt-5">
+          <Segmented
+            label="Target language"
+            options={TARGETS}
+            value={target}
+            onChange={setTarget}
+          />
+        </span>
         <Field label="Root type name">
           <Input
             aria-label="Root type name"
@@ -74,7 +81,7 @@ export function CodeConverter() {
             <option value="4">4 spaces</option>
           </Select>
         </Field>
-        <span className="ml-auto flex gap-1.5 pb-0.5">
+        <span className="ml-auto mt-5 flex gap-1.5">
           <Button
             variant="ghost"
             disabled={!output}

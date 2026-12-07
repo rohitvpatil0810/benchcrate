@@ -91,16 +91,18 @@ export function MockGenerator() {
 
   return (
     <div className="flex h-full flex-col gap-3 p-3 md:p-4">
-      <div className="flex flex-wrap items-end gap-2">
-        <Segmented
-          label="Generator mode"
-          options={[
-            { value: "fields", label: "Field builder" },
-            { value: "schema", label: "JSON Schema" },
-          ]}
-          value={mode}
-          onChange={setMode}
-        />
+      <div className="flex flex-wrap items-start gap-2">
+        <span className="mt-5">
+          <Segmented
+            label="Generator mode"
+            options={[
+              { value: "fields", label: "Field builder" },
+              { value: "schema", label: "JSON Schema" },
+            ]}
+            value={mode}
+            onChange={setMode}
+          />
+        </span>
         <Field label="Seed" hint="Same seed + config = same data.">
           <Input
             aria-label="Random seed"
@@ -120,16 +122,18 @@ export function MockGenerator() {
             onChange={(e) => setCount(Math.min(1000, Math.max(1, Number(e.target.value) || 1)))}
           />
         </Field>
-        <Segmented
-          label="Output format"
-          options={[
-            { value: "json", label: "JSON" },
-            { value: "csv", label: "CSV" },
-          ]}
-          value={format}
-          onChange={setFormat}
-        />
-        <span className="ml-auto flex gap-1.5 pb-0.5">
+        <span className="mt-5">
+          <Segmented
+            label="Output format"
+            options={[
+              { value: "json", label: "JSON" },
+              { value: "csv", label: "CSV" },
+            ]}
+            value={format}
+            onChange={setFormat}
+          />
+        </span>
+        <span className="ml-auto mt-5 flex gap-1.5">
           <Button variant="primary" onClick={() => setNonce((n) => n + 1)}>
             Regenerate
           </Button>

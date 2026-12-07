@@ -64,7 +64,7 @@ export function LogAnalyzer() {
 
   return (
     <div className="flex h-full flex-col gap-3 p-3 md:p-4">
-      <div className="flex flex-wrap items-end gap-2">
+      <div className="flex flex-wrap items-start gap-2">
         <Field
           label="Minimum severity"
           hint="Unclassified lines always pass (they can't be proven below the floor)."
@@ -109,6 +109,7 @@ export function LogAnalyzer() {
         {(fromStr || toStr) && (
           <Button
             variant="ghost"
+            className="mt-5"
             onClick={() => {
               setFromStr("");
               setToStr("");
@@ -117,7 +118,7 @@ export function LogAnalyzer() {
             Clear range
           </Button>
         )}
-        <span className="ml-auto flex flex-wrap gap-1.5 pb-0.5">
+        <span className="ml-auto mt-5 flex flex-wrap gap-1.5">
           <Button onClick={() => fileRef.current?.click()}>Import log file…</Button>
           <input
             ref={fileRef}

@@ -123,7 +123,7 @@ export function CsvStudio() {
           }
         >
           <div className="space-y-2">
-            <div className="flex flex-wrap items-end gap-2">
+            <div className="flex flex-wrap items-start gap-2">
               <Field label="Delimiter" hint="Auto-detect counts fields outside quotes.">
                 <Select
                   aria-label="CSV delimiter"
@@ -138,7 +138,7 @@ export function CsvStudio() {
                   <option value="|">Pipe</option>
                 </Select>
               </Field>
-              <span className="pb-1 text-xs text-zinc-400">
+              <span className="mt-6 text-xs text-zinc-400">
                 {text.length.toLocaleString()} chars · first row is treated as the header
               </span>
             </div>
@@ -165,7 +165,7 @@ export function CsvStudio() {
           />
         ) : (
           <>
-            <div className="flex flex-wrap items-end gap-2">
+            <div className="flex flex-wrap items-start gap-2">
               <Field label="Search all columns">
                 <Input
                   aria-label="Search rows"
@@ -198,12 +198,12 @@ export function CsvStudio() {
                   placeholder="Filter…"
                 />
               </Field>
-              <span className="pb-1 text-xs text-zinc-400">
+              <span className="mt-6 text-xs text-zinc-400">
                 {visible.length.toLocaleString()} of {table.rows.length.toLocaleString()} rows ·{" "}
                 {table.headers.length} columns
                 {visible.length > PAGE && ` · rendering first ${PAGE}`}
               </span>
-              <span className="ml-auto flex flex-wrap gap-1.5 pb-0.5">
+              <span className="ml-auto mt-5 flex flex-wrap gap-1.5">
                 <CopyButton text={csvText} label="Copy CSV" />
                 <CopyButton text={jsonText} label="Copy JSON" />
                 <Button

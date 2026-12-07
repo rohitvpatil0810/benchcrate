@@ -117,7 +117,7 @@ export function GitHelper() {
             actions={<CopyButton text={commitMsg} label="Copy message" />}
           >
             <div className="space-y-3">
-              <div className="flex flex-wrap items-end gap-2">
+              <div className="flex flex-wrap items-start gap-2">
                 <Field
                   label="Type"
                   hint={COMMIT_TYPES.find((t) => t.value === commitType)?.description}
@@ -144,7 +144,7 @@ export function GitHelper() {
                     onChange={(e) => setScope(e.target.value)}
                   />
                 </Field>
-                <label className="flex h-8 items-center gap-1.5 text-[13px]">
+                <label className="mt-5 flex h-8 items-center gap-1.5 text-[13px]">
                   <input
                     type="checkbox"
                     checked={breaking}

@@ -73,7 +73,7 @@ export function CryptoLab() {
 
         <Panel title="Hash text">
           <div className="space-y-3">
-            <div className="flex flex-wrap items-end gap-2">
+            <div className="flex flex-wrap items-start gap-2">
               <Field label="Algorithm">
                 <Select
                   aria-label="Hash algorithm"
@@ -87,6 +87,7 @@ export function CryptoLab() {
               </Field>
               <Button
                 variant="primary"
+                className="mt-5"
                 onClick={() => guard(async () => setHash(await hashText(text, algo)))}
               >
                 Compute hash
@@ -216,7 +217,7 @@ export function CryptoLab() {
         <div className="grid gap-3 lg:grid-cols-2">
           <Panel title="UUID v4" actions={<CopyButton text={uuids.join("\n")} label="Copy all" />}>
             <div className="space-y-3">
-              <div className="flex items-end gap-2">
+              <div className="flex items-start gap-2">
                 <Field label="Count">
                   <Input
                     type="number"
@@ -232,6 +233,7 @@ export function CryptoLab() {
                 </Field>
                 <Button
                   variant="primary"
+                  className="mt-5"
                   onClick={() => setUuids(Array.from({ length: uuidCount }, () => newUuid()))}
                 >
                   Generate
@@ -254,7 +256,7 @@ export function CryptoLab() {
 
           <Panel title="Secure random bytes" actions={<CopyButton text={randomOut} />}>
             <div className="space-y-3">
-              <div className="flex items-end gap-2">
+              <div className="flex items-start gap-2">
                 <Field label="Bytes (1–4096)">
                   <Input
                     type="number"
@@ -268,6 +270,7 @@ export function CryptoLab() {
                 </Field>
                 <Button
                   variant="primary"
+                  className="mt-5"
                   onClick={() =>
                     guard(async () => setRandomOut(bytesToHex(secureRandomBytes(byteCount))))
                   }
@@ -275,6 +278,7 @@ export function CryptoLab() {
                   Generate hex
                 </Button>
                 <Button
+                  className="mt-5"
                   onClick={() =>
                     guard(async () => setRandomOut(bytesToBase64(secureRandomBytes(byteCount))))
                   }

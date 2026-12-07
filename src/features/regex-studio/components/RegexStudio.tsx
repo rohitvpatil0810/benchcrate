@@ -76,7 +76,7 @@ export function RegexStudio() {
   return (
     <div className="h-full overflow-auto p-3 md:p-4">
       <div className="mx-auto flex max-w-6xl flex-col gap-3">
-        <div className="flex flex-wrap items-end gap-2">
+        <div className="flex flex-wrap items-start gap-2">
           <div className="min-w-64 flex-1">
             <Field label="Pattern" error={error}>
               <Input
@@ -88,7 +88,7 @@ export function RegexStudio() {
               />
             </Field>
           </div>
-          <fieldset className="flex items-center gap-1 pb-0.5">
+          <fieldset className="mt-5 flex items-center gap-1">
             <legend className="sr-only">Flags</legend>
             {FLAG_INFO.map(({ flag, label }) => (
               <label
@@ -106,7 +106,7 @@ export function RegexStudio() {
               </label>
             ))}
           </fieldset>
-          <div className="flex gap-1.5 pb-0.5">
+          <div className="mt-5 flex gap-1.5">
             <Button
               onClick={async () => {
                 try {

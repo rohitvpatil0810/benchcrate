@@ -70,7 +70,7 @@ export function TimeStudio() {
   return (
     <div className="h-full overflow-auto p-3 md:p-4">
       <div className="mx-auto flex max-w-5xl flex-col gap-3">
-        <div className="flex flex-wrap items-end gap-2">
+        <div className="flex flex-wrap items-start gap-2">
           <Field label="Timezone" hint="All conversions below use this zone unless shown in UTC.">
             <Select
               aria-label="Timezone"
@@ -85,7 +85,7 @@ export function TimeStudio() {
               ))}
             </Select>
           </Field>
-          <span className="pb-1 font-mono text-xs text-zinc-400">local: {LOCAL_ZONE()}</span>
+          <span className="mt-6 font-mono text-xs text-zinc-400">local: {LOCAL_ZONE()}</span>
         </div>
 
         <Panel

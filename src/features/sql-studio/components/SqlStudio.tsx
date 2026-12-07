@@ -100,7 +100,7 @@ export function SqlStudio() {
 
   return (
     <div className="flex h-full flex-col gap-3 p-3 md:p-4">
-      <div className="flex flex-wrap items-end gap-2">
+      <div className="flex flex-wrap items-start gap-2">
         <Field label="Dialect">
           <Select
             aria-label="SQL dialect"
@@ -151,7 +151,7 @@ export function SqlStudio() {
             <option value="3">3</option>
           </Select>
         </Field>
-        <span className="ml-auto flex flex-wrap gap-1.5 pb-0.5">
+        <span className="ml-auto mt-5 flex flex-wrap gap-1.5">
           <Button
             variant="ghost"
             onClick={() => act(() => minifySql(input), "Minified (comments removed).")}

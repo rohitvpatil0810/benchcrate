@@ -173,7 +173,7 @@ export function TextToolkit() {
                 </pre>
               )
             ) : (
-              <div className="flex flex-wrap items-end gap-2">
+              <div className="flex flex-wrap items-start gap-2">
                 <Field label="Find">
                   <Input
                     aria-label="Find text"
@@ -190,7 +190,7 @@ export function TextToolkit() {
                     onChange={(e) => setReplace(e.target.value)}
                   />
                 </Field>
-                <label className="flex h-8 items-center gap-1.5 text-[13px]">
+                <label className="mt-5 flex h-8 items-center gap-1.5 text-[13px]">
                   <input
                     type="checkbox"
                     checked={caseSensitive}
@@ -199,13 +199,14 @@ export function TextToolkit() {
                   Case-sensitive
                 </label>
                 <Button
+                  className="mt-5"
                   disabled={!find}
                   onClick={() => setText(findReplace(text, find, replace, caseSensitive))}
                 >
                   Replace all
                 </Button>
                 {find && (
-                  <span className="text-xs text-zinc-400">
+                  <span className="mt-6 text-xs text-zinc-400">
                     {text.toLowerCase().split(find.toLowerCase()).length - 1} occurrence(s)
                   </span>
                 )}
