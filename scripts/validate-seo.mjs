@@ -15,11 +15,16 @@ const SITE_URL = config.siteUrl.replace(/\/$/, "");
 const data = JSON.parse(readFileSync(join(root, "src/seo/pages.json"), "utf8"));
 
 const failures = [];
-const check = (cond, msg) => { if (!cond) failures.push(msg); };
+const check = (cond, msg) => {
+  if (!cond) failures.push(msg);
+};
 
 const expected = [
   { path: "/", file: join(dist, "index.html") },
-  ...data.tools.map((t) => ({ path: `/tools/${t.slug}/`, file: join(dist, "tools", t.slug, "index.html") })),
+  ...data.tools.map((t) => ({
+    path: `/tools/${t.slug}/`,
+    file: join(dist, "tools", t.slug, "index.html"),
+  })),
   ...data.pages.map((p) => ({ path: p.path, file: join(dist, p.path.slice(1), "index.html") })),
   ...data.guides.map((g) => ({ path: g.path, file: join(dist, "guides", g.slug, "index.html") })),
 ];
@@ -35,12 +40,21 @@ for (const route of expected) {
 
   const title = attr(html, /<title>([^<]*)<\/title>/);
   check(title.length > 0, `${route.path}: empty <title>`);
-  check(!titles.has(title), `${route.path}: duplicate title "${title}" (also ${titles.get(title)})`);
+  check(
+    !titles.has(title),
+    `${route.path}: duplicate title "${title}" (also ${titles.get(title)})`,
+  );
   titles.set(title, route.path);
 
   const desc = attr(html, /<meta name="description" content="([^"]*)"/);
-  check(desc.length >= 50 && desc.length <= 340, `${route.path}: meta description length ${desc.length} outside 50-340`);
-  check(!descriptions.has(desc), `${route.path}: duplicate meta description (also ${descriptions.get(desc)})`);
+  check(
+    desc.length >= 50 && desc.length <= 340,
+    `${route.path}: meta description length ${desc.length} outside 50-340`,
+  );
+  check(
+    !descriptions.has(desc),
+    `${route.path}: duplicate meta description (also ${descriptions.get(desc)})`,
+  );
   descriptions.set(desc, route.path);
 
   check(
@@ -69,9 +83,18 @@ for (const route of expected) {
 
   // Internal links resolve to generated files (or the root index).
   for (const href of [...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1])) {
-    if (href.startsWith("/assets/") || href === "/og-image.png" || href === "/favicon.svg" || href === "/sitemap.xml" || href === "/robots.txt" || href === "/llms.txt") continue;
+    if (
+      href.startsWith("/assets/") ||
+      href === "/og-image.png" ||
+      href === "/favicon.svg" ||
+      href === "/sitemap.xml" ||
+      href === "/robots.txt" ||
+      href === "/llms.txt"
+    )
+      continue;
     const clean = href.split("#")[0].split("?")[0];
-    const target = clean === "/" ? join(dist, "index.html") : join(dist, clean.replace(/^\//, ""), "index.html");
+    const target =
+      clean === "/" ? join(dist, "index.html") : join(dist, clean.replace(/^\//, ""), "index.html");
     check(existsSync(target), `${route.path}: broken internal link ${href}`);
   }
 }
@@ -80,7 +103,10 @@ for (const route of expected) {
 const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const expectedLocs = expected.map((r) => `${SITE_URL}${r.path}`).sort();
-check(JSON.stringify([...locs].sort()) === JSON.stringify(expectedLocs), "sitemap URLs do not match expected routes");
+check(
+  JSON.stringify([...locs].sort()) === JSON.stringify(expectedLocs),
+  "sitemap URLs do not match expected routes",
+);
 
 // robots.txt + llms.txt + 404
 const robots = readFileSync(join(dist, "robots.txt"), "utf8");
@@ -89,7 +115,10 @@ const llms = readFileSync(join(dist, "llms.txt"), "utf8");
 for (const t of data.tools) check(llms.includes(`/tools/${t.slug}/`), `llms.txt missing ${t.slug}`);
 check(existsSync(join(dist, "404.html")), "404.html missing");
 if (existsSync(join(dist, "404.html"))) {
-  check(/noindex/i.test(readFileSync(join(dist, "404.html"), "utf8")), "404.html should be noindex");
+  check(
+    /noindex/i.test(readFileSync(join(dist, "404.html"), "utf8")),
+    "404.html should be noindex",
+  );
 }
 check(existsSync(join(dist, "og-image.png")), "og-image.png missing from dist");
 
@@ -98,4 +127,6 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`SEO validation passed: ${expected.length} routes checked (titles, descriptions, canonicals, OG, JSON-LD, H1, links, sitemap).`);
+console.log(
+  `SEO validation passed: ${expected.length} routes checked (titles, descriptions, canonicals, OG, JSON-LD, H1, links, sitemap).`,
+);

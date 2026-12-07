@@ -98,11 +98,21 @@ function jsonLd(kind, page, path) {
   }
   const crumbs =
     kind === "tool"
-      ? [["Home", "/"], [page.h1, path]]
+      ? [
+          ["Home", "/"],
+          [page.h1, path],
+        ]
       : kind === "guide"
-        ? [["Home", "/"], ["Guides", "/docs/"], [page.h1, path]]
+        ? [
+            ["Home", "/"],
+            ["Guides", "/docs/"],
+            [page.h1, path],
+          ]
         : kind === "page"
-          ? [["Home", "/"], [page.h1, path]]
+          ? [
+              ["Home", "/"],
+              [page.h1, path],
+            ]
           : [["Home", "/"]];
   graph.push({
     "@type": "BreadcrumbList",
@@ -130,9 +140,10 @@ function relatedHtml(ids, heading = "Related tools") {
 function sectionsHtml(sections = []) {
   return sections
     .map(
-      (s) => `<section><h2>${esc(s.h2)}</h2>${(s.body ?? []).map((p) => `<p>${esc(p)}</p>`).join("")}${
-        s.code ? `<p>${esc(s.code.label)}</p><pre>${esc(s.code.code)}</pre>` : ""
-      }${s.links ? `<ul>${s.links.map((l) => `<li><a href="${esc(refPath(l.ref))}">${esc(l.label)}</a></li>`).join("")}</ul>` : ""}</section>`,
+      (s) =>
+        `<section><h2>${esc(s.h2)}</h2>${(s.body ?? []).map((p) => `<p>${esc(p)}</p>`).join("")}${
+          s.code ? `<p>${esc(s.code.label)}</p><pre>${esc(s.code.code)}</pre>` : ""
+        }${s.links ? `<ul>${s.links.map((l) => `<li><a href="${esc(refPath(l.ref))}">${esc(l.label)}</a></li>`).join("")}</ul>` : ""}</section>`,
     )
     .join("");
 }
@@ -192,9 +203,18 @@ function articleBody(page, kind) {
 }
 
 const HOME_FAQ = [
-  { q: "Is Benchcrate free?", a: "Yes. Every tool is free to use in your browser, with no accounts, sign-ups or usage limits." },
-  { q: "Is my data uploaded anywhere?", a: "No. Formatting, conversion, hashing and analysis run locally in your browser tab. The only tool that touches the network is API Workbench, which sends requests only to endpoints you choose." },
-  { q: "Do I need to install anything?", a: "No. Benchcrate is a static web app — open a tool page and use it. Saved items persist in your browser's IndexedDB/local storage." },
+  {
+    q: "Is Benchcrate free?",
+    a: "Yes. Every tool is free to use in your browser, with no accounts, sign-ups or usage limits.",
+  },
+  {
+    q: "Is my data uploaded anywhere?",
+    a: "No. Formatting, conversion, hashing and analysis run locally in your browser tab. The only tool that touches the network is API Workbench, which sends requests only to endpoints you choose.",
+  },
+  {
+    q: "Do I need to install anything?",
+    a: "No. Benchcrate is a static web app — open a tool page and use it. Saved items persist in your browser's IndexedDB/local storage.",
+  },
 ];
 
 function homeBody() {
@@ -264,21 +284,42 @@ for (const tool of data.tools) {
   const path = toolPath(tool.id);
   writeRoute(
     path,
-    renderPage({ path, title: tool.title, description: tool.description, bodyHtml: toolBody(tool), kind: "tool", page: tool }),
+    renderPage({
+      path,
+      title: tool.title,
+      description: tool.description,
+      bodyHtml: toolBody(tool),
+      kind: "tool",
+      page: tool,
+    }),
   );
 }
 // Static pages
 for (const page of data.pages) {
   writeRoute(
     page.path,
-    renderPage({ path: page.path, title: page.title, description: page.description, bodyHtml: articleBody(page, "page"), kind: "page", page }),
+    renderPage({
+      path: page.path,
+      title: page.title,
+      description: page.description,
+      bodyHtml: articleBody(page, "page"),
+      kind: "page",
+      page,
+    }),
   );
 }
 // Guides
 for (const guide of data.guides) {
   writeRoute(
     guide.path,
-    renderPage({ path: guide.path, title: guide.title, description: guide.description, bodyHtml: articleBody(guide, "guide"), kind: "guide", page: guide }),
+    renderPage({
+      path: guide.path,
+      title: guide.title,
+      description: guide.description,
+      bodyHtml: articleBody(guide, "guide"),
+      kind: "guide",
+      page: guide,
+    }),
   );
 }
 // 404 (not in sitemap)
@@ -287,21 +328,32 @@ writeFileSync(
   renderPage({
     path: "/404/",
     title: `Page not found | ${SITE_NAME}`,
-    description: "This page does not exist on Benchcrate. Browse the free local-first developer tools instead.",
-    bodyHtml: `<h1>Page not found</h1><p>That URL doesn't exist on Benchcrate. Try the <a href="/">homepage</a> or a popular tool:</p><ul>${data.tools.slice(0, 6).map((t) => `<li><a href="${esc(toolPath(t.id))}">${esc(t.h1)}</a></li>`).join("")}</ul>`,
+    description:
+      "This page does not exist on Benchcrate. Browse the free local-first developer tools instead.",
+    bodyHtml: `<h1>Page not found</h1><p>That URL doesn't exist on Benchcrate. Try the <a href="/">homepage</a> or a popular tool:</p><ul>${data.tools
+      .slice(0, 6)
+      .map((t) => `<li><a href="${esc(toolPath(t.id))}">${esc(t.h1)}</a></li>`)
+      .join("")}</ul>`,
     kind: "page",
-    page: { title: `Page not found | ${SITE_NAME}`, description: "This page does not exist on Benchcrate." },
+    page: {
+      title: `Page not found | ${SITE_NAME}`,
+      description: "This page does not exist on Benchcrate.",
+    },
     robotsNoindex: true,
   }),
 );
 
 // sitemap.xml
 const lastmod = new Date().toISOString().slice(0, 10);
-const priority = (p) => (p === "/" ? "1.0" : p.startsWith("/tools/") ? "0.8" : p.startsWith("/guides/") ? "0.6" : "0.5");
+const priority = (p) =>
+  p === "/" ? "1.0" : p.startsWith("/tools/") ? "0.8" : p.startsWith("/guides/") ? "0.6" : "0.5";
 writeFileSync(
   join(distDir, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
-    .map((p) => `  <url><loc>${esc(canonical(p))}</loc><lastmod>${lastmod}</lastmod><priority>${priority(p)}</priority></url>`)
+    .map(
+      (p) =>
+        `  <url><loc>${esc(canonical(p))}</loc><lastmod>${lastmod}</lastmod><priority>${priority(p)}</priority></url>`,
+    )
     .join("\n")}\n</urlset>\n`,
 );
 
@@ -331,4 +383,6 @@ const llms = [
 ].join("\n");
 writeFileSync(join(distDir, "llms.txt"), llms);
 
-console.log(`[prerender] wrote ${routes.length} routes + 404.html, sitemap.xml, robots.txt, llms.txt`);
+console.log(
+  `[prerender] wrote ${routes.length} routes + 404.html, sitemap.xml, robots.txt, llms.txt`,
+);

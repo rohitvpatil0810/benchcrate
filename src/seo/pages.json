@@ -14,15 +14,34 @@
         "JSONPath queries (dot paths, indexes, wildcards, recursive descent) and side-by-side diff of two documents",
         "Import/export JSON files and save documents locally in IndexedDB"
       ],
-      "example": { "label": "Minified input becomes readable output", "input": "{\"name\":\"benchcrate\",\"local\":true}", "output": "{\n  \"name\": \"benchcrate\",\n  \"local\": true\n}" },
+      "example": {
+        "label": "Minified input becomes readable output",
+        "input": "{\"name\":\"benchcrate\",\"local\":true}",
+        "output": "{\n  \"name\": \"benchcrate\",\n  \"local\": true\n}"
+      },
       "faq": [
-        { "q": "Is my JSON uploaded anywhere?", "a": "No. Formatting, validation, tree view and diffing run locally in your browser tab; saved documents stay in your browser's IndexedDB storage." },
-        { "q": "How do I minify JSON?", "a": "Paste your JSON, then choose Minify in the toolbar. The result is a single-line document you can copy or download." },
-        { "q": "What is JSONPath here?", "a": "A small query language for extracting values, for example $.users[*].name lists every user's name. Benchcrate supports field access, indexes, wildcards and recursive descent (..name)." }
+        {
+          "q": "Is my JSON uploaded anywhere?",
+          "a": "No. Formatting, validation, tree view and diffing run locally in your browser tab; saved documents stay in your browser's IndexedDB storage."
+        },
+        {
+          "q": "How do I minify JSON?",
+          "a": "Paste your JSON, then choose Minify in the toolbar. The result is a single-line document you can copy or download."
+        },
+        {
+          "q": "What is JSONPath here?",
+          "a": "A small query language for extracting values, for example $.users[*].name lists every user's name. Benchcrate supports field access, indexes, wildcards and recursive descent (..name)."
+        }
       ],
       "limitations": "JSON numbers keep JavaScript precision limits; very large documents are formatted on the main thread, so multi-megabyte files may take a moment.",
       "related": ["data-studio", "code-converter", "jwt-inspector"],
-      "keywords": ["json formatter", "json validator", "json beautifier", "json minifier", "json viewer online"]
+      "keywords": [
+        "json formatter",
+        "json validator",
+        "json beautifier",
+        "json minifier",
+        "json viewer online"
+      ]
     },
     {
       "id": "api-workbench",
@@ -38,15 +57,33 @@
         "Response viewer with status, duration, size, headers and pretty/raw body toggle",
         "Request history and reusable collections stored locally, plus workspace import/export"
       ],
-      "example": { "label": "A JSON POST", "input": "POST {{base}}/posts  {\"title\":\"hello\"}", "output": "201 Created · { \"id\": 101, \"title\": \"hello\" }" },
+      "example": {
+        "label": "A JSON POST",
+        "input": "POST {{base}}/posts  {\"title\":\"hello\"}",
+        "output": "201 Created · { \"id\": 101, \"title\": \"hello\" }"
+      },
       "faq": [
-        { "q": "Why did my request fail with a CORS error?", "a": "Browsers only let a page read responses from servers that send Access-Control-Allow-Origin headers. If the server doesn't, the request may still reach it but the response is blocked — tools like curl aren't subject to this rule." },
-        { "q": "Is my API traffic routed through Benchcrate servers?", "a": "No backend exists. Requests go directly from your browser to the URL you entered. History and collections are stored only in your browser." },
-        { "q": "Can I send form-data?", "a": "Yes — choose multipart/form-data in the Body tab to add text and file fields, or URL-encoded for key-value pairs." }
+        {
+          "q": "Why did my request fail with a CORS error?",
+          "a": "Browsers only let a page read responses from servers that send Access-Control-Allow-Origin headers. If the server doesn't, the request may still reach it but the response is blocked — tools like curl aren't subject to this rule."
+        },
+        {
+          "q": "Is my API traffic routed through Benchcrate servers?",
+          "a": "No backend exists. Requests go directly from your browser to the URL you entered. History and collections are stored only in your browser."
+        },
+        {
+          "q": "Can I send form-data?",
+          "a": "Yes — choose multipart/form-data in the Body tab to add text and file fields, or URL-encoded for key-value pairs."
+        }
       ],
       "limitations": "Subject to browser CORS and mixed-content rules; there is no proxy, so CORS-restricted endpoints cannot be read from the browser.",
       "related": ["curl-converter", "json-studio", "jwt-inspector"],
-      "keywords": ["api client online", "http request tester", "api request builder", "rest api tester browser"]
+      "keywords": [
+        "api client online",
+        "http request tester",
+        "api request builder",
+        "rest api tester browser"
+      ]
     },
     {
       "id": "encoding-lab",
@@ -63,15 +100,34 @@
         "Unicode inspector: code points, decimal values, UTF-8 bytes and \\u escapes",
         "Text transforms: case conversion, slugify, reverse, ROT13 and more"
       ],
-      "example": { "label": "Base64 of a UTF-8 string", "input": "héllo ✓", "output": "aMOpbGxvIOKckw==" },
+      "example": {
+        "label": "Base64 of a UTF-8 string",
+        "input": "héllo ✓",
+        "output": "aMOpbGxvIOKckw=="
+      },
       "faq": [
-        { "q": "Is Base64 encryption?", "a": "No. Base64 is an encoding, not encryption — anyone can decode it. Never use it to protect secrets; use proper encryption or hashing for that." },
-        { "q": "Why do other decoders fail on my text?", "a": "Many naive decoders assume Latin-1 bytes. Benchcrate converts through UTF-8, so characters like é or ✓ round-trip correctly." },
-        { "q": "What is the difference between URL encoding and Base64?", "a": "URL encoding percent-escapes a few reserved characters for use inside URLs; Base64 re-encodes arbitrary bytes into the A–Z, a–z, 0–9, +, / alphabet." }
+        {
+          "q": "Is Base64 encryption?",
+          "a": "No. Base64 is an encoding, not encryption — anyone can decode it. Never use it to protect secrets; use proper encryption or hashing for that."
+        },
+        {
+          "q": "Why do other decoders fail on my text?",
+          "a": "Many naive decoders assume Latin-1 bytes. Benchcrate converts through UTF-8, so characters like é or ✓ round-trip correctly."
+        },
+        {
+          "q": "What is the difference between URL encoding and Base64?",
+          "a": "URL encoding percent-escapes a few reserved characters for use inside URLs; Base64 re-encodes arbitrary bytes into the A–Z, a–z, 0–9, +, / alphabet."
+        }
       ],
       "limitations": "Hex/binary views operate on UTF-8 bytes; lone surrogates in pasted input are replaced by the standard TextEncoder behavior.",
       "related": ["crypto-lab", "text-toolkit", "jwt-inspector"],
-      "keywords": ["base64 encode decode online", "base64 to text", "url encode decode", "hex converter", "unicode inspector"]
+      "keywords": [
+        "base64 encode decode online",
+        "base64 to text",
+        "url encode decode",
+        "hex converter",
+        "unicode inspector"
+      ]
     },
     {
       "id": "crypto-lab",
@@ -87,15 +143,34 @@
         "Cryptographically secure random bytes (crypto.getRandomValues) as hex or Base64",
         "Runs via the Web Crypto API — requires a secure context (https or localhost)"
       ],
-      "example": { "label": "SHA-256 of \"abc\" (known test vector)", "input": "abc", "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" },
+      "example": {
+        "label": "SHA-256 of \"abc\" (known test vector)",
+        "input": "abc",
+        "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
       "faq": [
-        { "q": "Is SHA-256 encryption?", "a": "No. Hashing is one-way: you cannot recover the input from a digest. Use hashes to verify integrity, and password-hashing functions (bcrypt/Argon2) — not SHA-256 — for stored passwords." },
-        { "q": "What is the difference between SHA-256 and SHA-512?", "a": "Digest size and speed: SHA-256 outputs 256 bits (64 hex chars) and is typically faster on small inputs; SHA-512 outputs 512 bits and is often faster per-byte on 64-bit systems." },
-        { "q": "Are the random bytes really secure?", "a": "They come from crypto.getRandomValues, the operating system's CSPRNG exposed to browsers — suitable for tokens and keys." }
+        {
+          "q": "Is SHA-256 encryption?",
+          "a": "No. Hashing is one-way: you cannot recover the input from a digest. Use hashes to verify integrity, and password-hashing functions (bcrypt/Argon2) — not SHA-256 — for stored passwords."
+        },
+        {
+          "q": "What is the difference between SHA-256 and SHA-512?",
+          "a": "Digest size and speed: SHA-256 outputs 256 bits (64 hex chars) and is typically faster on small inputs; SHA-512 outputs 512 bits and is often faster per-byte on 64-bit systems."
+        },
+        {
+          "q": "Are the random bytes really secure?",
+          "a": "They come from crypto.getRandomValues, the operating system's CSPRNG exposed to browsers — suitable for tokens and keys."
+        }
       ],
       "limitations": "Large files are hashed in memory; extremely large files may strain browser memory limits.",
       "related": ["encoding-lab", "jwt-inspector", "mock-data"],
-      "keywords": ["sha256 hash generator", "sha512 calculator", "hmac generator", "uuid generator online", "random bytes generator"]
+      "keywords": [
+        "sha256 hash generator",
+        "sha512 calculator",
+        "hmac generator",
+        "uuid generator online",
+        "random bytes generator"
+      ]
     },
     {
       "id": "regex-studio",
@@ -111,15 +186,33 @@
         "Replacement preview using $1/$2 backreferences",
         "Regex explainer for common tokens, curated examples, and saved patterns in IndexedDB"
       ],
-      "example": { "label": "Extracting names from emails", "input": "Pattern: ([\\w.+-]+)@([\\w-]+\\.[\\w.]+) · Text: ana@example.com", "output": "Match \"ana@example.com\" — $1 = \"ana\", $2 = \"example.com\"" },
+      "example": {
+        "label": "Extracting names from emails",
+        "input": "Pattern: ([\\w.+-]+)@([\\w-]+\\.[\\w.]+) · Text: ana@example.com",
+        "output": "Match \"ana@example.com\" — $1 = \"ana\", $2 = \"example.com\""
+      },
       "faq": [
-        { "q": "Which regex flavor is used?", "a": "JavaScript regular expressions (the same engine your browser runs), so syntax like (?<name>…) named groups and lookahead behaves as in JS/Node." },
-        { "q": "How do I test against multiple lines?", "a": "Paste multi-line text directly; matches report line and column. Enable the m flag if ^ and $ should mean line boundaries." },
-        { "q": "Are my patterns saved?", "a": "Only if you choose Save pattern — stored locally in IndexedDB, never uploaded." }
+        {
+          "q": "Which regex flavor is used?",
+          "a": "JavaScript regular expressions (the same engine your browser runs), so syntax like (?<name>…) named groups and lookahead behaves as in JS/Node."
+        },
+        {
+          "q": "How do I test against multiple lines?",
+          "a": "Paste multi-line text directly; matches report line and column. Enable the m flag if ^ and $ should mean line boundaries."
+        },
+        {
+          "q": "Are my patterns saved?",
+          "a": "Only if you choose Save pattern — stored locally in IndexedDB, never uploaded."
+        }
       ],
       "limitations": "The explainer is a heuristic for common tokens, not a full grammar tutorial; catastrophic-backtracking patterns can slow the tab.",
       "related": ["text-toolkit", "encoding-lab", "log-analyzer"],
-      "keywords": ["regex tester online", "regular expression tester", "regex match highlighting", "regex explained"]
+      "keywords": [
+        "regex tester online",
+        "regular expression tester",
+        "regex match highlighting",
+        "regex explained"
+      ]
     },
     {
       "id": "jwt-inspector",
@@ -135,15 +228,33 @@
         "Signature segment byte length shown, with an explicit not-verified explanation",
         "Structure overview: what each segment and registered claim means"
       ],
-      "example": { "label": "Classic example token payload", "input": "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0.…", "output": "{ \"sub\": \"1234567890\", \"name\": \"John Doe\", \"iat\": 1516239022 }" },
+      "example": {
+        "label": "Classic example token payload",
+        "input": "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0.…",
+        "output": "{ \"sub\": \"1234567890\", \"name\": \"John Doe\", \"iat\": 1516239022 }"
+      },
       "faq": [
-        { "q": "Does decoding a JWT verify it?", "a": "No. Anyone can decode and tamper with a JWT; trust comes only from verifying the signature with the issuer's secret or public key. Benchcrate never claims a decoded token is authentic." },
-        { "q": "Why is my token marked expired?", "a": "The exp claim is a Unix timestamp (seconds). If that moment is in the past, the token is expired by definition, whatever a server might still accept." },
-        { "q": "Is it safe to paste tokens here?", "a": "Decoding happens locally and nothing is sent anywhere, but treat real credentials carefully anyway — don't paste production tokens into any web page." }
+        {
+          "q": "Does decoding a JWT verify it?",
+          "a": "No. Anyone can decode and tamper with a JWT; trust comes only from verifying the signature with the issuer's secret or public key. Benchcrate never claims a decoded token is authentic."
+        },
+        {
+          "q": "Why is my token marked expired?",
+          "a": "The exp claim is a Unix timestamp (seconds). If that moment is in the past, the token is expired by definition, whatever a server might still accept."
+        },
+        {
+          "q": "Is it safe to paste tokens here?",
+          "a": "Decoding happens locally and nothing is sent anywhere, but treat real credentials carefully anyway — don't paste production tokens into any web page."
+        }
       ],
       "limitations": "Decoding only: no signature verification, no key fetching (jwks), no algorithm enforcement.",
       "related": ["encoding-lab", "crypto-lab", "api-workbench"],
-      "keywords": ["jwt decoder online", "decode jwt token", "jwt expiry checker", "jwt claims inspector"]
+      "keywords": [
+        "jwt decoder online",
+        "decode jwt token",
+        "jwt expiry checker",
+        "jwt claims inspector"
+      ]
     },
     {
       "id": "text-toolkit",
@@ -159,15 +270,31 @@
         "Case conversions: UPPER, lower, Title, camelCase, snake_case, kebab-case",
         "Find & replace (case-sensitive option) and live counts: chars, words, lines, sentences, bytes, reading time"
       ],
-      "example": { "label": "Removing duplicate lines", "input": "banana\nApple\nbanana", "output": "banana\nApple" },
+      "example": {
+        "label": "Removing duplicate lines",
+        "input": "banana\nApple\nbanana",
+        "output": "banana\nApple"
+      },
       "faq": [
-        { "q": "How does the diff work?", "a": "It computes a longest-common-subsequence alignment of lines and marks each line as context, added, or removed — the same model as classic diff tools." },
-        { "q": "Is there a size limit?", "a": "Diffing is capped at 2,000 lines per side to keep the page responsive; the other operations handle large lists fine." },
+        {
+          "q": "How does the diff work?",
+          "a": "It computes a longest-common-subsequence alignment of lines and marks each line as context, added, or removed — the same model as classic diff tools."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "Diffing is capped at 2,000 lines per side to keep the page responsive; the other operations handle large lists fine."
+        },
         { "q": "Is my text uploaded?", "a": "No — every operation runs locally in your tab." }
       ],
       "limitations": "Diffs are line-based (not character-intelligent); line-number removal assumes the standard padded format it creates.",
       "related": ["json-studio", "regex-studio", "log-analyzer"],
-      "keywords": ["text diff checker", "compare two texts online", "remove duplicate lines", "sort lines online", "word counter"]
+      "keywords": [
+        "text diff checker",
+        "compare two texts online",
+        "remove duplicate lines",
+        "sort lines online",
+        "word counter"
+      ]
     },
     {
       "id": "color-lab",
@@ -183,15 +310,34 @@
         "WCAG contrast ratio with AA/AAA grades for normal and large text",
         "Linear gradient generator with CSS output"
       ],
-      "example": { "label": "One color, four formats", "input": "#2563eb", "output": "rgb(37, 99, 235) · hsl(221, 83%, 53%) · complementary #eb8b25" },
+      "example": {
+        "label": "One color, four formats",
+        "input": "#2563eb",
+        "output": "rgb(37, 99, 235) · hsl(221, 83%, 53%) · complementary #eb8b25"
+      },
       "faq": [
-        { "q": "What contrast ratio do I need?", "a": "WCAG AA requires 4.5:1 for normal text and 3:1 for large text; AAA raises these to 7:1 and 4.5:1. The checker shows all four grades." },
-        { "q": "What are tints and shades?", "a": "Tints mix a color with white (lighter), shades mix it with black (darker) — useful for building a full palette scale from one base." },
-        { "q": "Does the picker work offline?", "a": "Yes — conversions are pure math in your browser; the native color input is provided by your OS/browser." }
+        {
+          "q": "What contrast ratio do I need?",
+          "a": "WCAG AA requires 4.5:1 for normal text and 3:1 for large text; AAA raises these to 7:1 and 4.5:1. The checker shows all four grades."
+        },
+        {
+          "q": "What are tints and shades?",
+          "a": "Tints mix a color with white (lighter), shades mix it with black (darker) — useful for building a full palette scale from one base."
+        },
+        {
+          "q": "Does the picker work offline?",
+          "a": "Yes — conversions are pure math in your browser; the native color input is provided by your OS/browser."
+        }
       ],
       "limitations": "HSV is computed and displayed but edited through HSL sliders; gradients are linear two-stop CSS only.",
       "related": ["encoding-lab", "code-converter", "mock-data"],
-      "keywords": ["color converter hex rgb hsl", "hex to rgb converter", "color picker online", "wcag contrast checker", "color palette generator"]
+      "keywords": [
+        "color converter hex rgb hsl",
+        "hex to rgb converter",
+        "color picker online",
+        "wcag contrast checker",
+        "color palette generator"
+      ]
     },
     {
       "id": "data-studio",
@@ -207,15 +353,34 @@
         "Syntax-aware errors with line and column where the parser provides them",
         "Collapsible tree view of the parsed value, copy and download of any format"
       ],
-      "example": { "label": "YAML to JSON", "input": "name: benchcrate\nlocal: true", "output": "{\n  \"name\": \"benchcrate\",\n  \"local\": true\n}" },
+      "example": {
+        "label": "YAML to JSON",
+        "input": "name: benchcrate\nlocal: true",
+        "output": "{\n  \"name\": \"benchcrate\",\n  \"local\": true\n}"
+      },
       "faq": [
-        { "q": "How are XML attributes represented in JSON?", "a": "As \"@name\" keys, following the common convention; an element's text becomes \"#text\" when it also has attributes or children, and repeated child tags become arrays." },
-        { "q": "Does XML→JSON→XML round-trip perfectly?", "a": "Not always: comments, processing instructions, mixed-content order and namespace prefixes can be lost or normalized. The mapping is documented on the page." },
-        { "q": "Can TOML output be any JSON?", "a": "No — TOML needs a top-level table, so non-object JSON values are rejected with an explanation rather than silently mangled." }
+        {
+          "q": "How are XML attributes represented in JSON?",
+          "a": "As \"@name\" keys, following the common convention; an element's text becomes \"#text\" when it also has attributes or children, and repeated child tags become arrays."
+        },
+        {
+          "q": "Does XML→JSON→XML round-trip perfectly?",
+          "a": "Not always: comments, processing instructions, mixed-content order and namespace prefixes can be lost or normalized. The mapping is documented on the page."
+        },
+        {
+          "q": "Can TOML output be any JSON?",
+          "a": "No — TOML needs a top-level table, so non-object JSON values are rejected with an explanation rather than silently mangled."
+        }
       ],
       "limitations": "YAML anchors resolve to plain copies; TOML dates become ISO strings in JSON; XML namespaces keep their literal prefixes.",
       "related": ["json-studio", "code-converter", "csv-studio"],
-      "keywords": ["yaml to json converter", "json to yaml", "toml to json", "xml to json converter", "yaml formatter online"]
+      "keywords": [
+        "yaml to json converter",
+        "json to yaml",
+        "toml to json",
+        "xml to json converter",
+        "yaml formatter online"
+      ]
     },
     {
       "id": "cron-builder",
@@ -231,15 +396,33 @@
         "Presets (hourly, daily, weekdays, weekly, monthly…) and @daily-style aliases",
         "Validation with warnings for schedules that can never fire (e.g. February 31)"
       ],
-      "example": { "label": "Weekday mornings", "input": "0 9 * * 1-5", "output": "At 09:00 on Mon, Tue, Wed, Thu, Fri" },
+      "example": {
+        "label": "Weekday mornings",
+        "input": "0 9 * * 1-5",
+        "output": "At 09:00 on Mon, Tue, Wed, Thu, Fri"
+      },
       "faq": [
-        { "q": "What does the day-of-month/day-of-week rule mean?", "a": "In classic cron, if both fields are restricted, a day matches when either matches (e.g. 0 0 1 * 3 runs on the 1st AND every Wednesday). Benchcrate implements and documents that OR rule." },
-        { "q": "Which timezone do servers use?", "a": "Most schedulers interpret cron in the server's timezone, often UTC. Preview your schedule here in UTC before deploying to avoid off-by-hours surprises, especially across DST." },
-        { "q": "Does it support seconds or years?", "a": "Like most cron dialects, this builder targets the standard five fields. Quartz-style six/seven-field variants are out of scope." }
+        {
+          "q": "What does the day-of-month/day-of-week rule mean?",
+          "a": "In classic cron, if both fields are restricted, a day matches when either matches (e.g. 0 0 1 * 3 runs on the 1st AND every Wednesday). Benchcrate implements and documents that OR rule."
+        },
+        {
+          "q": "Which timezone do servers use?",
+          "a": "Most schedulers interpret cron in the server's timezone, often UTC. Preview your schedule here in UTC before deploying to avoid off-by-hours surprises, especially across DST."
+        },
+        {
+          "q": "Does it support seconds or years?",
+          "a": "Like most cron dialects, this builder targets the standard five fields. Quartz-style six/seven-field variants are out of scope."
+        }
       ],
       "limitations": "Five-field Vixie-style dialect only; next runs are searched up to four years ahead.",
       "related": ["time-studio", "log-analyzer", "git-helper"],
-      "keywords": ["cron expression generator", "cron expression explained", "cron next run calculator", "cron builder online"]
+      "keywords": [
+        "cron expression generator",
+        "cron expression explained",
+        "cron next run calculator",
+        "cron builder online"
+      ]
     },
     {
       "id": "csv-studio",
@@ -255,15 +438,33 @@
         "Rename, add and remove columns; add empty rows; copy/download edited CSV",
         "CSV → JSON (array of objects) and JSON → CSV (union of keys, nested values stringified)"
       ],
-      "example": { "label": "CSV with a quoted comma", "input": "name,city\n\"Ada, A.\",London", "output": "[{ \"name\": \"Ada, A.\", \"city\": \"London\" }]" },
+      "example": {
+        "label": "CSV with a quoted comma",
+        "input": "name,city\n\"Ada, A.\",London",
+        "output": "[{ \"name\": \"Ada, A.\", \"city\": \"London\" }]"
+      },
       "faq": [
-        { "q": "How are headers handled?", "a": "The first row becomes the header. Duplicate or empty header names are disambiguated in JSON output (name_2, column_3) so no data is lost." },
-        { "q": "Can it handle large files?", "a": "Parsing handles large inputs, and only the first 200 filtered rows are rendered at a time to keep the page responsive. Exports always include the full edited dataset." },
-        { "q": "Does it guess column types?", "a": "No — CSV is untyped text. Values stay strings in JSON unless you convert them in your own code." }
+        {
+          "q": "How are headers handled?",
+          "a": "The first row becomes the header. Duplicate or empty header names are disambiguated in JSON output (name_2, column_3) so no data is lost."
+        },
+        {
+          "q": "Can it handle large files?",
+          "a": "Parsing handles large inputs, and only the first 200 filtered rows are rendered at a time to keep the page responsive. Exports always include the full edited dataset."
+        },
+        {
+          "q": "Does it guess column types?",
+          "a": "No — CSV is untyped text. Values stay strings in JSON unless you convert them in your own code."
+        }
       ],
       "limitations": "Short rows are padded and long rows truncated to the header width; there is no spreadsheet formula support — this is a data viewer/converter, not Excel.",
       "related": ["json-studio", "mock-data", "data-studio"],
-      "keywords": ["csv to json converter", "json to csv converter", "csv viewer online", "csv editor online"]
+      "keywords": [
+        "csv to json converter",
+        "json to csv converter",
+        "csv viewer online",
+        "csv editor online"
+      ]
     },
     {
       "id": "code-converter",
@@ -279,15 +480,33 @@
         "Python @dataclass models with Optional[...] and correct field ordering",
         "Custom root type name and indentation; copy or download the generated file"
       ],
-      "example": { "label": "JSON object to TypeScript", "input": "{\"id\": 7, \"tags\": [\"a\"]}", "output": "interface Root {\n  id: number;\n  tags: string[];\n}" },
+      "example": {
+        "label": "JSON object to TypeScript",
+        "input": "{\"id\": 7, \"tags\": [\"a\"]}",
+        "output": "interface Root {\n  id: number;\n  tags: string[];\n}"
+      },
       "faq": [
-        { "q": "How are optional and nullable fields decided?", "a": "If a property is missing from some elements of an array (or from merged samples), it becomes optional. If it is ever null, the type becomes nullable (| null, pointer in Go, Optional in Python)." },
-        { "q": "Are dates detected?", "a": "ISO-8601 date-time strings become time.Time in Go and OffsetDateTime in Java; TypeScript and Python keep them as string — annotate further in your codebase as needed." },
-        { "q": "Is generation perfect?", "a": "It's a strong starting point: ambiguous or mixed-type fields degrade to unknown/Object/interface{}/Any rather than guessing wrongly. Review names and constraints before production." }
+        {
+          "q": "How are optional and nullable fields decided?",
+          "a": "If a property is missing from some elements of an array (or from merged samples), it becomes optional. If it is ever null, the type becomes nullable (| null, pointer in Go, Optional in Python)."
+        },
+        {
+          "q": "Are dates detected?",
+          "a": "ISO-8601 date-time strings become time.Time in Go and OffsetDateTime in Java; TypeScript and Python keep them as string — annotate further in your codebase as needed."
+        },
+        {
+          "q": "Is generation perfect?",
+          "a": "It's a strong starting point: ambiguous or mixed-type fields degrade to unknown/Object/interface{}/Any rather than guessing wrongly. Review names and constraints before production."
+        }
       ],
       "limitations": "Mixed primitive kinds become unions/unknown; there is no schema inference across separate documents beyond array merging.",
       "related": ["json-studio", "data-studio", "api-workbench"],
-      "keywords": ["json to typescript converter", "json to java class", "json to go struct", "json to python dataclass"]
+      "keywords": [
+        "json to typescript converter",
+        "json to java class",
+        "json to go struct",
+        "json to python dataclass"
+      ]
     },
     {
       "id": "sql-studio",
@@ -303,15 +522,33 @@
         "Minify to a single line with comments stripped and literals preserved",
         "Basic structural validation: balanced parentheses, terminated strings/comments"
       ],
-      "example": { "label": "Compact query, formatted", "input": "select a from t where a=1", "output": "SELECT\n  a\nFROM\n  t\nWHERE\n  a = 1" },
+      "example": {
+        "label": "Compact query, formatted",
+        "input": "select a from t where a=1",
+        "output": "SELECT\n  a\nFROM\n  t\nWHERE\n  a = 1"
+      },
       "faq": [
-        { "q": "Does it run my SQL?", "a": "Never. Benchcrate only formats and checks text locally; no database connection exists or is needed." },
-        { "q": "Which dialect should I pick?", "a": "Match your database: PostgreSQL, MySQL, SQLite, or SQL Server (T-SQL). Dialects differ in quoting (\"identifiers\", `backticks`, [brackets]) and functions, which the formatter respects." },
-        { "q": "Can it catch every syntax error?", "a": "No — validation here is structural (parentheses, unterminated literals/comments). Semantic errors like unknown tables can only be caught by a real database." }
+        {
+          "q": "Does it run my SQL?",
+          "a": "Never. Benchcrate only formats and checks text locally; no database connection exists or is needed."
+        },
+        {
+          "q": "Which dialect should I pick?",
+          "a": "Match your database: PostgreSQL, MySQL, SQLite, or SQL Server (T-SQL). Dialects differ in quoting (\"identifiers\", `backticks`, [brackets]) and functions, which the formatter respects."
+        },
+        {
+          "q": "Can it catch every syntax error?",
+          "a": "No — validation here is structural (parentheses, unterminated literals/comments). Semantic errors like unknown tables can only be caught by a real database."
+        }
       ],
       "limitations": "Formatting follows sql-formatter's dialect rules; stored procedures and exotic vendor syntax may be reformatted conservatively.",
       "related": ["code-converter", "csv-studio", "mock-data"],
-      "keywords": ["sql formatter online", "sql beautifier", "sql minifier", "format sql query postgresql mysql"]
+      "keywords": [
+        "sql formatter online",
+        "sql beautifier",
+        "sql minifier",
+        "format sql query postgresql mysql"
+      ]
     },
     {
       "id": "time-studio",
@@ -327,15 +564,34 @@
         "Date arithmetic (calendar-aware for days/weeks/months/years) and duration breakdowns",
         "Live current timestamp in seconds and milliseconds, refreshed every second"
       ],
-      "example": { "label": "Epoch seconds to a date", "input": "1767225600", "output": "2026-01-01T00:00:00Z · Thu, Jan 1, 2026" },
+      "example": {
+        "label": "Epoch seconds to a date",
+        "input": "1767225600",
+        "output": "2026-01-01T00:00:00Z · Thu, Jan 1, 2026"
+      },
       "faq": [
-        { "q": "Seconds or milliseconds — how can I tell?", "a": "Seconds since 1970 are currently 10 digits; milliseconds are 13. Benchcrate auto-detects by magnitude (>= 1e12 treated as milliseconds) and always shows what it detected." },
-        { "q": "Why is my local converted time off by an hour?", "a": "Usually a timezone or DST difference between you and the source system. Pick the intended IANA zone here — conversions respect DST transitions for that zone." },
-        { "q": "What happens at DST gaps and overlaps?", "a": "Wall times inside a spring-forward gap resolve with the post-transition offset; ambiguous fall-back times pick the first occurrence. The UI notes this explicitly." }
+        {
+          "q": "Seconds or milliseconds — how can I tell?",
+          "a": "Seconds since 1970 are currently 10 digits; milliseconds are 13. Benchcrate auto-detects by magnitude (>= 1e12 treated as milliseconds) and always shows what it detected."
+        },
+        {
+          "q": "Why is my local converted time off by an hour?",
+          "a": "Usually a timezone or DST difference between you and the source system. Pick the intended IANA zone here — conversions respect DST transitions for that zone."
+        },
+        {
+          "q": "What happens at DST gaps and overlaps?",
+          "a": "Wall times inside a spring-forward gap resolve with the post-transition offset; ambiguous fall-back times pick the first occurrence. The UI notes this explicitly."
+        }
       ],
       "limitations": "Calendar arithmetic clamps end-of-month days (Jan 31 + 1 month = Feb 28); timestamps are proleptic Gregorian via native Date.",
       "related": ["cron-builder", "log-analyzer", "api-workbench"],
-      "keywords": ["unix timestamp converter", "epoch converter", "timestamp to date converter", "milliseconds to date", "utc converter"]
+      "keywords": [
+        "unix timestamp converter",
+        "epoch converter",
+        "timestamp to date converter",
+        "milliseconds to date",
+        "utc converter"
+      ]
     },
     {
       "id": "curl-converter",
@@ -351,15 +607,33 @@
         "Warnings for unsupported flags (certificates, proxies, output files…) instead of silent drops",
         "Outputs: browser Fetch, Axios, Python requests, and Java HttpClient"
       ],
-      "example": { "label": "curl becomes Fetch", "input": "curl https://api.example.com/users -H \"Accept: application/json\"", "output": "fetch(\"https://api.example.com/users\", { headers: { \"Accept\": \"application/json\" } })" },
+      "example": {
+        "label": "curl becomes Fetch",
+        "input": "curl https://api.example.com/users -H \"Accept: application/json\"",
+        "output": "fetch(\"https://api.example.com/users\", { headers: { \"Accept\": \"application/json\" } })"
+      },
       "faq": [
-        { "q": "Is my command executed anywhere?", "a": "No. The converter is a pure text parser; nothing runs, and no network request is made." },
-        { "q": "What happens with -F file uploads?", "a": "Form fields are carried over; file fields become filename references with a TODO to attach the real file in your code (your browser can't embed a path from the command)." },
-        { "q": "Why are some flags warned about?", "a": "Flags like --cert, --proxy or -o have no equivalent in the generated snippets, or would be unsafe to translate blindly — they're listed as warnings so nothing is silently lost." }
+        {
+          "q": "Is my command executed anywhere?",
+          "a": "No. The converter is a pure text parser; nothing runs, and no network request is made."
+        },
+        {
+          "q": "What happens with -F file uploads?",
+          "a": "Form fields are carried over; file fields become filename references with a TODO to attach the real file in your code (your browser can't embed a path from the command)."
+        },
+        {
+          "q": "Why are some flags warned about?",
+          "a": "Flags like --cert, --proxy or -o have no equivalent in the generated snippets, or would be unsafe to translate blindly — they're listed as warnings so nothing is silently lost."
+        }
       ],
       "limitations": "Multipart bodies in Java output are a marked scaffold; shell expansions ($VARS, globs, command substitution) are treated as literal text.",
       "related": ["api-workbench", "json-studio", "jwt-inspector"],
-      "keywords": ["curl to fetch converter", "curl to axios", "curl to python requests", "curl to java httpclient"]
+      "keywords": [
+        "curl to fetch converter",
+        "curl to axios",
+        "curl to python requests",
+        "curl to java httpclient"
+      ]
     },
     {
       "id": "git-helper",
@@ -375,15 +649,33 @@
         "Semantic version comparison with prerelease ordering rules",
         "Searchable Git command reference grouped by workflow, each command copyable"
       ],
-      "example": { "label": "Conventional Commit", "input": "type=fix, scope=api, subject=\"handle nulls\"", "output": "fix(api): handle nulls" },
+      "example": {
+        "label": "Conventional Commit",
+        "input": "type=fix, scope=api, subject=\"handle nulls\"",
+        "output": "fix(api): handle nulls"
+      },
       "faq": [
-        { "q": "Does this tool run git in my repository?", "a": "No. Benchcrate is a static web app; it generates text and explanations only. You paste results into your own terminal." },
-        { "q": "Why include .env in templates?", "a": "Because committing secrets is the most common .gitignore failure. Keep a .env.example in version control instead, and ignore the real thing." },
-        { "q": "What format should commit messages use?", "a": "Conventional Commits: type(optional-scope): subject — e.g. feat(parser): support TOML dates. Add ! after the type/scope for breaking changes." }
+        {
+          "q": "Does this tool run git in my repository?",
+          "a": "No. Benchcrate is a static web app; it generates text and explanations only. You paste results into your own terminal."
+        },
+        {
+          "q": "Why include .env in templates?",
+          "a": "Because committing secrets is the most common .gitignore failure. Keep a .env.example in version control instead, and ignore the real thing."
+        },
+        {
+          "q": "What format should commit messages use?",
+          "a": "Conventional Commits: type(optional-scope): subject — e.g. feat(parser): support TOML dates. Add ! after the type/scope for breaking changes."
+        }
       ],
       "limitations": "Templates are curated starter sets, not the exhaustive GitHub template library; semver comparison follows semver.org 2.0.0 rules.",
       "related": ["cron-builder", "log-analyzer", "mock-data"],
-      "keywords": ["gitignore generator", "conventional commit generator", "branch name generator", "semver compare online"]
+      "keywords": [
+        "gitignore generator",
+        "conventional commit generator",
+        "branch name generator",
+        "semver compare online"
+      ]
     },
     {
       "id": "log-analyzer",
@@ -399,15 +691,34 @@
         "Counts per level and a repeated-messages leaderboard (click to filter)",
         "Export the filtered view as .log or JSON; nothing leaves the tab"
       ],
-      "example": { "label": "Spring Boot line", "input": "2026-01-15T08:00:01 ERROR com.example.App - failed", "output": "Level ERROR · timestamp 2026-01-15T08:00:01 · message \"failed\"" },
+      "example": {
+        "label": "Spring Boot line",
+        "input": "2026-01-15T08:00:01 ERROR com.example.App - failed",
+        "output": "Level ERROR · timestamp 2026-01-15T08:00:01 · message \"failed\""
+      },
       "faq": [
-        { "q": "Is my log file uploaded?", "a": "No. Parsing and filtering happen locally in your browser tab; exports are downloads you create. Still avoid pasting production secrets into any tool." },
-        { "q": "Which formats are recognized?", "a": "ISO-timestamp lines with a level token (Spring Boot, Node, generic), bracketed levels like [INFO], syslog (\"Jan 15 08:00:06 host process:\"), and JSON lines with level/time/msg-style keys. Unrecognized lines are kept as UNKNOWN, never dropped." },
-        { "q": "Can it handle big files?", "a": "Parsing is efficient and rendering is capped at the first 300 matching rows (filters/exports always cover the full set), so large files stay responsive." }
+        {
+          "q": "Is my log file uploaded?",
+          "a": "No. Parsing and filtering happen locally in your browser tab; exports are downloads you create. Still avoid pasting production secrets into any tool."
+        },
+        {
+          "q": "Which formats are recognized?",
+          "a": "ISO-timestamp lines with a level token (Spring Boot, Node, generic), bracketed levels like [INFO], syslog (\"Jan 15 08:00:06 host process:\"), and JSON lines with level/time/msg-style keys. Unrecognized lines are kept as UNKNOWN, never dropped."
+        },
+        {
+          "q": "Can it handle big files?",
+          "a": "Parsing is efficient and rendering is capped at the first 300 matching rows (filters/exports always cover the full set), so large files stay responsive."
+        }
       ],
       "limitations": "Detection is heuristic, not guaranteed parsing; syslog timestamps assume the current year; time-range filters exclude lines without detected timestamps.",
       "related": ["regex-studio", "text-toolkit", "time-studio"],
-      "keywords": ["log analyzer online", "log viewer online", "log parser", "log level analyzer", "spring boot log parser"]
+      "keywords": [
+        "log analyzer online",
+        "log viewer online",
+        "log parser",
+        "log level analyzer",
+        "spring boot log parser"
+      ]
     },
     {
       "id": "mock-data",
@@ -423,15 +734,34 @@
         "Deterministic output per seed — same seed and config reproduce the same dataset",
         "JSON or CSV output (1–1000 records), copy or download"
       ],
-      "example": { "label": "Seeded user records", "input": "seed=benchcrate, fields: name, email, id (uuid)", "output": "[{ \"name\": \"Ada Novak\", \"email\": \"ada.novak57@example.com\", \"id\": \"c3cc71b8-…\" }]" },
+      "example": {
+        "label": "Seeded user records",
+        "input": "seed=benchcrate, fields: name, email, id (uuid)",
+        "output": "[{ \"name\": \"Ada Novak\", \"email\": \"ada.novak57@example.com\", \"id\": \"c3cc71b8-…\" }]"
+      },
       "faq": [
-        { "q": "Is the generated data real people?", "a": "No. Everything comes from built-in word lists and a seeded PRNG. Names may coincidentally resemble real people, but no real personal data is used or embedded." },
-        { "q": "What does the seed do?", "a": "It initializes the PRNG. The same seed with the same field/schema configuration always produces the same dataset — handy for reproducible tests and bug reports." },
-        { "q": "How much of JSON Schema is supported?", "a": "Types, properties, required, items with min/maxItems, string formats (email, uuid, date, date-time, uri, phone), numeric bounds, enums and const. Keywords like pattern are ignored." }
+        {
+          "q": "Is the generated data real people?",
+          "a": "No. Everything comes from built-in word lists and a seeded PRNG. Names may coincidentally resemble real people, but no real personal data is used or embedded."
+        },
+        {
+          "q": "What does the seed do?",
+          "a": "It initializes the PRNG. The same seed with the same field/schema configuration always produces the same dataset — handy for reproducible tests and bug reports."
+        },
+        {
+          "q": "How much of JSON Schema is supported?",
+          "a": "Types, properties, required, items with min/maxItems, string formats (email, uuid, date, date-time, uri, phone), numeric bounds, enums and const. Keywords like pattern are ignored."
+        }
       ],
       "limitations": "CSV flattens nested values as JSON strings; in schema mode, optional properties appear in roughly 85% of records.",
       "related": ["csv-studio", "code-converter", "json-studio"],
-      "keywords": ["mock data generator", "fake json generator", "dummy user data generator", "json schema faker", "test data generator online"]
+      "keywords": [
+        "mock data generator",
+        "fake json generator",
+        "dummy user data generator",
+        "json schema faker",
+        "test data generator online"
+      ]
     }
   ],
   "pages": [
@@ -443,9 +773,24 @@
       "h1": "About Benchcrate",
       "intro": "Benchcrate is a local-first developer workstation: eighteen focused utilities for everyday engineering work that run entirely in your browser tab.",
       "sections": [
-        { "h2": "Why local-first?", "body": ["Most developer utilities — formatters, converters, hashers, decoders — need nothing more than your browser. Sending payloads, tokens and logs to a server to format JSON is unnecessary risk, so Benchcrate never uploads your input. There is no Benchcrate backend, no account system, and no telemetry. The single exception is API Workbench, which sends requests only to endpoints you choose, because that is its job."] },
-        { "h2": "How it works", "body": ["Each tool is a small, focused module: pure parsing/formatting logic in TypeScript, rendered with React. Workspaces persist only in your browser (IndexedDB for documents, history and collections; localStorage for small preferences like theme and open tabs). Current documentation lives in the repository's README and AGENTS.md; this site's tool pages describe each utility's behaviour, formats and limits."] },
-        { "h2": "Principles", "body": ["Local before cloud. Every visible control works. No dark patterns, no fake scarcity, no keyword-stuffed content farms. Pages are readable without JavaScript and the tools themselves are the product — the text around them exists to answer questions and explain trade-offs accurately."] }
+        {
+          "h2": "Why local-first?",
+          "body": [
+            "Most developer utilities — formatters, converters, hashers, decoders — need nothing more than your browser. Sending payloads, tokens and logs to a server to format JSON is unnecessary risk, so Benchcrate never uploads your input. There is no Benchcrate backend, no account system, and no telemetry. The single exception is API Workbench, which sends requests only to endpoints you choose, because that is its job."
+          ]
+        },
+        {
+          "h2": "How it works",
+          "body": [
+            "Each tool is a small, focused module: pure parsing/formatting logic in TypeScript, rendered with React. Workspaces persist only in your browser (IndexedDB for documents, history and collections; localStorage for small preferences like theme and open tabs). Current documentation lives in the repository's README and AGENTS.md; this site's tool pages describe each utility's behaviour, formats and limits."
+          ]
+        },
+        {
+          "h2": "Principles",
+          "body": [
+            "Local before cloud. Every visible control works. No dark patterns, no fake scarcity, no keyword-stuffed content farms. Pages are readable without JavaScript and the tools themselves are the product — the text around them exists to answer questions and explain trade-offs accurately."
+          ]
+        }
       ],
       "related": ["json-studio", "api-workbench", "crypto-lab"]
     },
@@ -457,10 +802,30 @@
       "h1": "Privacy Policy",
       "intro": "Benchcrate is designed so that your data stays on your device. This page describes exactly what that means in practice.",
       "sections": [
-        { "h2": "Local processing", "body": ["Formatting, conversion, hashing, parsing and analysis all run in your browser tab. Benchcrate operates no server that receives your input, and we cannot read, sell or disclose data we never receive. When you load the site, your browser still contacts the hosting provider like any website visit (IP address, user agent, requested files in server logs) — that is infrastructure, not Benchcrate application data."] },
-        { "h2": "API Workbench requests", "body": ["The API Workbench sends HTTP requests from your browser directly to the URL you enter, with the headers and body you configured. Those requests go to your chosen endpoint, not to Benchcrate. Browser CORS rules still apply. Treat tokens you paste into headers with the same care as anywhere else."] },
-        { "h2": "Data stored in your browser", "body": ["Saved JSON documents, API history and collections, saved regex patterns, and preferences such as theme and open tabs are stored in IndexedDB and localStorage on this device/origin. No analytics or tracking code runs on Benchcrate pages."] },
-        { "h2": "Clearing your data", "body": ["Delete individual saved items from within the tools that created them (for example, clear API history or delete saved documents). To wipe everything, clear site data for this origin in your browser's site settings — that removes IndexedDB, localStorage, cache and service data for Benchcrate."] }
+        {
+          "h2": "Local processing",
+          "body": [
+            "Formatting, conversion, hashing, parsing and analysis all run in your browser tab. Benchcrate operates no server that receives your input, and we cannot read, sell or disclose data we never receive. When you load the site, your browser still contacts the hosting provider like any website visit (IP address, user agent, requested files in server logs) — that is infrastructure, not Benchcrate application data."
+          ]
+        },
+        {
+          "h2": "API Workbench requests",
+          "body": [
+            "The API Workbench sends HTTP requests from your browser directly to the URL you enter, with the headers and body you configured. Those requests go to your chosen endpoint, not to Benchcrate. Browser CORS rules still apply. Treat tokens you paste into headers with the same care as anywhere else."
+          ]
+        },
+        {
+          "h2": "Data stored in your browser",
+          "body": [
+            "Saved JSON documents, API history and collections, saved regex patterns, and preferences such as theme and open tabs are stored in IndexedDB and localStorage on this device/origin. No analytics or tracking code runs on Benchcrate pages."
+          ]
+        },
+        {
+          "h2": "Clearing your data",
+          "body": [
+            "Delete individual saved items from within the tools that created them (for example, clear API history or delete saved documents). To wipe everything, clear site data for this origin in your browser's site settings — that removes IndexedDB, localStorage, cache and service data for Benchcrate."
+          ]
+        }
       ],
       "related": ["api-workbench", "crypto-lab", "log-analyzer"]
     },
@@ -472,9 +837,24 @@
       "h1": "Contact",
       "intro": "Benchcrate is an open, local-first project without a support desk or sales team — and this page won't pretend otherwise.",
       "sections": [
-        { "h2": "Issues and feature requests", "body": ["The fastest route is the project's issue tracker in its source repository: file bugs with the tool name, steps to reproduce or the exact input that failed, and what you expected. Feature requests are welcome in the same place — a short description of the job you'd like done helps more than a long feature list."] },
-        { "h2": "Security reports", "body": ["If you find a security problem (for example, a tool that could leak pasted data), please report it privately through the repository's security advisories if available, or by contacting the maintainer through the repository profile. Do not include real tokens, credentials or production payloads in public issues."] },
-        { "h2": "What not to send", "body": ["Please don't paste private keys, session tokens, production logs or personal data into issues or examples. Synthetic examples reproduce almost every formatting and parsing bug."] }
+        {
+          "h2": "Issues and feature requests",
+          "body": [
+            "The fastest route is the project's issue tracker in its source repository: file bugs with the tool name, steps to reproduce or the exact input that failed, and what you expected. Feature requests are welcome in the same place — a short description of the job you'd like done helps more than a long feature list."
+          ]
+        },
+        {
+          "h2": "Security reports",
+          "body": [
+            "If you find a security problem (for example, a tool that could leak pasted data), please report it privately through the repository's security advisories if available, or by contacting the maintainer through the repository profile. Do not include real tokens, credentials or production payloads in public issues."
+          ]
+        },
+        {
+          "h2": "What not to send",
+          "body": [
+            "Please don't paste private keys, session tokens, production logs or personal data into issues or examples. Synthetic examples reproduce almost every formatting and parsing bug."
+          ]
+        }
       ],
       "related": ["about", "privacy", "docs"]
     },
@@ -486,12 +866,38 @@
       "h1": "Documentation",
       "intro": "Benchcrate is eighteen small tools with one shared rule: your input is processed locally. This index points to each tool's own page, which documents its formats, edge cases and limits.",
       "sections": [
-        { "h2": "Data tools", "body": ["Format, validate and convert structured data without uploading it anywhere."] },
-        { "h2": "Web & API tools", "body": ["Work with HTTP, tokens and web encodings directly in the browser."] },
-        { "h2": "Text, time and logs", "body": ["Everyday text operations, timezone-safe time conversion, and local log analysis."] },
-        { "h2": "Generation tools", "body": ["Generate code models, synthetic datasets, schedules and Git configuration text."] },
-        { "h2": "Keyboard shortcuts", "body": ["Ctrl/Cmd+K opens the command palette (search every tool and action). Alt+1–8 jumps to the first eight modules. Alt+T toggles the theme. Esc closes dialogs. Every tool is fully keyboard navigable."] },
-        { "h2": "Privacy in one paragraph", "body": ["All processing is local except API Workbench requests, which go from your browser to endpoints you choose. Saved items live in IndexedDB/localStorage on this device; clear site data in your browser settings to wipe everything. See the Privacy page for details."] }
+        {
+          "h2": "Data tools",
+          "body": ["Format, validate and convert structured data without uploading it anywhere."]
+        },
+        {
+          "h2": "Web & API tools",
+          "body": ["Work with HTTP, tokens and web encodings directly in the browser."]
+        },
+        {
+          "h2": "Text, time and logs",
+          "body": [
+            "Everyday text operations, timezone-safe time conversion, and local log analysis."
+          ]
+        },
+        {
+          "h2": "Generation tools",
+          "body": [
+            "Generate code models, synthetic datasets, schedules and Git configuration text."
+          ]
+        },
+        {
+          "h2": "Keyboard shortcuts",
+          "body": [
+            "Ctrl/Cmd+K opens the command palette (search every tool and action). Alt+1–8 jumps to the first eight modules. Alt+T toggles the theme. Esc closes dialogs. Every tool is fully keyboard navigable."
+          ]
+        },
+        {
+          "h2": "Privacy in one paragraph",
+          "body": [
+            "All processing is local except API Workbench requests, which go from your browser to endpoints you choose. Saved items live in IndexedDB/localStorage on this device; clear site data in your browser settings to wipe everything. See the Privacy page for details."
+          ]
+        }
       ],
       "related": ["about", "privacy", "contact"]
     }
@@ -505,12 +911,35 @@
       "h1": "How Cron Expressions Work",
       "intro": "A cron expression is five space-separated fields — minute, hour, day of month, month, day of week — that describe when a recurring job runs. Once you can read the five fields, every schedule becomes transparent.",
       "sections": [
-        { "h2": "The five fields", "body": ["Each field can be a star (*, every value), a single number, a list (1,15), a range (1-5), or a step (*/15, or 0-30/10). Month and weekday fields also accept three-letter names (jan, mon). For example, 0 9 * * 1-5 means minute 0 of hour 9, every day of month, every month, Monday–Friday: weekday mornings at 09:00."] },
-        { "h2": "The day-of-month / day-of-week rule", "body": ["The one field pair with a twist: when BOTH day-of-month and day-of-week are restricted, a day matches when either condition matches — not both. So 0 0 1 * 3 runs on the 1st of every month and on every Wednesday. If you want a strict AND, restrict only one of the two fields and encode the other condition differently."] },
-        { "h2": "Steps, ranges and lists combined", "body": ["Steps slice a range: 0-30/10 means 0, 10, 20, 30. A bare */15 starts at the field minimum. Lists can mix single values and ranges where the dialect allows it. The Cron Builder on Benchcrate understands all of these forms and shows the next five run times so you can sanity-check the result instead of guessing."] },
-        { "h2": "Timezones: the silent gotcha", "body": ["Cron has no timezone field. The schedule fires in whatever timezone the executing system uses — usually UTC on servers, local time on a laptop. A 09:00 weekday job is 09:00 server-time, and across DST transitions its UTC offset shifts by an hour. Preview schedules in UTC before deploying, and use a timezone-aware preview (like the Cron Builder's) when it matters."] }
+        {
+          "h2": "The five fields",
+          "body": [
+            "Each field can be a star (*, every value), a single number, a list (1,15), a range (1-5), or a step (*/15, or 0-30/10). Month and weekday fields also accept three-letter names (jan, mon). For example, 0 9 * * 1-5 means minute 0 of hour 9, every day of month, every month, Monday–Friday: weekday mornings at 09:00."
+          ]
+        },
+        {
+          "h2": "The day-of-month / day-of-week rule",
+          "body": [
+            "The one field pair with a twist: when BOTH day-of-month and day-of-week are restricted, a day matches when either condition matches — not both. So 0 0 1 * 3 runs on the 1st of every month and on every Wednesday. If you want a strict AND, restrict only one of the two fields and encode the other condition differently."
+          ]
+        },
+        {
+          "h2": "Steps, ranges and lists combined",
+          "body": [
+            "Steps slice a range: 0-30/10 means 0, 10, 20, 30. A bare */15 starts at the field minimum. Lists can mix single values and ranges where the dialect allows it. The Cron Builder on Benchcrate understands all of these forms and shows the next five run times so you can sanity-check the result instead of guessing."
+          ]
+        },
+        {
+          "h2": "Timezones: the silent gotcha",
+          "body": [
+            "Cron has no timezone field. The schedule fires in whatever timezone the executing system uses — usually UTC on servers, local time on a laptop. A 09:00 weekday job is 09:00 server-time, and across DST transitions its UTC offset shifts by an hour. Preview schedules in UTC before deploying, and use a timezone-aware preview (like the Cron Builder's) when it matters."
+          ]
+        }
       ],
-      "code": { "label": "Every 15 minutes during office hours, weekdays", "code": "*/15 9-17 * * 1-5" },
+      "code": {
+        "label": "Every 15 minutes during office hours, weekdays",
+        "code": "*/15 9-17 * * 1-5"
+      },
       "toolId": "cron-builder",
       "related": ["time-studio", "log-analyzer"]
     },
@@ -522,11 +951,29 @@
       "h1": "Unix Timestamps: Seconds vs Milliseconds",
       "intro": "A Unix timestamp counts elapsed time since 1970-01-01T00:00:00Z. Some systems store seconds (10 digits today), others milliseconds (13 digits) — and confusing the two is a classic bug that produces dates in 1970 or the year 50000.",
       "sections": [
-        { "h2": "Telling them apart", "body": ["Count the digits. Around the 2020s, seconds-since-epoch values are 10 digits (1,600,000,000–1,799,999,999) and milliseconds are 13 digits (the same moment with three trailing zeros). Anything with 13 digits starting 1.6–1.8 trillion is milliseconds; 16 digits is microseconds (JavaScript's Date.UTC era). Benchcrate's Time Studio auto-detects by magnitude and tells you which it assumed."] },
-        { "h2": "Why both exist", "body": ["JavaScript's Date has millisecond resolution, Linux time_t is seconds, and databases variously store either. APIs disagree too: some return epoch seconds in JSON, others milliseconds, others ISO strings. Always check the API contract for the unit — a monthly report bucketed wrong by 1000× is a quiet, expensive bug."] },
-        { "h2": "Converting without timezone bugs", "body": ["A timestamp is an instant — timezones only affect display. Converting epoch → date needs a target zone (UTC is the safe default for debugging); converting a wall-clock date → epoch needs the zone the wall time was meant in, and DST rules for that zone. The Time Studio handles both directions with the full IANA zone list, so a 09:00 in New York stays 09:00 across DST transitions."] }
+        {
+          "h2": "Telling them apart",
+          "body": [
+            "Count the digits. Around the 2020s, seconds-since-epoch values are 10 digits (1,600,000,000–1,799,999,999) and milliseconds are 13 digits (the same moment with three trailing zeros). Anything with 13 digits starting 1.6–1.8 trillion is milliseconds; 16 digits is microseconds (JavaScript's Date.UTC era). Benchcrate's Time Studio auto-detects by magnitude and tells you which it assumed."
+          ]
+        },
+        {
+          "h2": "Why both exist",
+          "body": [
+            "JavaScript's Date has millisecond resolution, Linux time_t is seconds, and databases variously store either. APIs disagree too: some return epoch seconds in JSON, others milliseconds, others ISO strings. Always check the API contract for the unit — a monthly report bucketed wrong by 1000× is a quiet, expensive bug."
+          ]
+        },
+        {
+          "h2": "Converting without timezone bugs",
+          "body": [
+            "A timestamp is an instant — timezones only affect display. Converting epoch → date needs a target zone (UTC is the safe default for debugging); converting a wall-clock date → epoch needs the zone the wall time was meant in, and DST rules for that zone. The Time Studio handles both directions with the full IANA zone list, so a 09:00 in New York stays 09:00 across DST transitions."
+          ]
+        }
       ],
-      "code": { "label": "The same moment, two units", "code": "1767225600        // seconds\n1767225600000     // milliseconds (same instant)" },
+      "code": {
+        "label": "The same moment, two units",
+        "code": "1767225600        // seconds\n1767225600000     // milliseconds (same instant)"
+      },
       "toolId": "time-studio",
       "related": ["cron-builder", "log-analyzer"]
     },
@@ -538,11 +985,29 @@
       "h1": "Converting cURL Commands to Fetch API Code",
       "intro": "API documentation loves cURL. Your frontend needs fetch(). The translation is mechanical — method, URL, headers, body — but the details (quoting, form fields, auth flags) are where hand-conversion goes wrong.",
       "sections": [
-        { "h2": "The basic mapping", "body": ["The URL becomes fetch's first argument (query string included). -X sets method, each -H 'Name: value' becomes a header entry, and -d/--data becomes the body. If no method is given, curl defaults to GET without data and POST with data — fetch needs the method spelled out, so generated code always includes it. JSON bodies are re-emitted as parsed objects when possible, so escaping stays correct."] },
-        { "h2": "Traps: quotes, forms and auth", "body": ["Shell quoting is the first trap: single-quoted JSON, escaped double quotes and backslash line continuations all have to survive tokenization. Form uploads (-F) map to FormData, but a filename in a curl command can't magically become your browser's File object — generated code marks those spots with a TODO. And -u user:pass becomes a Base64 Authorization header; in real code prefer tokens from a proper auth flow over embedded credentials."] },
-        { "h2": "Flags with no equivalent", "body": ["Some curl flags describe curl itself, not the request: -o (write output to a file), -k (skip TLS verification), --cert/--key (client certificates), --resolve (custom DNS mapping). A good converter warns about these instead of silently dropping them — generated code should keep TLS verification on, for example. Benchcrate's converter runs entirely as a text parser: your command is never executed."] }
+        {
+          "h2": "The basic mapping",
+          "body": [
+            "The URL becomes fetch's first argument (query string included). -X sets method, each -H 'Name: value' becomes a header entry, and -d/--data becomes the body. If no method is given, curl defaults to GET without data and POST with data — fetch needs the method spelled out, so generated code always includes it. JSON bodies are re-emitted as parsed objects when possible, so escaping stays correct."
+          ]
+        },
+        {
+          "h2": "Traps: quotes, forms and auth",
+          "body": [
+            "Shell quoting is the first trap: single-quoted JSON, escaped double quotes and backslash line continuations all have to survive tokenization. Form uploads (-F) map to FormData, but a filename in a curl command can't magically become your browser's File object — generated code marks those spots with a TODO. And -u user:pass becomes a Base64 Authorization header; in real code prefer tokens from a proper auth flow over embedded credentials."
+          ]
+        },
+        {
+          "h2": "Flags with no equivalent",
+          "body": [
+            "Some curl flags describe curl itself, not the request: -o (write output to a file), -k (skip TLS verification), --cert/--key (client certificates), --resolve (custom DNS mapping). A good converter warns about these instead of silently dropping them — generated code should keep TLS verification on, for example. Benchcrate's converter runs entirely as a text parser: your command is never executed."
+          ]
+        }
       ],
-      "code": { "label": "curl in, Fetch out", "code": "curl -X POST https://api.example.com/users \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"Ada\"}'" },
+      "code": {
+        "label": "curl in, Fetch out",
+        "code": "curl -X POST https://api.example.com/users \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"Ada\"}'"
+      },
       "toolId": "curl-converter",
       "related": ["api-workbench", "jwt-inspector"]
     },
@@ -554,11 +1019,29 @@
       "h1": "JSON vs YAML vs TOML: When to Use Each",
       "intro": "JSON is the API interchange format, YAML the human-edited config default, and TOML the structured middle ground. They represent similar data with very different failure modes.",
       "sections": [
-        { "h2": "Strictness and comments", "body": ["JSON (RFC 8259) is strict: double quotes only, no comments, no trailing commas — strictness that makes it ideal for machines and APIs. YAML permits comments and several string styles, which humans love and parsers must work harder to validate; a single mis-indented line can change structure silently. TOML permits comments but forbids ambiguity: bare keys, quoted strings, and explicit tables keep its meaning obvious."] },
-        { "h2": "Structure and types", "body": ["JSON has objects, arrays, strings, numbers, booleans and null. YAML adds anchors/aliases (reuse a node by reference), tags, sets and timestamp types — power that converts to JSON with some loss (anchors become copies; custom tags usually vanish). TOML has real datetime types and integers with explicit bases, but its top level must be a table and arrays of tables replace deep nesting — its famous clarity is really its refusal to nest arbitrarily."] },
-        { "h2": "Choosing, and converting safely", "body": ["Pick JSON for APIs and machine output, YAML for human-edited CI/config where comments and brevity matter, TOML for app/tool configuration files (Cargo.toml, pyproject.toml) where explicitness beats compactness. When converting, watch the seams: YAML booleans like 'yes/no/on/off' (v1.1) can become strings; TOML requires a root table; XML mappings need attribute conventions (@name). Benchcrate's Data Studio converts with those rules documented on the page."] }
+        {
+          "h2": "Strictness and comments",
+          "body": [
+            "JSON (RFC 8259) is strict: double quotes only, no comments, no trailing commas — strictness that makes it ideal for machines and APIs. YAML permits comments and several string styles, which humans love and parsers must work harder to validate; a single mis-indented line can change structure silently. TOML permits comments but forbids ambiguity: bare keys, quoted strings, and explicit tables keep its meaning obvious."
+          ]
+        },
+        {
+          "h2": "Structure and types",
+          "body": [
+            "JSON has objects, arrays, strings, numbers, booleans and null. YAML adds anchors/aliases (reuse a node by reference), tags, sets and timestamp types — power that converts to JSON with some loss (anchors become copies; custom tags usually vanish). TOML has real datetime types and integers with explicit bases, but its top level must be a table and arrays of tables replace deep nesting — its famous clarity is really its refusal to nest arbitrarily."
+          ]
+        },
+        {
+          "h2": "Choosing, and converting safely",
+          "body": [
+            "Pick JSON for APIs and machine output, YAML for human-edited CI/config where comments and brevity matter, TOML for app/tool configuration files (Cargo.toml, pyproject.toml) where explicitness beats compactness. When converting, watch the seams: YAML booleans like 'yes/no/on/off' (v1.1) can become strings; TOML requires a root table; XML mappings need attribute conventions (@name). Benchcrate's Data Studio converts with those rules documented on the page."
+          ]
+        }
       ],
-      "code": { "label": "The same config, three ways", "code": "# YAML\nname: benchcrate\nlocal: true\n\n# TOML\nname = \"benchcrate\"\nlocal = true" },
+      "code": {
+        "label": "The same config, three ways",
+        "code": "# YAML\nname: benchcrate\nlocal: true\n\n# TOML\nname = \"benchcrate\"\nlocal = true"
+      },
       "toolId": "data-studio",
       "related": ["json-studio", "csv-studio"]
     }
