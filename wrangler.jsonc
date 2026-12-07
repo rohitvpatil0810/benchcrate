@@ -1,0 +1,19 @@
+{
+  // Benchcrate: static asset-only Worker (prerendered dist/). The custom
+  // domain route below makes Cloudflare manage DNS for the subdomain.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "benchcrate",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "benchcrate.rohitpatil.net",
+      "zone_name": "rohitpatil.net",
+      "custom_domain": true
+    }
+  ]
+}
