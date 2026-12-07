@@ -274,7 +274,7 @@ export function ColorLab() {
         <div className="grid gap-3 lg:grid-cols-2">
           <Panel title="WCAG contrast checker">
             <div className="space-y-3">
-              <div className="flex flex-wrap items-end gap-2">
+              <div className="flex flex-wrap items-start gap-2">
                 <Field label="Text color">
                   <div className="flex gap-1">
                     <input
@@ -311,6 +311,7 @@ export function ColorLab() {
                 </Field>
                 <Button
                   variant="ghost"
+                  className="mt-5"
                   onClick={() => {
                     setFg(bg);
                     setBg(fg);

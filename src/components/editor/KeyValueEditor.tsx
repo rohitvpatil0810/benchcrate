@@ -1,7 +1,18 @@
 import { Plus, X } from "lucide-react";
 import { Button, IconButton, Input } from "@/components/common/ui";
-import type { KvRow } from "../types/types";
-import { emptyRow } from "../utils/request";
+export interface KvRowItem {
+  id: string;
+  key: string;
+  value: string;
+  enabled: boolean;
+}
+
+const emptyRow = (): KvRowItem => ({
+  id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+  key: "",
+  value: "",
+  enabled: true,
+});
 
 export function KeyValueEditor({
   label,
@@ -9,10 +20,10 @@ export function KeyValueEditor({
   onChange,
 }: {
   label: string;
-  rows: KvRow[];
-  onChange: (rows: KvRow[]) => void;
+  rows: KvRowItem[];
+  onChange: (rows: KvRowItem[]) => void;
 }) {
-  const update = (id: string, patch: Partial<KvRow>) =>
+  const update = (id: string, patch: Partial<KvRowItem>) =>
     onChange(rows.map((r) => (r.id === id ? { ...r, ...patch } : r)));
   return (
     <div className="space-y-1.5">

@@ -69,18 +69,23 @@ export function Field({
     <div className="space-y-1">
       <label
         htmlFor={htmlFor}
-        className="block text-[11px] font-medium uppercase tracking-wide text-zinc-500"
+        className="block h-4 text-[11px] font-medium uppercase tracking-wide text-zinc-500"
       >
         {label}
       </label>
       {children}
-      {error ? (
-        <p role="alert" className="text-xs text-red-600 dark:text-red-400">
-          {error}
-        </p>
-      ) : hint ? (
-        <p className="text-xs text-zinc-500">{hint}</p>
-      ) : null}
+      {/* Hint/error slot always reserves one line so controls in a row align
+          whether or not a given field has a hint. Bare siblings in such rows
+          should offset by mt-5 (label h-4 + space-y-1 gap) and use items-start. */}
+      <p
+        role={error ? "alert" : undefined}
+        className={cx(
+          "min-h-4 text-xs",
+          error ? "text-red-600 dark:text-red-400" : "text-zinc-500",
+        )}
+      >
+        {error ?? hint ?? ""}
+      </p>
     </div>
   );
 }
@@ -130,12 +135,19 @@ export function Select({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
 }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  const textOf = (node: ReactNode): string =>
+    typeof node === "string" || typeof node === "number"
+      ? String(node)
+      : Array.isArray(node)
+        ? node.map(textOf).join("")
+        : isValidElement(node)
+          ? textOf((node.props as { children?: ReactNode }).children)
+          : "";
   const options: SelectOption[] = [];
   Children.forEach(children, (child) => {
     if (isValidElement(child) && child.type === "option") {
       const p = child.props as { value?: string; disabled?: boolean; children?: ReactNode };
-      const label =
-        typeof p.children === "string" || typeof p.children === "number" ? String(p.children) : "";
+      const label = textOf(p.children);
       options.push({ value: p.value ?? label, label, disabled: Boolean(p.disabled) });
     }
   });

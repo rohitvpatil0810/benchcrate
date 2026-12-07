@@ -138,7 +138,7 @@ export function EncodingLab() {
           </div>
         )}
         {tool === "transform" && (
-          <div className="flex items-end gap-2">
+          <div className="flex items-start gap-2">
             <Field label="Transform">
               <Select
                 aria-label="Transform"
@@ -151,7 +151,9 @@ export function EncodingLab() {
                 ))}
               </Select>
             </Field>
-            <CopyButton text={output} label="Copy output" />
+            <span className="mt-5">
+              <CopyButton text={output} label="Copy output" />
+            </span>
           </div>
         )}
 
