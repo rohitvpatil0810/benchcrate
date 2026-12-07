@@ -1,4 +1,12 @@
-import { format as formatSqlLib } from "sql-formatter";
+import {
+  formatDialect,
+  mysql,
+  postgresql,
+  sqlite,
+  sql,
+  transactsql,
+  type DialectOptions,
+} from "sql-formatter";
 
 export type SqlDialect = "postgresql" | "mysql" | "sqlite" | "transactsql" | "standard";
 export type KeywordCase = "upper" | "lower" | "preserve";
@@ -11,9 +19,19 @@ export interface SqlFormatOptions {
   linesBetweenQueries: number;
 }
 
+const DIALECT_FORMATTERS: Record<SqlDialect, DialectOptions> = {
+  postgresql,
+  mysql,
+  sqlite,
+  transactsql,
+  standard: sql,
+};
+
 export function formatSql(sql: string, opts: SqlFormatOptions): string {
-  return formatSqlLib(sql, {
-    language: opts.dialect === "standard" ? "sql" : opts.dialect,
+  // Per-dialect imports let the bundler tree-shake the other ~15 dialects
+  // bundled by the language-string entry point.
+  return formatDialect(sql, {
+    dialect: DIALECT_FORMATTERS[opts.dialect],
     tabWidth: opts.tabWidth,
     useTabs: opts.useTabs,
     keywordCase: opts.keywordCase,
