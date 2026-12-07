@@ -1,6 +1,6 @@
 /**
  * Parse a cURL command string into structured request data and generate
- * equivalent client code. This is a pure text parser — the command is
+ * equivalent client code. This is a pure text parser, the command is
  * never executed or evaluated.
  */
 
@@ -168,7 +168,7 @@ export function parseCurl(command: string): ParsedCurl {
   let tokens = tokenizeShell(command);
   if (tokens[0] === "$") tokens = tokens.slice(1);
   if (tokens[0] !== "curl")
-    warnings.push("Input does not start with `curl` — parsing the rest as arguments anyway.");
+    warnings.push("Input does not start with `curl`, parsing the rest as arguments anyway.");
   if (tokens.length <= 1 && tokens[0] === "curl") {
     return {
       method: "GET",

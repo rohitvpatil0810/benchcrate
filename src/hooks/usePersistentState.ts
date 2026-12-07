@@ -17,7 +17,7 @@ export function usePersistentState<T>(key: string, initial: T) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      /* storage full/blocked — state still works in-memory */
+      /* storage full/blocked, state still works in-memory */
     }
   }, [key, value]);
   return [value, setValue] as const;

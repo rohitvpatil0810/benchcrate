@@ -57,7 +57,7 @@ export function GitHelper() {
     <div className="h-full overflow-auto p-3 md:p-4">
       <div className="mx-auto flex max-w-6xl flex-col gap-3">
         <p className="text-sm text-zinc-500">
-          Generators and references only — Benchcrate never runs Git commands against your
+          Generators and references only. Benchcrate never runs Git commands against your
           repository.
         </p>
 

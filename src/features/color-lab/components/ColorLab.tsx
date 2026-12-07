@@ -264,7 +264,7 @@ export function ColorLab() {
                   />
                 ))}
                 <span className="self-center text-xs text-zinc-400">
-                  Quick presets — palette updates automatically.
+                  Quick presets, palette updates automatically.
                 </span>
               </div>
             </Panel>
@@ -326,7 +326,7 @@ export function ColorLab() {
                     className="rounded-md border border-zinc-200 p-3 dark:border-zinc-700"
                     style={{ background: bg, color: fg }}
                   >
-                    <p className="text-sm font-medium">Sample text — The quick brown fox</p>
+                    <p className="text-sm font-medium">Sample text. The quick brown fox</p>
                     <p className="text-xs">
                       Small text (needs 4.5:1 for AA) ·{" "}
                       <span className="text-base font-semibold">Large text</span> (needs 3:1)

@@ -191,7 +191,7 @@ export function SqlStudio() {
             placeholder="SELECT …"
           />
           <p className="pt-2 text-xs text-zinc-400">
-            {input.length.toLocaleString()} chars · Editing utility only — Benchcrate never executes
+            {input.length.toLocaleString()} chars · Editing utility only. Benchcrate never executes
             SQL.
           </p>
         </Panel>

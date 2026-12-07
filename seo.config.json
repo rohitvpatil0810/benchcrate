@@ -1,6 +1,6 @@
 {
   "siteUrl": "https://benchcrate.dev",
   "siteName": "Benchcrate",
-  "defaultTitle": "Benchcrate — Free Online Developer Tools, Local-First",
+  "defaultTitle": "Benchcrate: Free Online Developer Tools, Local-First",
   "defaultDescription": "Free local-first developer tools in your browser: JSON formatter, API workbench, encoding, crypto, regex, JWT, YAML/TOML/XML, SQL, CSV, cron and more. No uploads, no accounts."
 }

@@ -89,7 +89,7 @@ export function JwtInspector() {
                     {typeof d.payload.exp === "number" ? (
                       <>
                         {" "}
-                        — expires {formatNumericDate(d.payload.exp)} (
+                        , expires {formatNumericDate(d.payload.exp)} (
                         {relativeFromNow(d.payload.exp)}).
                       </>
                     ) : (
@@ -105,8 +105,8 @@ export function JwtInspector() {
               className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
               role="note"
             >
-              <strong>Decoded ≠ authentic.</strong> Anyone can decode a JWT — the signature segment
-              ({d.signatureBytes} bytes) is shown but <em>not verified</em> here. Authenticity
+              <strong>Decoded ≠ authentic.</strong> Anyone can decode a JWT, the signature segment (
+              {d.signatureBytes} bytes) is shown but <em>not verified</em> here. Authenticity
               requires verifying the signature with the issuer&apos;s key/algorithm (e.g. HS256
               secret or RS256 public key) on a trusted backend.
             </p>
@@ -161,11 +161,11 @@ export function JwtInspector() {
                   <dt className="font-mono text-xs font-medium">
                     signature
                     <span className="block font-sans text-[11px] font-normal text-zinc-400">
-                      Base64url segment — not verified
+                      Base64url segment, not verified
                     </span>
                   </dt>
                   <dd className="min-w-0 break-all font-mono text-xs">
-                    {d.signatureBase64Url || "(empty — alg none?)"}
+                    {d.signatureBase64Url || "(empty, alg none?)"}
                   </dd>
                   <dd className="text-xs text-zinc-500">{d.signatureBytes} bytes</dd>
                 </div>
@@ -175,23 +175,23 @@ export function JwtInspector() {
             <Panel title="Structure">
               <ol className="list-decimal space-y-1 pl-5 text-[13px] text-zinc-600 dark:text-zinc-300">
                 <li>
-                  <strong>Header</strong> — algorithm (
-                  <code className="font-mono text-xs">{String(d.header.alg ?? "—")}</code>) and
+                  <strong>Header</strong>, algorithm (
+                  <code className="font-mono text-xs">{String(d.header.alg ?? "-")}</code>) and
                   type.
                 </li>
                 <li>
-                  <strong>Payload</strong> — claims about the subject; NumericDates are seconds
-                  since epoch.
+                  <strong>Payload</strong>, claims about the subject; NumericDates are seconds since
+                  epoch.
                 </li>
                 <li>
-                  <strong>Signature</strong> — covers{" "}
+                  <strong>Signature</strong>, covers{" "}
                   <code className="font-mono text-xs">header.payload</code>; verify with the
                   issuer&apos;s key before trusting any claim.
                 </li>
               </ol>
               <div className="mt-3 grid sm:grid-cols-2">
                 <KeyValue label="Parts" value="3 (header.payload.signature)" mono={false} />
-                <KeyValue label="Algorithm" value={String(d.header.alg ?? "—")} />
+                <KeyValue label="Algorithm" value={String(d.header.alg ?? "-")} />
               </div>
             </Panel>
           </>

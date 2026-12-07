@@ -2,7 +2,7 @@
  *  Formats recognized: JSON lines (level/time/msg-style keys), ISO-timestamp
  *  lines with a level token (Spring Boot, Node, generic), bracketed levels
  *  ([INFO]), and syslog-style "Mon DD HH:MM:SS host process: message".
- *  Detection is best-effort — unrecognized lines become UNKNOWN entries. */
+ *  Detection is best-effort, unrecognized lines become UNKNOWN entries. */
 
 export type LogLevel = "TRACE" | "DEBUG" | "INFO" | "WARN" | "ERROR" | "UNKNOWN";
 

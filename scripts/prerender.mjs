@@ -17,7 +17,7 @@ const data = JSON.parse(readFileSync(join(root, "src/seo/pages.json"), "utf8"));
 
 const templatePath = join(distDir, "index.html");
 if (!existsSync(templatePath)) {
-  console.error("[prerender] dist/index.html not found — run `vite build` first.");
+  console.error("[prerender] dist/index.html not found, run `vite build` first.");
   process.exit(1);
 }
 const template = readFileSync(templatePath, "utf8");
@@ -163,7 +163,7 @@ function toolBody(p) {
     breadcrumbsHtml([["Home", "/"], [p.h1]]),
     `<h1>${esc(p.h1)}</h1>`,
     `<p>${esc(p.intro)}</p>`,
-    `<p><a href="${esc(toolPath(p.id))}">Open the interactive ${esc(p.h1)} tool</a> — the tool itself runs locally in your browser (JavaScript required).</p>`,
+    `<p><a href="${esc(toolPath(p.id))}">Open the interactive ${esc(p.h1)} tool</a>, the tool itself runs locally in your browser (JavaScript required).</p>`,
     `<h2>Features</h2><ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`,
     `<section><h2>${esc(p.example.label)}</h2><pre>${esc(p.example.input)}</pre><pre>${esc(p.example.output)}</pre></section>`,
     `<p>${esc(p.limitations)}</p>`,
@@ -188,7 +188,7 @@ function articleBody(page, kind) {
       : "";
   const toolsIndex =
     page.id === "docs"
-      ? `<section><h2>All tools</h2><ul>${data.tools.map((t) => `<li><a href="${esc(toolPath(t.id))}">${esc(t.h1)}</a> — ${esc(t.description)}</li>`).join("")}</ul></section>`
+      ? `<section><h2>All tools</h2><ul>${data.tools.map((t) => `<li><a href="${esc(toolPath(t.id))}">${esc(t.h1)}</a> - ${esc(t.description)}</li>`).join("")}</ul></section>`
       : "";
   return [
     breadcrumbsHtml(trail),
@@ -213,7 +213,7 @@ const HOME_FAQ = [
   },
   {
     q: "Do I need to install anything?",
-    a: "No. Benchcrate is a static web app — open a tool page and use it. Saved items persist in your browser's IndexedDB/local storage.",
+    a: "No. Benchcrate is a static web app, open a tool page and use it. Saved items persist in your browser's IndexedDB/local storage.",
   },
 ];
 
@@ -222,7 +222,7 @@ function homeBody() {
     breadcrumbsHtml([["Home"]]),
     `<h1>Free developer tools, entirely local</h1>`,
     `<p>${esc(config.defaultDescription)}</p>`,
-    `<h2>All tools</h2><ul>${data.tools.map((t) => `<li><a href="${esc(toolPath(t.id))}">${esc(t.h1)}</a> — ${esc(t.description)}</li>`).join("")}</ul>`,
+    `<h2>All tools</h2><ul>${data.tools.map((t) => `<li><a href="${esc(toolPath(t.id))}">${esc(t.h1)}</a> - ${esc(t.description)}</li>`).join("")}</ul>`,
     `<h2>Guides</h2><ul>${data.guides.map((g) => `<li><a href="${esc(g.path)}">${esc(g.h1)}</a></li>`).join("")}</ul>`,
     `<section><h2>Frequently asked questions</h2><dl>${HOME_FAQ.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("")}</dl></section>`,
     `<p>Privacy: processing happens locally in your browser. See the <a href="/privacy/">privacy page</a>.</p>`,

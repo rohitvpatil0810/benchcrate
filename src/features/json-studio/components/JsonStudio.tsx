@@ -104,7 +104,7 @@ export function JsonStudio() {
       setSaved(await allRecords<StoredRecord>("json-doc"));
       toast("Document saved locally.");
     } catch {
-      toast("Could not save — IndexedDB unavailable or full.", "err");
+      toast("Could not save. IndexedDB unavailable or full.", "err");
     }
   };
 
@@ -248,7 +248,7 @@ export function JsonStudio() {
 
         {mode === "diff" ? (
           <Panel
-            title="JSON B — differences from A"
+            title="JSON B, differences from A"
             actions={<CopyButton text={second} label="Copy" />}
           >
             <TextArea
@@ -264,7 +264,7 @@ export function JsonStudio() {
                 <ErrorNotice message={`Second document is invalid: ${parsed2.error}`} />
               ) : diffs.length === 0 ? (
                 <p className="text-sm text-emerald-700 dark:text-emerald-400">
-                  No differences — documents are identical.
+                  No differences, documents are identical.
                 </p>
               ) : (
                 <ul className="space-y-1 font-mono text-xs">
@@ -286,8 +286,8 @@ export function JsonStudio() {
                       </span>
                       <span className="text-zinc-700 dark:text-zinc-300">{d.path}</span>
                       <span className="text-zinc-500">
-                        {d.before !== undefined ? JSON.stringify(d.before) : "—"} →{" "}
-                        {d.after !== undefined ? JSON.stringify(d.after) : "—"}
+                        {d.before !== undefined ? JSON.stringify(d.before) : "-"} →{" "}
+                        {d.after !== undefined ? JSON.stringify(d.after) : "-"}
                       </span>
                     </li>
                   ))}

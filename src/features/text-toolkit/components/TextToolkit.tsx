@@ -83,7 +83,7 @@ export function TextToolkit() {
           Clear
         </Button>
         <span className="text-xs text-zinc-400">
-          Operations rewrite the working text — copy it first if you need the original.
+          Operations rewrite the working text, copy it first if you need the original.
         </span>
       </div>
 

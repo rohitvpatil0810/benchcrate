@@ -1,4 +1,4 @@
-# Benchcrate SEO/AEO — Audit Baseline & Keyword Map
+# Benchcrate SEO/AEO: Audit Baseline & Keyword Map
 
 _Last updated: 2026-12-07 (branch `feat/seo-aeo-optimization`). The production
 domain is configured in one place: `seo.config.json` (`siteUrl`). Change it
@@ -9,10 +9,10 @@ structured data all derive from it._
 
 | Area                  | Finding                                                                                                                                                    |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rendering             | Client-rendered Vite SPA. Initial HTML is an empty `<div id="root">` — no tool content without JS.                                                         |
+| Rendering             | Client-rendered Vite SPA. Initial HTML is an empty `<div id="root">`, no tool content without JS.                                                          |
 | Routing               | State-based tabs only; every tool shared the single URL `/`. No per-tool URLs to index.                                                                    |
 | Titles/meta           | One `<title>Benchcrate</title>` and one meta description for the whole app. No canonical, Open Graph, or Twitter tags. Duplicate-title risk on every tool. |
-| Crawlability          | No `robots.txt`, no sitemap. Navigation used `<button>`s — no crawlable anchor links to tools.                                                             |
+| Crawlability          | No `robots.txt`, no sitemap. Navigation used `<button>`s, no crawlable anchor links to tools.                                                              |
 | Structured data       | None.                                                                                                                                                      |
 | Indexation directives | No `noindex` anywhere (good), `<html lang="en">` present.                                                                                                  |
 | Performance           | System fonts (no webfont cost), heavy studios (Data/SQL) already lazy-loaded, main bundle ~435 kB / ~132 kB gzip.                                          |
@@ -20,8 +20,8 @@ structured data all derive from it._
 
 ## Strategy (implemented on this branch)
 
-1. **Routing:** real paths — `/tools/<slug>/` per tool, `/about`, `/privacy`,
-   `/contact`, `/docs`, `/guides/<slug>/` — synced with the existing tab
+1. **Routing:** real paths - `/tools/<slug>/` per tool, `/about`, `/privacy`,
+   `/contact`, `/docs`, `/guides/<slug>/`, synced with the existing tab
    workspace via `history.pushState`; navigation uses real `<a href>` anchors.
 2. **Prerendering:** `npm run build` ends with `scripts/prerender.mjs`, which
    writes a static HTML file per route into `dist/` with route-specific
@@ -68,12 +68,12 @@ structured data all derive from it._
    Use URL Inspection on `/` and a few `/tools/…/` URLs to confirm the
    prerendered HTML is seen without rendering issues.
 2. **Bing Webmaster Tools:** import the site (can import from GSC), submit the
-   same sitemap. IndexNow: supported by Bing/Yandex — wire it at deploy time
+   same sitemap. IndexNow: supported by Bing/Yandex, wire it at deploy time
    if the host supports key-file hosting at the domain root; not coded here
    because it needs the live domain + key management by the deployer.
 3. **Monitoring:** watch Coverage/Pages (indexing), Performance (queries per
    landing page), and Crawl Stats after launch; fix canonical conflicts first.
-4. **Verification tokens** belong in the platforms' DNS/hosting settings —
+4. **Verification tokens** belong in the platforms' DNS/hosting settings -
    never commit secrets or verification tokens to this repo.
 
 ## Implementation results (post-branch work)
@@ -84,8 +84,8 @@ structured data all derive from it._
   content in `#root`; React replaces it on mount, and the SPA keeps the
   metadata in sync on navigation. Verified by raw-HTML inspection of
   representative routes (`/tools/json-formatter/`, `/tools/cron-generator/`).
-- **URLs:** 27 indexable routes — `/`, 18 × `/tools/<slug>/`, `/about/`,
-  `/privacy/`, `/contact/`, `/docs/`, 4 × `/guides/<slug>/` — plus a
+- **URLs:** 27 indexable routes - `/`, 18 × `/tools/<slug>/`, `/about/`,
+  `/privacy/`, `/contact/`, `/docs/`, 4 × `/guides/<slug>/`, plus a
   `noindex` `404.html`. Canonicals use trailing-slash form derived from
   `seo.config.json` (`siteUrl`, change before custom-domain launch).
 - **Discovery files:** `dist/robots.txt` (allow all + sitemap pointer),
@@ -102,7 +102,7 @@ structured data all derive from it._
 - **Performance (local lab, localhost preview via Playwright):** homepage
   FCP ≈170 ms, DOMContentLoaded ≈100–210 ms on most routes. Heavy tools are
   route-lazy (Data Studio ≈120 kB, SQL Studio ≈103 kB after switching to
-  per-dialect `sql-formatter` imports — down from 269 kB). These are
+  per-dialect `sql-formatter` imports, down from 269 kB). These are
   laboratory localhost numbers, **not** field Core Web Vitals; measure real
   CWV in Search Console (CrUX) after launch. Known cost: first SQL Studio
   visit parses its lazy chunk (~1.6 s DCL locally, cached thereafter).
@@ -112,4 +112,4 @@ structured data all derive from it._
 No analytics tracker is installed, by design (local-first privacy). If traffic
 measurement is wanted, prefer a privacy-conscious, cookie-free option
 (e.g. self-hosted Plausible/Umami or Cloudflare Web Analytics) fired only on
-page views/tool opens — never on user input content.
+page views/tool opens, never on user input content.

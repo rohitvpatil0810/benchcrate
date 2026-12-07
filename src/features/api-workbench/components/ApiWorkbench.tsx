@@ -194,7 +194,7 @@ export function ApiWorkbench() {
       setCollections(await allRecords<CollectionEntry>("api-collection"));
       toast("Workspace imported.");
     } catch {
-      toast("Import failed — file is not a valid Benchcrate API workspace export.", "err");
+      toast("Import failed, file is not a valid Benchcrate API workspace export.", "err");
     }
   };
 
@@ -272,8 +272,8 @@ export function ApiWorkbench() {
                       className="flex items-center gap-2 rounded-md border border-amber-200 border-l-4 border-l-amber-400 bg-amber-50 px-3 py-1.5 text-xs text-amber-900 dark:border-amber-900 dark:border-l-amber-500 dark:bg-amber-950/30 dark:text-amber-100"
                     >
                       <Info size={14} className="shrink-0" aria-hidden />
-                      {draft.method} requests can't carry a body in browsers — fetch rejects it.
-                      Your draft is kept but not sent; switch to POST, PUT or PATCH to send it.
+                      {draft.method} requests can't carry a body in browsers, fetch rejects it. Your
+                      draft is kept but not sent; switch to POST, PUT or PATCH to send it.
                     </p>
                   )}
                   <fieldset
@@ -550,7 +550,7 @@ export function ApiWorkbench() {
           >
             <Info size={14} className="shrink-0" aria-hidden />
             <span className="flex-1">
-              Browser <code className="font-mono">fetch</code> respects CORS — servers without CORS
+              Browser <code className="font-mono">fetch</code> respects CORS, servers without CORS
               headers will fail here. Nothing is proxied.
             </span>
             <button

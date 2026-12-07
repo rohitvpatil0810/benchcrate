@@ -49,7 +49,7 @@ function countOutsideQuotes(line: string, delim: string): number {
 /**
  * RFC4180-style parser: quoted fields, "" escapes, delimiters/quotes/newlines
  * inside quotes, CRLF or LF. Rows shorter than the header are padded with "",
- * longer rows are truncated — both reported via the returned `warnings` count
+ * longer rows are truncated, both reported via the returned `warnings` count
  * by caller-visible `error` only for the fatal unterminated-quote case.
  */
 export function parseCsv(text: string, delimiter = ","): CsvParseResult {
@@ -100,7 +100,7 @@ export function parseCsv(text: string, delimiter = ","): CsvParseResult {
   }
   if (inQuotes)
     return {
-      error: "Unterminated quoted field — a quote opened but never closed.",
+      error: "Unterminated quoted field, a quote opened but never closed.",
       delimiter: delim,
     };
   if (field !== "" || row.length > 0) endRow();

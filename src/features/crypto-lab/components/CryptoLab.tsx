@@ -66,7 +66,7 @@ export function CryptoLab() {
     <div className="h-full overflow-auto p-3 md:p-4">
       <div className="mx-auto grid max-w-5xl gap-3">
         <p className="text-sm text-zinc-500">
-          All hashing uses the Web Crypto API in this tab — nothing is uploaded. Requires a secure
+          All hashing uses the Web Crypto API in this tab, nothing is uploaded. Requires a secure
           context (https or localhost).
         </p>
         {error && <ErrorNotice message={error} />}
@@ -159,8 +159,8 @@ export function CryptoLab() {
                     guard(async () =>
                       setVerifyResult(
                         (await verifyHmac(text, hmacKey, verifyTarget, algo))
-                          ? "✓ Match — HMAC is valid for this key and message."
-                          : "✗ No match — message, key, algorithm or value differs.",
+                          ? "✓ Match. HMAC is valid for this key and message."
+                          : "✗ No match, message, key, algorithm or value differs.",
                       ),
                     )
                   }

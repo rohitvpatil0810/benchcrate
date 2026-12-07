@@ -1,6 +1,6 @@
 /**
  * Synthetic mock-data generation. All data is invented locally from word
- * lists — never real personal information. Generation is deterministic for
+ * lists, never real personal information. Generation is deterministic for
  * a given seed (FNV-1a hash -> mulberry32 PRNG).
  */
 

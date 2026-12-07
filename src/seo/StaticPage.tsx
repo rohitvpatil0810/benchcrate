@@ -109,7 +109,7 @@ export function ToolDocDetails({ page, onNavigate }: { page: ToolSeo; onNavigate
   return (
     <details className="shrink-0 border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
       <summary className="cursor-pointer px-4 py-2 text-[13px] font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
-        About this tool — how it works, examples &amp; FAQ
+        About this tool, how it works, examples &amp; FAQ
       </summary>
       <div className="max-h-96 overflow-auto px-4 pb-5">
         <div className="grid gap-6 md:grid-cols-2">
@@ -122,7 +122,7 @@ export function ToolDocDetails({ page, onNavigate }: { page: ToolSeo; onNavigate
             </ul>
             <p className="mt-3 text-[13px] leading-relaxed text-zinc-500">{page.limitations}</p>
             <p className="mt-2 text-[13px] leading-relaxed text-zinc-500">
-              Runs locally in your browser — see the{" "}
+              Runs locally in your browser, see the{" "}
               <Anchor
                 href="/privacy/"
                 onNavigate={onNavigate}
@@ -311,7 +311,7 @@ export function NotFoundView({ onNavigate }: { onNavigate: Navigate }) {
   return (
     <Article
       h1="Page not found"
-      intro="That URL doesn't exist on Benchcrate. The tool you wanted may have moved — try one of these instead:"
+      intro="That URL doesn't exist on Benchcrate. The tool you wanted may have moved, try one of these instead:"
       sections={[]}
       related={MODULES.slice(0, 6).map((m) => m.id)}
       trail={[{ label: "Home", path: "/" }, { label: "Page not found" }]}

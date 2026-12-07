@@ -201,7 +201,7 @@ export const COMMAND_GROUPS: GitCommandGroup[] = [
       { cmd: "git show HEAD~1", description: "Inspect a specific commit" },
       { cmd: "git blame src/app.ts", description: "Who changed each line last, and when" },
       { cmd: "git log --grep=fix -i", description: "Search commit messages (case-insensitive)" },
-      { cmd: "git reflog", description: "Where HEAD has been — your safety net for lost commits" },
+      { cmd: "git reflog", description: "Where HEAD has been, your safety net for lost commits" },
     ],
   },
   {

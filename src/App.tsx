@@ -339,7 +339,7 @@ function Shell() {
                       : "text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900",
                   )}
                 >
-                  {/* Whole capsule (icon + label) is the click target — previously
+                  {/* Whole capsule (icon + label) is the click target, previously
                       only the text was a button, so icon/padding clicks did nothing. */}
                   <button
                     type="button"

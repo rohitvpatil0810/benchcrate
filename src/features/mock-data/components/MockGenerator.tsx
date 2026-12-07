@@ -296,7 +296,7 @@ export function MockGenerator() {
         </Panel>
 
         <Panel
-          title={`Output — ${records.length} record${records.length === 1 ? "" : "s"}`}
+          title={`Output - ${records.length} record${records.length === 1 ? "" : "s"}`}
           actions={<CopyButton text={output} label="Copy" />}
         >
           <TextArea
@@ -312,7 +312,7 @@ export function MockGenerator() {
       </div>
 
       <p className="text-xs text-zinc-500">
-        All data is synthetic, generated locally from word lists — never real personal information,
+        All data is synthetic, generated locally from word lists, never real personal information,
         and never sent anywhere.
       </p>
     </div>

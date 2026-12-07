@@ -1,4 +1,4 @@
-# Benchcrate — Agent Instructions
+# Benchcrate: Agent Instructions
 
 ## Project overview
 
@@ -32,6 +32,7 @@ src/hooks/ src/lib/ src/storage/ (IndexedDB)   src/styles/   public/assets/ logo
 - Keep files focused/small; no monolithic components; no business logic in JSX.
 - Extract hooks/utils when logic is reused or testable. Explicit types, avoid `any`.
 - Meaningful names; comments only for non-obvious details. No deeply nested conditionals.
+- Never use em dashes anywhere: no em dash characters in UI copy, docs, code comments, commit messages, or generated content (including SEO page data and prerendered HTML). Use commas, colons, periods, parentheses, or plain hyphens instead. Before committing, `grep -rn` for the em dash character across the repo (excluding `node_modules/`, `dist/`, and `.git/`) and confirm zero matches.
 - Pure transformations live in `utils/`/`services/` and are unit-tested; components render + wire events.
 
 ## Component conventions
@@ -65,4 +66,4 @@ Conventional Commits, one logical unit per commit, verify before committing, nev
 
 ## UI skill (mandatory)
 
-`.agents/skills/ui-design/SKILL.md` — minimalist Linear/Vercel/GitHub-grade developer-tool aesthetics. No gradients/glow/glassmorphism/decorative clutter. Follow its mandatory design review before marking any UI complete.
+`.agents/skills/ui-design/SKILL.md`, minimalist Linear/Vercel/GitHub-grade developer-tool aesthetics. No gradients/glow/glassmorphism/decorative clutter. Follow its mandatory design review before marking any UI complete.

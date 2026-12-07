@@ -49,7 +49,7 @@ export function RegexStudio() {
   const [pattern, setPattern] = useState(String.raw`[\w.+-]+@[\w-]+\.[\w.-]+`);
   const [flags, setFlags] = useState("g");
   const [text, setText] = useState(
-    "Contact ana@example.com or bob@test.co.uk — no mail for the bot.",
+    "Contact ana@example.com or bob@test.co.uk, no mail for the bot.",
   );
   const [replacement, setReplacement] = useState("[email]");
   const [saved, setSaved] = useState<StoredRecord[]>([]);
@@ -163,7 +163,7 @@ export function RegexStudio() {
 
         {error && (
           <ErrorNotice
-            message={`Invalid pattern: ${error} Fix the pattern — matches update live.`}
+            message={`Invalid pattern: ${error} Fix the pattern, matches update live.`}
           />
         )}
 
@@ -189,7 +189,7 @@ export function RegexStudio() {
 
         <div className="grid gap-3 lg:grid-cols-2">
           <Panel
-            title={`Test text — ${matches.length} match${matches.length === 1 ? "" : "es"}`}
+            title={`Test text - ${matches.length} match${matches.length === 1 ? "" : "es"}`}
             actions={<CopyButton text={text} label="Copy" />}
           >
             <TextArea
@@ -238,7 +238,7 @@ export function RegexStudio() {
                         </td>
                         <td className="py-1.5 font-mono break-all">
                           {m.groups.length === 0 && Object.keys(m.named).length === 0 ? (
-                            <span className="text-zinc-400">—</span>
+                            <span className="text-zinc-400">-</span>
                           ) : (
                             <>
                               {m.groups.map((g, gi) => (
@@ -306,7 +306,7 @@ export function RegexStudio() {
               <EmptyState title="Enter a pattern" hint="A token-by-token reading appears here." />
             )}
             <p className="mt-3 text-xs text-zinc-400">
-              Heuristic for common tokens — verify semantics against MDN for lookarounds,
+              Heuristic for common tokens, verify semantics against MDN for lookarounds,
               backreferences and lazy quantifiers.
             </p>
           </Panel>

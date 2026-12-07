@@ -100,7 +100,7 @@ export function CsvStudio() {
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3">
         <Panel
-          title="CSV input — paste, drop a file, or pick one"
+          title="CSV input, paste, drop a file, or pick one"
           actions={
             <>
               <Button onClick={() => fileRef.current?.click()}>Import file…</Button>
@@ -161,7 +161,7 @@ export function CsvStudio() {
         {!table ? (
           <EmptyState
             title="No table yet"
-            hint="Import or paste CSV above and choose Parse — or drop a .csv file anywhere on this page."
+            hint="Import or paste CSV above and choose Parse, or drop a .csv file anywhere on this page."
           />
         ) : (
           <>
@@ -223,7 +223,7 @@ export function CsvStudio() {
               </span>
             </div>
 
-            <Panel title="Table — click a header to sort; headers are editable">
+            <Panel title="Table, click a header to sort; headers are editable">
               <div className="overflow-auto">
                 <table className="w-full border-collapse text-left text-[13px]">
                   <thead>

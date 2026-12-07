@@ -135,7 +135,7 @@ export function DataStudio() {
 
       {parsed.error && (
         <ErrorNotice
-          message={`Could not parse ${source.toUpperCase()}: ${parsed.error.message}${parsed.error.line ? ` (line ${parsed.error.line}${parsed.error.column ? `, column ${parsed.error.column}` : ""})` : ""} Fix the input — conversion updates live.`}
+          message={`Could not parse ${source.toUpperCase()}: ${parsed.error.message}${parsed.error.line ? ` (line ${parsed.error.line}${parsed.error.column ? `, column ${parsed.error.column}` : ""})` : ""} Fix the input, conversion updates live.`}
         />
       )}
       {convError && <ErrorNotice message={convError} />}

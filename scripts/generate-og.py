@@ -24,7 +24,7 @@ reg = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 d.text((390, 215), "Benchcrate", font=ImageFont.truetype(bold, 96), fill=(250, 250, 250))
 d.text((395, 330), "Free local-first developer tools", font=ImageFont.truetype(reg, 40), fill=(212, 212, 216))
 d.text((95, 510), "JSON · API · Encoding · Crypto · SQL · CSV · Cron · Time · Logs", font=ImageFont.truetype(reg, 27), fill=(161, 161, 170))
-d.text((95, 550), "Runs in your browser — no accounts, no uploads.", font=ImageFont.truetype(reg, 27), fill=(161, 161, 170))
+d.text((95, 550), "Runs in your browser, no accounts, no uploads.", font=ImageFont.truetype(reg, 27), fill=(161, 161, 170))
 
 img.save("public/og-image.png")
 print("wrote public/og-image.png")

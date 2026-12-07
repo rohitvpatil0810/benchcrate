@@ -235,7 +235,7 @@ export function Select({
           isMono && "font-mono",
         )}
       >
-        <span className="min-w-0 flex-1 truncate">{selected?.label ?? "—"}</span>
+        <span className="min-w-0 flex-1 truncate">{selected?.label ?? "-"}</span>
         <ChevronDown
           size={14}
           aria-hidden

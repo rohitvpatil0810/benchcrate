@@ -24,7 +24,7 @@ No excessive gradients, no random glowing elements, no unnecessary glassmorphism
 
 ## D. Developer-tool aesthetics
 
-Reference: Linear, Raycast, VS Code, Sublime Text, Vercel Dashboard, GitHub. Study their restraint, density and keyboard-first feel — but do not copy. Benchcrate identity: flat surfaces, hairline borders, compact density, mono data, single accent (`#2563eb`-family blue / restrained green for success).
+Reference: Linear, Raycast, VS Code, Sublime Text, Vercel Dashboard, GitHub. Study their restraint, density and keyboard-first feel, but do not copy. Benchcrate identity: flat surfaces, hairline borders, compact density, mono data, single accent (`#2563eb`-family blue / restrained green for success).
 
 ## E. Components
 

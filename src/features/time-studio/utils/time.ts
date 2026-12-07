@@ -82,7 +82,7 @@ export function parseUnixInput(raw: string): { ms?: number; unit: DetectedUnit; 
   const abs = Math.abs(n);
   if (abs >= 1e12) return { ms: n, unit: "milliseconds" };
   if (abs >= 1e9) return { ms: n * 1000, unit: "seconds" };
-  // Small numbers (e.g. minutes/ratings) — still interpret as seconds in 2001..2033-ish range check by caller display.
+  // Small numbers (e.g. minutes/ratings), still interpret as seconds in 2001..2033-ish range check by caller display.
   return { ms: n * 1000, unit: "seconds" };
 }
 

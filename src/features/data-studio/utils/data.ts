@@ -134,7 +134,7 @@ function formatElement(el: Element, depth: number): string {
 
 /** Pretty-print XML. Whitespace-only text is dropped; meaningful text is
  *  collapsed and, for mixed content, emitted as its own indented line
- *  (position relative to elements is not preserved — see limitations). */
+ *  (position relative to elements is not preserved, see limitations). */
 export function formatXmlText(text: string): string {
   const { doc, error } = parseXml(text);
   if (error) throw Object.assign(new Error(error.message), error);

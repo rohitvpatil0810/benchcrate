@@ -4,7 +4,7 @@
       "id": "json-studio",
       "slug": "json-formatter",
       "title": "JSON Formatter & Validator Online | Benchcrate",
-      "description": "Format, validate, minify and inspect JSON free in your browser. Collapsible tree, JSONPath queries and side-by-side JSON diff — nothing is uploaded.",
+      "description": "Format, validate, minify and inspect JSON free in your browser. Collapsible tree, JSONPath queries and side-by-side JSON diff, nothing is uploaded.",
       "h1": "JSON Formatter & Validator",
       "intro": "A JSON formatter rewrites compact or messy JSON into readable, consistently indented JSON and flags syntax errors with a position. Benchcrate's JSON Studio formats, minifies, validates, and lets you explore, query and diff documents entirely in your browser.",
       "features": [
@@ -46,10 +46,10 @@
     {
       "id": "api-workbench",
       "slug": "api-workbench",
-      "title": "API Workbench — HTTP Request Tester Online | Benchcrate",
+      "title": "API Workbench: HTTP Request Tester Online | Benchcrate",
       "description": "Build and send HTTP requests from your browser: params, headers, form-data bodies, environment variables, history and collections. No account needed.",
-      "h1": "API Workbench — HTTP Request Tester",
-      "intro": "An API workbench (HTTP client) lets you compose a request — method, URL, query parameters, headers and body — send it, and inspect the status, headers and response body. Benchcrate's runs on the browser Fetch API, so requests go directly from your browser to the endpoint you choose.",
+      "h1": "API Workbench: HTTP Request Tester",
+      "intro": "An API workbench (HTTP client) lets you compose a request, method, URL, query parameters, headers and body, send it, and inspect the status, headers and response body. Benchcrate's runs on the browser Fetch API, so requests go directly from your browser to the endpoint you choose.",
       "features": [
         "GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS with query/header editors",
         "Raw, URL-encoded and multipart/form-data bodies (GET/HEAD bodies are blocked by browsers and disabled here)",
@@ -65,7 +65,7 @@
       "faq": [
         {
           "q": "Why did my request fail with a CORS error?",
-          "a": "Browsers only let a page read responses from servers that send Access-Control-Allow-Origin headers. If the server doesn't, the request may still reach it but the response is blocked — tools like curl aren't subject to this rule."
+          "a": "Browsers only let a page read responses from servers that send Access-Control-Allow-Origin headers. If the server doesn't, the request may still reach it but the response is blocked, tools like curl aren't subject to this rule."
         },
         {
           "q": "Is my API traffic routed through Benchcrate servers?",
@@ -73,7 +73,7 @@
         },
         {
           "q": "Can I send form-data?",
-          "a": "Yes — choose multipart/form-data in the Body tab to add text and file fields, or URL-encoded for key-value pairs."
+          "a": "Yes, choose multipart/form-data in the Body tab to add text and file fields, or URL-encoded for key-value pairs."
         }
       ],
       "limitations": "Subject to browser CORS and mixed-content rules; there is no proxy, so CORS-restricted endpoints cannot be read from the browser.",
@@ -91,7 +91,7 @@
       "title": "Base64 Encode & Decode + URL/Hex Tools Online | Benchcrate",
       "description": "Free Base64 encode/decode plus URL encoding, HTML entities, hex and binary conversion and a Unicode inspector. UTF-8 safe, runs locally.",
       "h1": "Base64 Encode & Decode and Encoding Tools",
-      "intro": "Base64 encoding turns binary data into printable ASCII text (used in data URIs, tokens and email), and decoding reverses it. Benchcrate's Encoding Lab also covers URL encoding, HTML entities, hex, binary and a Unicode code-point inspector — all UTF-8 safe and entirely local.",
+      "intro": "Base64 encoding turns binary data into printable ASCII text (used in data URIs, tokens and email), and decoding reverses it. Benchcrate's Encoding Lab also covers URL encoding, HTML entities, hex, binary and a Unicode code-point inspector, all UTF-8 safe and entirely local.",
       "features": [
         "Base64 encode/decode that handles Unicode beyond Latin-1 correctly",
         "URL component encoding/decoding (encodeURIComponent semantics)",
@@ -108,7 +108,7 @@
       "faq": [
         {
           "q": "Is Base64 encryption?",
-          "a": "No. Base64 is an encoding, not encryption — anyone can decode it. Never use it to protect secrets; use proper encryption or hashing for that."
+          "a": "No. Base64 is an encoding, not encryption, anyone can decode it. Never use it to protect secrets; use proper encryption or hashing for that."
         },
         {
           "q": "Why do other decoders fail on my text?",
@@ -133,7 +133,7 @@
       "id": "crypto-lab",
       "slug": "sha256-hash-generator",
       "title": "SHA-256 Hash Generator & HMAC Online | Benchcrate",
-      "description": "Generate SHA-256 and SHA-512 hashes of text or files, create and verify HMACs, UUIDs and secure random bytes with the Web Crypto API — locally.",
+      "description": "Generate SHA-256 and SHA-512 hashes of text or files, create and verify HMACs, UUIDs and secure random bytes with the Web Crypto API, locally.",
       "h1": "SHA-256 Hash Generator, HMAC & UUID Tools",
       "intro": "A SHA-256 hash is a 256-bit fingerprint of your data produced by the SHA-2 algorithm; changing one input bit changes the output completely. Benchcrate computes SHA-256/512, HMAC, UUID v4 and cryptographically secure random bytes with the browser Web Crypto API, without sending anything anywhere.",
       "features": [
@@ -141,7 +141,7 @@
         "HMAC generation and constant-time-style verification for a message and key",
         "UUID v4 generation in batches",
         "Cryptographically secure random bytes (crypto.getRandomValues) as hex or Base64",
-        "Runs via the Web Crypto API — requires a secure context (https or localhost)"
+        "Runs via the Web Crypto API, requires a secure context (https or localhost)"
       ],
       "example": {
         "label": "SHA-256 of \"abc\" (known test vector)",
@@ -151,7 +151,7 @@
       "faq": [
         {
           "q": "Is SHA-256 encryption?",
-          "a": "No. Hashing is one-way: you cannot recover the input from a digest. Use hashes to verify integrity, and password-hashing functions (bcrypt/Argon2) — not SHA-256 — for stored passwords."
+          "a": "No. Hashing is one-way: you cannot recover the input from a digest. Use hashes to verify integrity, and password-hashing functions (bcrypt/Argon2), not SHA-256, for stored passwords."
         },
         {
           "q": "What is the difference between SHA-256 and SHA-512?",
@@ -159,7 +159,7 @@
         },
         {
           "q": "Are the random bytes really secure?",
-          "a": "They come from crypto.getRandomValues, the operating system's CSPRNG exposed to browsers — suitable for tokens and keys."
+          "a": "They come from crypto.getRandomValues, the operating system's CSPRNG exposed to browsers, suitable for tokens and keys."
         }
       ],
       "limitations": "Large files are hashed in memory; extremely large files may strain browser memory limits.",
@@ -175,7 +175,7 @@
     {
       "id": "regex-studio",
       "slug": "regex-tester",
-      "title": "Regex Tester Online — Live Matches & Capture Groups | Benchcrate",
+      "title": "Regex Tester Online: Live Matches & Capture Groups | Benchcrate",
       "description": "Test regular expressions live with match highlighting, capture and named groups, flags, replacement preview, examples and plain-English explanations.",
       "h1": "Regex Tester with Live Match Highlighting",
       "intro": "A regular expression describes a pattern that text can match; a regex tester runs a pattern against sample text and shows every match, capture group and replacement instantly. Benchcrate's tester highlights matches in place and explains common pattern tokens.",
@@ -189,7 +189,7 @@
       "example": {
         "label": "Extracting names from emails",
         "input": "Pattern: ([\\w.+-]+)@([\\w-]+\\.[\\w.]+) · Text: ana@example.com",
-        "output": "Match \"ana@example.com\" — $1 = \"ana\", $2 = \"example.com\""
+        "output": "Match \"ana@example.com\": $1 = \"ana\", $2 = \"example.com\""
       },
       "faq": [
         {
@@ -202,7 +202,7 @@
         },
         {
           "q": "Are my patterns saved?",
-          "a": "Only if you choose Save pattern — stored locally in IndexedDB, never uploaded."
+          "a": "Only if you choose Save pattern, stored locally in IndexedDB, never uploaded."
         }
       ],
       "limitations": "The explainer is a heuristic for common tokens, not a full grammar tutorial; catastrophic-backtracking patterns can slow the tab.",
@@ -217,10 +217,10 @@
     {
       "id": "jwt-inspector",
       "slug": "jwt-decoder",
-      "title": "JWT Decoder Online — Header & Claims Inspector | Benchcrate",
+      "title": "JWT Decoder Online: Header & Claims Inspector | Benchcrate",
       "description": "Decode a JWT's header and payload claims in your browser, see expiry/issued-at times humanized, and understand why decoding is not verification.",
-      "h1": "JWT Decoder — Header & Claims Inspector",
-      "intro": "A JSON Web Token (JWT) is three Base64url segments — header, payload (claims), and signature — joined by dots. Decoding one reveals its JSON, but decoding proves nothing about authenticity: only signature verification with the issuer's key does. Benchcrate decodes locally and labels claims with human-readable dates.",
+      "h1": "JWT Decoder: Header & Claims Inspector",
+      "intro": "A JSON Web Token (JWT) is three Base64url segments, header, payload (claims), and signature, joined by dots. Decoding one reveals its JSON, but decoding proves nothing about authenticity: only signature verification with the issuer's key does. Benchcrate decodes locally and labels claims with human-readable dates.",
       "features": [
         "Header and payload decoding with claims table",
         "exp, iat and nbf shown as readable dates with relative times",
@@ -244,7 +244,7 @@
         },
         {
           "q": "Is it safe to paste tokens here?",
-          "a": "Decoding happens locally and nothing is sent anywhere, but treat real credentials carefully anyway — don't paste production tokens into any web page."
+          "a": "Decoding happens locally and nothing is sent anywhere, but treat real credentials carefully anyway, don't paste production tokens into any web page."
         }
       ],
       "limitations": "Decoding only: no signature verification, no key fetching (jwks), no algorithm enforcement.",
@@ -259,8 +259,8 @@
     {
       "id": "text-toolkit",
       "slug": "text-diff",
-      "title": "Text Diff & Toolkit — Compare, Sort, Dedupe Text Online | Benchcrate",
-      "description": "Compare two texts line-by-line, sort and dedupe lines, fix case and whitespace, number lines, find & replace, and count words — all local.",
+      "title": "Text Diff & Toolkit: Compare, Sort, Dedupe Text Online | Benchcrate",
+      "description": "Compare two texts line-by-line, sort and dedupe lines, fix case and whitespace, number lines, find & replace, and count words, all local.",
       "h1": "Text Diff & Text Toolkit",
       "intro": "Text tools do the small, frequent jobs around plain text: diffing two versions line by line, removing duplicate lines, sorting, normalizing case and whitespace, numbering lines, and counting words and characters. Benchcrate's toolkit does all of it locally in your browser.",
       "features": [
@@ -278,13 +278,13 @@
       "faq": [
         {
           "q": "How does the diff work?",
-          "a": "It computes a longest-common-subsequence alignment of lines and marks each line as context, added, or removed — the same model as classic diff tools."
+          "a": "It computes a longest-common-subsequence alignment of lines and marks each line as context, added, or removed, the same model as classic diff tools."
         },
         {
           "q": "Is there a size limit?",
           "a": "Diffing is capped at 2,000 lines per side to keep the page responsive; the other operations handle large lists fine."
         },
-        { "q": "Is my text uploaded?", "a": "No — every operation runs locally in your tab." }
+        { "q": "Is my text uploaded?", "a": "No, every operation runs locally in your tab." }
       ],
       "limitations": "Diffs are line-based (not character-intelligent); line-number removal assumes the standard padded format it creates.",
       "related": ["json-studio", "regex-studio", "log-analyzer"],
@@ -299,7 +299,7 @@
     {
       "id": "color-lab",
       "slug": "color-converter",
-      "title": "Color Converter — HEX, RGB, HSL & WCAG Contrast | Benchcrate",
+      "title": "Color Converter: HEX, RGB, HSL & WCAG Contrast | Benchcrate",
       "description": "Convert colors between HEX, RGB, HSL and HSV, build palettes, check WCAG contrast ratios, and generate CSS gradients. Free and local.",
       "h1": "Color Converter, Palette & Contrast Checker",
       "intro": "Color formats describe the same color differently: HEX is compact for code, RGB matches screens, HSL/HSV are easier to adjust by eye. Benchcrate converts between HEX, RGB, HSL and HSV, generates palettes from a base color, ratios for WCAG, and CSS gradients.",
@@ -322,11 +322,11 @@
         },
         {
           "q": "What are tints and shades?",
-          "a": "Tints mix a color with white (lighter), shades mix it with black (darker) — useful for building a full palette scale from one base."
+          "a": "Tints mix a color with white (lighter), shades mix it with black (darker), useful for building a full palette scale from one base."
         },
         {
           "q": "Does the picker work offline?",
-          "a": "Yes — conversions are pure math in your browser; the native color input is provided by your OS/browser."
+          "a": "Yes, conversions are pure math in your browser; the native color input is provided by your OS/browser."
         }
       ],
       "limitations": "HSV is computed and displayed but edited through HSL sliders; gradients are linear two-stop CSS only.",
@@ -369,7 +369,7 @@
         },
         {
           "q": "Can TOML output be any JSON?",
-          "a": "No — TOML needs a top-level table, so non-object JSON values are rejected with an explanation rather than silently mangled."
+          "a": "No. TOML needs a top-level table, so non-object JSON values are rejected with an explanation rather than silently mangled."
         }
       ],
       "limitations": "YAML anchors resolve to plain copies; TOML dates become ISO strings in JSON; XML namespaces keep their literal prefixes.",
@@ -388,9 +388,9 @@
       "title": "Cron Expression Generator & Explainer | Benchcrate",
       "description": "Build cron expressions visually, understand them in plain English, and preview the next execution times in any timezone. Five-field cron supported.",
       "h1": "Cron Expression Generator & Explainer",
-      "intro": "A cron expression is five fields — minute, hour, day of month, month, day of week — that schedule recurring tasks. Benchcrate's builder lets you compose schedules visually, read any expression back in plain English, and preview its next run times in your chosen timezone.",
+      "intro": "A cron expression is five fields, minute, hour, day of month, month, day of week, that schedule recurring tasks. Benchcrate's builder lets you compose schedules visually, read any expression back in plain English, and preview its next run times in your chosen timezone.",
       "features": [
-        "Visual editor per field: every, step (*/n), list, or range — two-way synced with the raw expression",
+        "Visual editor per field: every, step (*/n), list, or range, two-way synced with the raw expression",
         "Plain-English descriptions of the whole expression and of each field",
         "Next five execution times computed in a selectable IANA timezone (DST-aware)",
         "Presets (hourly, daily, weekdays, weekly, monthly…) and @daily-style aliases",
@@ -430,7 +430,7 @@
       "title": "CSV to JSON Converter & Viewer Online | Benchcrate",
       "description": "Parse CSV in your browser with delimiter detection, view/sort/filter it as a table, edit columns, and convert CSV↔JSON with export.",
       "h1": "CSV to JSON Converter & Viewer",
-      "intro": "CSV (comma-separated values) is the spreadsheet format humans and scripts both speak. Benchcrate parses it properly — quoted delimiters, escaped quotes, embedded newlines — shows it as a sortable, filterable table you can edit, and converts CSV to JSON and back.",
+      "intro": "CSV (comma-separated values) is the spreadsheet format humans and scripts both speak. Benchcrate parses it properly, quoted delimiters, escaped quotes, embedded newlines, shows it as a sortable, filterable table you can edit, and converts CSV to JSON and back.",
       "features": [
         "File picker and drag-and-drop import, or paste CSV directly",
         "Delimiter auto-detection (comma, semicolon, tab, pipe)",
@@ -454,10 +454,10 @@
         },
         {
           "q": "Does it guess column types?",
-          "a": "No — CSV is untyped text. Values stay strings in JSON unless you convert them in your own code."
+          "a": "No. CSV is untyped text. Values stay strings in JSON unless you convert them in your own code."
         }
       ],
-      "limitations": "Short rows are padded and long rows truncated to the header width; there is no spreadsheet formula support — this is a data viewer/converter, not Excel.",
+      "limitations": "Short rows are padded and long rows truncated to the header width; there is no spreadsheet formula support, this is a data viewer/converter, not Excel.",
       "related": ["json-studio", "mock-data", "data-studio"],
       "keywords": [
         "csv to json converter",
@@ -470,9 +470,9 @@
       "id": "code-converter",
       "slug": "json-to-typescript",
       "title": "JSON to TypeScript, Java, Go & Python Converter | Benchcrate",
-      "description": "Paste JSON and instantly generate TypeScript interfaces, Java classes, Go structs or Python dataclasses — free, local, with nested types inferred.",
+      "description": "Paste JSON and instantly generate TypeScript interfaces, Java classes, Go structs or Python dataclasses, free, local, with nested types inferred.",
       "h1": "JSON to TypeScript / Java / Go / Python Converter",
-      "intro": "When an API returns sample JSON, you often need matching types in your language. Benchcrate infers a schema from your JSON — merging array element shapes, marking missing fields optional, and nulls nullable — and emits idiomatic TypeScript interfaces, Java POJOs, Go structs, or Python dataclasses.",
+      "intro": "When an API returns sample JSON, you often need matching types in your language. Benchcrate infers a schema from your JSON, merging array element shapes, marking missing fields optional, and nulls nullable, and emits idiomatic TypeScript interfaces, Java POJOs, Go structs, or Python dataclasses.",
       "features": [
         "TypeScript interfaces (and type aliases) with optional (?) and | null unions",
         "Java classes with fields, getters/setters and nested static classes; List<T> for arrays",
@@ -492,7 +492,7 @@
         },
         {
           "q": "Are dates detected?",
-          "a": "ISO-8601 date-time strings become time.Time in Go and OffsetDateTime in Java; TypeScript and Python keep them as string — annotate further in your codebase as needed."
+          "a": "ISO-8601 date-time strings become time.Time in Go and OffsetDateTime in Java; TypeScript and Python keep them as string, annotate further in your codebase as needed."
         },
         {
           "q": "Is generation perfect?",
@@ -512,9 +512,9 @@
       "id": "sql-studio",
       "slug": "sql-formatter",
       "title": "SQL Formatter & Beautifier Online | Benchcrate",
-      "description": "Format and beautify SQL for PostgreSQL, MySQL, SQLite and SQL Server, minify queries, and get basic syntax checks — right in your browser.",
+      "description": "Format and beautify SQL for PostgreSQL, MySQL, SQLite and SQL Server, minify queries, and get basic syntax checks, right in your browser.",
       "h1": "SQL Formatter & Beautifier",
-      "intro": "An SQL formatter rewrites a query with consistent indentation, line breaks and keyword casing so it can be read and reviewed quickly. Benchcrate formats for PostgreSQL, MySQL, SQLite and SQL Server dialects, highlights syntax, minifies, and flags basic structural problems — it never executes SQL.",
+      "intro": "An SQL formatter rewrites a query with consistent indentation, line breaks and keyword casing so it can be read and reviewed quickly. Benchcrate formats for PostgreSQL, MySQL, SQLite and SQL Server dialects, highlights syntax, minifies, and flags basic structural problems, it never executes SQL.",
       "features": [
         "Dialect-aware formatting: PostgreSQL, MySQL, SQLite, SQL Server (T-SQL), standard SQL",
         "Configurable indentation (2/4/tab), keyword case (upper/lower/preserve), blank lines between queries",
@@ -538,7 +538,7 @@
         },
         {
           "q": "Can it catch every syntax error?",
-          "a": "No — validation here is structural (parentheses, unterminated literals/comments). Semantic errors like unknown tables can only be caught by a real database."
+          "a": "No, validation here is structural (parentheses, unterminated literals/comments). Semantic errors like unknown tables can only be caught by a real database."
         }
       ],
       "limitations": "Formatting follows sql-formatter's dialect rules; stored procedures and exotic vendor syntax may be reformatted conservatively.",
@@ -553,13 +553,13 @@
     {
       "id": "time-studio",
       "slug": "unix-timestamp-converter",
-      "title": "Unix Timestamp Converter — Epoch to Date & Timezone | Benchcrate",
+      "title": "Unix Timestamp Converter: Epoch to Date & Timezone | Benchcrate",
       "description": "Convert Unix timestamps (seconds or milliseconds) to dates in any IANA timezone, and back. Includes date arithmetic, durations and a live clock.",
       "h1": "Unix Timestamp Converter",
-      "intro": "A Unix timestamp is the number of seconds (or milliseconds) since 1970-01-01T00:00:00Z — the epoch. Benchcrate converts timestamps to readable dates in any IANA timezone and back, explains seconds-vs-milliseconds, and adds date arithmetic and duration calculations.",
+      "intro": "A Unix timestamp is the number of seconds (or milliseconds) since 1970-01-01T00:00:00Z, the epoch. Benchcrate converts timestamps to readable dates in any IANA timezone and back, explains seconds-vs-milliseconds, and adds date arithmetic and duration calculations.",
       "features": [
         "Seconds and milliseconds auto-detected, with the detected unit shown",
-        "Any IANA timezone via the Intl APIs — DST-correct in both directions",
+        "Any IANA timezone via the Intl APIs. DST-correct in both directions",
         "ISO 8601 output with the zone's UTC offset, plus UTC and RFC 2822 forms",
         "Date arithmetic (calendar-aware for days/weeks/months/years) and duration breakdowns",
         "Live current timestamp in seconds and milliseconds, refreshed every second"
@@ -571,12 +571,12 @@
       },
       "faq": [
         {
-          "q": "Seconds or milliseconds — how can I tell?",
+          "q": "Seconds or milliseconds, how can I tell?",
           "a": "Seconds since 1970 are currently 10 digits; milliseconds are 13. Benchcrate auto-detects by magnitude (>= 1e12 treated as milliseconds) and always shows what it detected."
         },
         {
           "q": "Why is my local converted time off by an hour?",
-          "a": "Usually a timezone or DST difference between you and the source system. Pick the intended IANA zone here — conversions respect DST transitions for that zone."
+          "a": "Usually a timezone or DST difference between you and the source system. Pick the intended IANA zone here, conversions respect DST transitions for that zone."
         },
         {
           "q": "What happens at DST gaps and overlaps?",
@@ -596,10 +596,10 @@
     {
       "id": "curl-converter",
       "slug": "curl-to-fetch",
-      "title": "cURL to Fetch Converter — Axios, Python & Java | Benchcrate",
-      "description": "Paste a curl command and get equivalent Fetch, Axios, Python Requests or Java HttpClient code. Parsed and generated locally — nothing is executed.",
+      "title": "cURL to Fetch Converter: Axios, Python & Java | Benchcrate",
+      "description": "Paste a curl command and get equivalent Fetch, Axios, Python Requests or Java HttpClient code. Parsed and generated locally, nothing is executed.",
       "h1": "cURL to Fetch, Axios, Python & Java Converter",
-      "intro": "Documentation is full of cURL examples, but your app probably needs fetch(), Axios, Python requests, or Java's HttpClient. Benchcrate parses a curl command into an editable request (method, URL, query, headers, body or form fields) and regenerates it in your target language — without ever executing the command.",
+      "intro": "Documentation is full of cURL examples, but your app probably needs fetch(), Axios, Python requests, or Java's HttpClient. Benchcrate parses a curl command into an editable request (method, URL, query, headers, body or form fields) and regenerates it in your target language, without ever executing the command.",
       "features": [
         "Shell-safe tokenization: quotes, escapes and backslash line continuations",
         "Headers, query params, JSON/raw bodies, -F form fields and -u basic auth are preserved",
@@ -623,7 +623,7 @@
         },
         {
           "q": "Why are some flags warned about?",
-          "a": "Flags like --cert, --proxy or -o have no equivalent in the generated snippets, or would be unsafe to translate blindly — they're listed as warnings so nothing is silently lost."
+          "a": "Flags like --cert, --proxy or -o have no equivalent in the generated snippets, or would be unsafe to translate blindly, they're listed as warnings so nothing is silently lost."
         }
       ],
       "limitations": "Multipart bodies in Java output are a marked scaffold; shell expansions ($VARS, globs, command substitution) are treated as literal text.",
@@ -641,7 +641,7 @@
       "title": "Gitignore Generator & Git Helpers Online | Benchcrate",
       "description": "Generate .gitignore files for Node, Python, Java, Go, Rust and more, build Conventional Commits, branch names, compare semver, and browse Git commands.",
       "h1": "Gitignore Generator & Git Helpers",
-      "intro": "A .gitignore file tells Git which files to never commit — and the wrong entries leak build artifacts or secrets. Benchcrate generates .gitignore content for common stacks, builds Conventional Commit messages and branch names, compares semantic versions, and explains everyday Git commands. It only generates text; it never runs Git.",
+      "intro": "A .gitignore file tells Git which files to never commit, and the wrong entries leak build artifacts or secrets. Benchcrate generates .gitignore content for common stacks, builds Conventional Commit messages and branch names, compares semantic versions, and explains everyday Git commands. It only generates text; it never runs Git.",
       "features": [
         ".gitignore generator combining templates for Node, Python, Java, Go, Rust, React/Vite, Next.js, Docker and editors/OS",
         "Conventional Commit builder: type, scope, breaking-change flag, subject and body with live preview",
@@ -665,7 +665,7 @@
         },
         {
           "q": "What format should commit messages use?",
-          "a": "Conventional Commits: type(optional-scope): subject — e.g. feat(parser): support TOML dates. Add ! after the type/scope for breaking changes."
+          "a": "Conventional Commits: type(optional-scope): subject, e.g. feat(parser): support TOML dates. Add ! after the type/scope for breaking changes."
         }
       ],
       "limitations": "Templates are curated starter sets, not the exhaustive GitHub template library; semver comparison follows semver.org 2.0.0 rules.",
@@ -680,10 +680,10 @@
     {
       "id": "log-analyzer",
       "slug": "log-analyzer",
-      "title": "Log Analyzer Online — Parse, Filter & Search Logs | Benchcrate",
+      "title": "Log Analyzer Online: Parse, Filter & Search Logs | Benchcrate",
       "description": "Analyze logs locally in your browser: detect levels and timestamps (Spring Boot, Node, JSON, syslog), filter by severity/search/time, and export results.",
-      "h1": "Log Analyzer — Local Log Parser & Viewer",
-      "intro": "Log files are where incidents hide, but they're also full of secrets — they rarely belong in an online tool that uploads them. Benchcrate parses logs entirely in your browser: it detects common timestamp and level formats, highlights severities, filters by level/search/time, counts occurrences, and surfaces repeated messages.",
+      "h1": "Log Analyzer: Local Log Parser & Viewer",
+      "intro": "Log files are where incidents hide, but they're also full of secrets, they rarely belong in an online tool that uploads them. Benchcrate parses logs entirely in your browser: it detects common timestamp and level formats, highlights severities, filters by level/search/time, counts occurrences, and surfaces repeated messages.",
       "features": [
         "Heuristic detection for Spring Boot/Java, Node, generic ISO, syslog and JSON structured logs",
         "Severity highlighting for ERROR, WARN, INFO, DEBUG and TRACE",
@@ -723,15 +723,15 @@
     {
       "id": "mock-data",
       "slug": "mock-data-generator",
-      "title": "Mock Data Generator — Fake JSON & CSV Data Online | Benchcrate",
-      "description": "Generate deterministic synthetic JSON or CSV datasets with a seed: names, emails, UUIDs, addresses and more — from field definitions or a JSON Schema.",
+      "title": "Mock Data Generator: Fake JSON & CSV Data Online | Benchcrate",
+      "description": "Generate deterministic synthetic JSON or CSV datasets with a seed: names, emails, UUIDs, addresses and more, from field definitions or a JSON Schema.",
       "h1": "Mock Data Generator (JSON & CSV)",
-      "intro": "Mock data fills test databases, screenshots and load tests without touching real personal information. Benchcrate generates synthetic records from field definitions or a JSON Schema — names, emails, phones, addresses, UUIDs, timestamps and nested structures — deterministically from a seed you control.",
+      "intro": "Mock data fills test databases, screenshots and load tests without touching real personal information. Benchcrate generates synthetic records from field definitions or a JSON Schema, names, emails, phones, addresses, UUIDs, timestamps and nested structures, deterministically from a seed you control.",
       "features": [
         "Field builder with 18 generators: person, contact, address, UUID, dates, numbers, enum, nested object/array and more",
         "JSON Schema mode: object/array/string/integer/number/boolean with formats, bounds, required fields and enums",
         "Presets for User, Product, Order and Transaction datasets",
-        "Deterministic output per seed — same seed and config reproduce the same dataset",
+        "Deterministic output per seed, same seed and config reproduce the same dataset",
         "JSON or CSV output (1–1000 records), copy or download"
       ],
       "example": {
@@ -746,7 +746,7 @@
         },
         {
           "q": "What does the seed do?",
-          "a": "It initializes the PRNG. The same seed with the same field/schema configuration always produces the same dataset — handy for reproducible tests and bug reports."
+          "a": "It initializes the PRNG. The same seed with the same field/schema configuration always produces the same dataset, handy for reproducible tests and bug reports."
         },
         {
           "q": "How much of JSON Schema is supported?",
@@ -768,15 +768,15 @@
     {
       "id": "about",
       "path": "/about/",
-      "title": "About Benchcrate — Local-First Developer Tools",
-      "description": "Benchcrate is a free, local-first collection of developer utilities that run entirely in your browser — no accounts, no uploads, no backend.",
+      "title": "About Benchcrate: Local-First Developer Tools",
+      "description": "Benchcrate is a free, local-first collection of developer utilities that run entirely in your browser, no accounts, no uploads, no backend.",
       "h1": "About Benchcrate",
       "intro": "Benchcrate is a local-first developer workstation: eighteen focused utilities for everyday engineering work that run entirely in your browser tab.",
       "sections": [
         {
           "h2": "Why local-first?",
           "body": [
-            "Most developer utilities — formatters, converters, hashers, decoders — need nothing more than your browser. Sending payloads, tokens and logs to a server to format JSON is unnecessary risk, so Benchcrate never uploads your input. There is no Benchcrate backend, no account system, and no telemetry. The single exception is API Workbench, which sends requests only to endpoints you choose, because that is its job."
+            "Most developer utilities, formatters, converters, hashers, decoders, need nothing more than your browser. Sending payloads, tokens and logs to a server to format JSON is unnecessary risk, so Benchcrate never uploads your input. There is no Benchcrate backend, no account system, and no telemetry. The single exception is API Workbench, which sends requests only to endpoints you choose, because that is its job."
           ]
         },
         {
@@ -788,7 +788,7 @@
         {
           "h2": "Principles",
           "body": [
-            "Local before cloud. Every visible control works. No dark patterns, no fake scarcity, no keyword-stuffed content farms. Pages are readable without JavaScript and the tools themselves are the product — the text around them exists to answer questions and explain trade-offs accurately."
+            "Local before cloud. Every visible control works. No dark patterns, no fake scarcity, no keyword-stuffed content farms. Pages are readable without JavaScript and the tools themselves are the product, the text around them exists to answer questions and explain trade-offs accurately."
           ]
         }
       ],
@@ -797,7 +797,7 @@
     {
       "id": "privacy",
       "path": "/privacy/",
-      "title": "Privacy Policy — Benchcrate Local-First Tools",
+      "title": "Privacy Policy: Benchcrate Local-First Tools",
       "description": "Benchcrate privacy: processing happens locally in your browser, inputs are not uploaded, and the only stored data lives in your browser's IndexedDB and localStorage.",
       "h1": "Privacy Policy",
       "intro": "Benchcrate is designed so that your data stays on your device. This page describes exactly what that means in practice.",
@@ -805,7 +805,7 @@
         {
           "h2": "Local processing",
           "body": [
-            "Formatting, conversion, hashing, parsing and analysis all run in your browser tab. Benchcrate operates no server that receives your input, and we cannot read, sell or disclose data we never receive. When you load the site, your browser still contacts the hosting provider like any website visit (IP address, user agent, requested files in server logs) — that is infrastructure, not Benchcrate application data."
+            "Formatting, conversion, hashing, parsing and analysis all run in your browser tab. Benchcrate operates no server that receives your input, and we cannot read, sell or disclose data we never receive. When you load the site, your browser still contacts the hosting provider like any website visit (IP address, user agent, requested files in server logs), that is infrastructure, not Benchcrate application data."
           ]
         },
         {
@@ -823,7 +823,7 @@
         {
           "h2": "Clearing your data",
           "body": [
-            "Delete individual saved items from within the tools that created them (for example, clear API history or delete saved documents). To wipe everything, clear site data for this origin in your browser's site settings — that removes IndexedDB, localStorage, cache and service data for Benchcrate."
+            "Delete individual saved items from within the tools that created them (for example, clear API history or delete saved documents). To wipe everything, clear site data for this origin in your browser's site settings, that removes IndexedDB, localStorage, cache and service data for Benchcrate."
           ]
         }
       ],
@@ -835,12 +835,12 @@
       "title": "Contact Benchcrate",
       "description": "How to reach the Benchcrate project: report issues, suggest tools, or ask questions through the project repository and documentation.",
       "h1": "Contact",
-      "intro": "Benchcrate is an open, local-first project without a support desk or sales team — and this page won't pretend otherwise.",
+      "intro": "Benchcrate is an open, local-first project without a support desk or sales team, and this page won't pretend otherwise.",
       "sections": [
         {
           "h2": "Issues and feature requests",
           "body": [
-            "The fastest route is the project's issue tracker in its source repository: file bugs with the tool name, steps to reproduce or the exact input that failed, and what you expected. Feature requests are welcome in the same place — a short description of the job you'd like done helps more than a long feature list."
+            "The fastest route is the project's issue tracker in its source repository: file bugs with the tool name, steps to reproduce or the exact input that failed, and what you expected. Feature requests are welcome in the same place, a short description of the job you'd like done helps more than a long feature list."
           ]
         },
         {
@@ -861,7 +861,7 @@
     {
       "id": "docs",
       "path": "/docs/",
-      "title": "Benchcrate Documentation — All Developer Tools",
+      "title": "Benchcrate Documentation: All Developer Tools",
       "description": "Documentation index for Benchcrate's local-first tools: what each tool does, supported formats, limits, privacy notes and keyboard shortcuts.",
       "h1": "Documentation",
       "intro": "Benchcrate is eighteen small tools with one shared rule: your input is processed locally. This index points to each tool's own page, which documents its formats, edge cases and limits.",
@@ -906,10 +906,10 @@
     {
       "slug": "cron-expressions-explained",
       "path": "/guides/cron-expressions-explained/",
-      "title": "How Cron Expressions Work — Fields Explained | Benchcrate",
+      "title": "How Cron Expressions Work: Fields Explained | Benchcrate",
       "description": "Cron syntax explained: the five fields, steps, ranges and lists, the day-of-month/day-of-week OR rule, and how to preview next runs in any timezone.",
       "h1": "How Cron Expressions Work",
-      "intro": "A cron expression is five space-separated fields — minute, hour, day of month, month, day of week — that describe when a recurring job runs. Once you can read the five fields, every schedule becomes transparent.",
+      "intro": "A cron expression is five space-separated fields, minute, hour, day of month, month, day of week, that describe when a recurring job runs. Once you can read the five fields, every schedule becomes transparent.",
       "sections": [
         {
           "h2": "The five fields",
@@ -920,7 +920,7 @@
         {
           "h2": "The day-of-month / day-of-week rule",
           "body": [
-            "The one field pair with a twist: when BOTH day-of-month and day-of-week are restricted, a day matches when either condition matches — not both. So 0 0 1 * 3 runs on the 1st of every month and on every Wednesday. If you want a strict AND, restrict only one of the two fields and encode the other condition differently."
+            "The one field pair with a twist: when BOTH day-of-month and day-of-week are restricted, a day matches when either condition matches, not both. So 0 0 1 * 3 runs on the 1st of every month and on every Wednesday. If you want a strict AND, restrict only one of the two fields and encode the other condition differently."
           ]
         },
         {
@@ -932,7 +932,7 @@
         {
           "h2": "Timezones: the silent gotcha",
           "body": [
-            "Cron has no timezone field. The schedule fires in whatever timezone the executing system uses — usually UTC on servers, local time on a laptop. A 09:00 weekday job is 09:00 server-time, and across DST transitions its UTC offset shifts by an hour. Preview schedules in UTC before deploying, and use a timezone-aware preview (like the Cron Builder's) when it matters."
+            "Cron has no timezone field. The schedule fires in whatever timezone the executing system uses, usually UTC on servers, local time on a laptop. A 09:00 weekday job is 09:00 server-time, and across DST transitions its UTC offset shifts by an hour. Preview schedules in UTC before deploying, and use a timezone-aware preview (like the Cron Builder's) when it matters."
           ]
         }
       ],
@@ -949,7 +949,7 @@
       "title": "Unix Timestamp Seconds vs Milliseconds Explained | Benchcrate",
       "description": "Why Unix timestamps are sometimes 10 digits and sometimes 13, how to tell seconds from milliseconds at a glance, and how to convert safely in any timezone.",
       "h1": "Unix Timestamps: Seconds vs Milliseconds",
-      "intro": "A Unix timestamp counts elapsed time since 1970-01-01T00:00:00Z. Some systems store seconds (10 digits today), others milliseconds (13 digits) — and confusing the two is a classic bug that produces dates in 1970 or the year 50000.",
+      "intro": "A Unix timestamp counts elapsed time since 1970-01-01T00:00:00Z. Some systems store seconds (10 digits today), others milliseconds (13 digits), and confusing the two is a classic bug that produces dates in 1970 or the year 50000.",
       "sections": [
         {
           "h2": "Telling them apart",
@@ -960,13 +960,13 @@
         {
           "h2": "Why both exist",
           "body": [
-            "JavaScript's Date has millisecond resolution, Linux time_t is seconds, and databases variously store either. APIs disagree too: some return epoch seconds in JSON, others milliseconds, others ISO strings. Always check the API contract for the unit — a monthly report bucketed wrong by 1000× is a quiet, expensive bug."
+            "JavaScript's Date has millisecond resolution, Linux time_t is seconds, and databases variously store either. APIs disagree too: some return epoch seconds in JSON, others milliseconds, others ISO strings. Always check the API contract for the unit, a monthly report bucketed wrong by 1000× is a quiet, expensive bug."
           ]
         },
         {
           "h2": "Converting without timezone bugs",
           "body": [
-            "A timestamp is an instant — timezones only affect display. Converting epoch → date needs a target zone (UTC is the safe default for debugging); converting a wall-clock date → epoch needs the zone the wall time was meant in, and DST rules for that zone. The Time Studio handles both directions with the full IANA zone list, so a 09:00 in New York stays 09:00 across DST transitions."
+            "A timestamp is an instant, timezones only affect display. Converting epoch → date needs a target zone (UTC is the safe default for debugging); converting a wall-clock date → epoch needs the zone the wall time was meant in, and DST rules for that zone. The Time Studio handles both directions with the full IANA zone list, so a 09:00 in New York stays 09:00 across DST transitions."
           ]
         }
       ],
@@ -983,24 +983,24 @@
       "title": "How to Convert a cURL Command to Fetch API Code | Benchcrate",
       "description": "Turn curl examples from API docs into JavaScript Fetch, Axios, Python or Java code: what maps to what, and the traps (quotes, form data, auth) to watch for.",
       "h1": "Converting cURL Commands to Fetch API Code",
-      "intro": "API documentation loves cURL. Your frontend needs fetch(). The translation is mechanical — method, URL, headers, body — but the details (quoting, form fields, auth flags) are where hand-conversion goes wrong.",
+      "intro": "API documentation loves cURL. Your frontend needs fetch(). The translation is mechanical, method, URL, headers, body, but the details (quoting, form fields, auth flags) are where hand-conversion goes wrong.",
       "sections": [
         {
           "h2": "The basic mapping",
           "body": [
-            "The URL becomes fetch's first argument (query string included). -X sets method, each -H 'Name: value' becomes a header entry, and -d/--data becomes the body. If no method is given, curl defaults to GET without data and POST with data — fetch needs the method spelled out, so generated code always includes it. JSON bodies are re-emitted as parsed objects when possible, so escaping stays correct."
+            "The URL becomes fetch's first argument (query string included). -X sets method, each -H 'Name: value' becomes a header entry, and -d/--data becomes the body. If no method is given, curl defaults to GET without data and POST with data, fetch needs the method spelled out, so generated code always includes it. JSON bodies are re-emitted as parsed objects when possible, so escaping stays correct."
           ]
         },
         {
           "h2": "Traps: quotes, forms and auth",
           "body": [
-            "Shell quoting is the first trap: single-quoted JSON, escaped double quotes and backslash line continuations all have to survive tokenization. Form uploads (-F) map to FormData, but a filename in a curl command can't magically become your browser's File object — generated code marks those spots with a TODO. And -u user:pass becomes a Base64 Authorization header; in real code prefer tokens from a proper auth flow over embedded credentials."
+            "Shell quoting is the first trap: single-quoted JSON, escaped double quotes and backslash line continuations all have to survive tokenization. Form uploads (-F) map to FormData, but a filename in a curl command can't magically become your browser's File object, generated code marks those spots with a TODO. And -u user:pass becomes a Base64 Authorization header; in real code prefer tokens from a proper auth flow over embedded credentials."
           ]
         },
         {
           "h2": "Flags with no equivalent",
           "body": [
-            "Some curl flags describe curl itself, not the request: -o (write output to a file), -k (skip TLS verification), --cert/--key (client certificates), --resolve (custom DNS mapping). A good converter warns about these instead of silently dropping them — generated code should keep TLS verification on, for example. Benchcrate's converter runs entirely as a text parser: your command is never executed."
+            "Some curl flags describe curl itself, not the request: -o (write output to a file), -k (skip TLS verification), --cert/--key (client certificates), --resolve (custom DNS mapping). A good converter warns about these instead of silently dropping them, generated code should keep TLS verification on, for example. Benchcrate's converter runs entirely as a text parser: your command is never executed."
           ]
         }
       ],
@@ -1015,20 +1015,20 @@
       "slug": "json-vs-yaml-vs-toml",
       "path": "/guides/json-vs-yaml-vs-toml/",
       "title": "JSON vs YAML vs TOML: Differences and When to Use Each | Benchcrate",
-      "description": "JSON, YAML and TOML compared for real config work: strictness, comments, nesting, types and date handling — plus when to convert between them.",
+      "description": "JSON, YAML and TOML compared for real config work: strictness, comments, nesting, types and date handling, plus when to convert between them.",
       "h1": "JSON vs YAML vs TOML: When to Use Each",
       "intro": "JSON is the API interchange format, YAML the human-edited config default, and TOML the structured middle ground. They represent similar data with very different failure modes.",
       "sections": [
         {
           "h2": "Strictness and comments",
           "body": [
-            "JSON (RFC 8259) is strict: double quotes only, no comments, no trailing commas — strictness that makes it ideal for machines and APIs. YAML permits comments and several string styles, which humans love and parsers must work harder to validate; a single mis-indented line can change structure silently. TOML permits comments but forbids ambiguity: bare keys, quoted strings, and explicit tables keep its meaning obvious."
+            "JSON (RFC 8259) is strict: double quotes only, no comments, no trailing commas, strictness that makes it ideal for machines and APIs. YAML permits comments and several string styles, which humans love and parsers must work harder to validate; a single mis-indented line can change structure silently. TOML permits comments but forbids ambiguity: bare keys, quoted strings, and explicit tables keep its meaning obvious."
           ]
         },
         {
           "h2": "Structure and types",
           "body": [
-            "JSON has objects, arrays, strings, numbers, booleans and null. YAML adds anchors/aliases (reuse a node by reference), tags, sets and timestamp types — power that converts to JSON with some loss (anchors become copies; custom tags usually vanish). TOML has real datetime types and integers with explicit bases, but its top level must be a table and arrays of tables replace deep nesting — its famous clarity is really its refusal to nest arbitrarily."
+            "JSON has objects, arrays, strings, numbers, booleans and null. YAML adds anchors/aliases (reuse a node by reference), tags, sets and timestamp types, power that converts to JSON with some loss (anchors become copies; custom tags usually vanish). TOML has real datetime types and integers with explicit bases, but its top level must be a table and arrays of tables replace deep nesting, its famous clarity is really its refusal to nest arbitrarily."
           ]
         },
         {

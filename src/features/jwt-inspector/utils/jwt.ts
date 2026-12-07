@@ -14,7 +14,7 @@ function base64UrlDecode(segment: string): string {
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
-/** Decodes only — this never verifies the signature. */
+/** Decodes only, this never verifies the signature. */
 export function decodeJwt(token: string): DecodedJwt {
   const trimmed = token.trim().replace(/^Bearer\s+/i, "");
   const parts = trimmed.split(".");
@@ -95,14 +95,14 @@ export const SAMPLE_JWT =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE1MTYyMzkwMjJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
 
 export const CLAIM_DESCRIPTIONS: Record<string, string> = {
-  iss: "Issuer — who issued the token",
-  sub: "Subject — who/what the token is about",
-  aud: "Audience — intended recipient(s)",
+  iss: "Issuer, who issued the token",
+  sub: "Subject, who/what the token is about",
+  aud: "Audience, intended recipient(s)",
   exp: "Expiration time (NumericDate, seconds)",
   nbf: "Not valid before (NumericDate)",
   iat: "Issued at (NumericDate)",
-  jti: "JWT ID — unique identifier",
+  jti: "JWT ID, unique identifier",
   alg: "Signing algorithm (header)",
   typ: "Token type (header)",
-  kid: "Key ID (header) — hints which key signed it",
+  kid: "Key ID (header), hints which key signed it",
 };

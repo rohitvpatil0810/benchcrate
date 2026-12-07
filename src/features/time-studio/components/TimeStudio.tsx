@@ -259,11 +259,11 @@ export function TimeStudio() {
                   />
                   <KeyValue
                     label="From (zone)"
-                    value={fromTs !== undefined ? toDateTimeLocalValue(fromTs, zone) : "—"}
+                    value={fromTs !== undefined ? toDateTimeLocalValue(fromTs, zone) : "-"}
                   />
                   <KeyValue
                     label="To (zone)"
-                    value={toTs !== undefined ? toDateTimeLocalValue(toTs, zone) : "—"}
+                    value={toTs !== undefined ? toDateTimeLocalValue(toTs, zone) : "-"}
                   />
                 </div>
               ) : (

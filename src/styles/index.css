@@ -62,7 +62,7 @@ body {
   outline: 2px solid #2563eb;
   outline-offset: 1px;
 }
-/* Command-palette search sits inside its own bordered header — no extra
+/* Command-palette search sits inside its own bordered header, no extra
    focus ring around the input itself. */
 .palette-search:focus-visible {
   outline: none;

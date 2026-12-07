@@ -106,7 +106,7 @@ export const MODULES: ModuleMeta[] = [
   {
     id: "jwt-inspector",
     title: "JWT Inspector",
-    description: "Decode header and claims; check expiry — not signature verification.",
+    description: "Decode header and claims; check expiry, not signature verification.",
     icon: ShieldCheck,
     keywords: "jwt token decode claims expiry",
   },
@@ -239,5 +239,5 @@ export const ModuleView = memo(function ModuleView({ id }: { id: ModuleMeta["id"
       <C />
     );
   const m = MODULES.find((x) => x.id === id)!;
-  return <EmptyState title={`${m.title} — coming in its unit`} hint={m.description} />;
+  return <EmptyState title={`${m.title}, coming in its unit`} hint={m.description} />;
 });

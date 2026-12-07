@@ -144,7 +144,7 @@ export function CodeConverter() {
         <code className="font-mono">interface{"{}"}</code> / <code className="font-mono">Any</code>
         ). ISO date-time strings become <code className="font-mono">time.Time</code>/
         <code className="font-mono">OffsetDateTime</code> in Go/Java, plain strings elsewhere.
-        Generation is a starting point — review names and nullability before production use.
+        Generation is a starting point, review names and nullability before production use.
       </p>
     </div>
   );

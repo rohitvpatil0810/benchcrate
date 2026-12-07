@@ -290,7 +290,7 @@ export function CronBuilder() {
             <p className="text-xs leading-relaxed text-zinc-500">
               If both day-of-month and day-of-week are restricted, a day matches when{" "}
               <em>either</em> matches (classic cron rule). Times are calculated in the selected
-              timezone; servers usually run UTC — check yours before deploying.
+              timezone; servers usually run UTC, check yours before deploying.
             </p>
           </div>
         </Panel>
@@ -328,7 +328,7 @@ export function CronBuilder() {
             ) : runs.length === 0 ? (
               <EmptyState
                 title="No upcoming runs"
-                hint="This schedule may never fire — check the warnings above (also searching 4 years ahead)."
+                hint="This schedule may never fire, check the warnings above (also searching 4 years ahead)."
               />
             ) : (
               <ol className="space-y-1 font-mono text-[13px]">
@@ -355,7 +355,7 @@ export function CronBuilder() {
                   >
                     <dt className="shrink-0 font-medium">{def.label}</dt>
                     <dd className="text-right font-mono text-xs text-zinc-600 dark:text-zinc-300">
-                      {parsed.parsed!.fields[i].raw} —{" "}
+                      {parsed.parsed!.fields[i].raw} -{" "}
                       {describeField(parsed.parsed!.fields[i], def.key)}
                     </dd>
                   </div>

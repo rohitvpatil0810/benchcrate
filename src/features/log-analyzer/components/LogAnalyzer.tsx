@@ -59,7 +59,7 @@ export function LogAnalyzer() {
 
   const loadFile = async (f: File) => {
     setText(await f.text());
-    toast(`Loaded ${f.name} (${f.size.toLocaleString()} bytes) — parsed locally.`);
+    toast(`Loaded ${f.name} (${f.size.toLocaleString()} bytes), parsed locally.`);
   };
 
   return (
@@ -163,7 +163,7 @@ export function LogAnalyzer() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               spellCheck={false}
-              placeholder="Paste logs (Spring Boot, Node, JSON lines, syslog…) — everything stays in this tab."
+              placeholder="Paste logs (Spring Boot, Node, JSON lines, syslog…), everything stays in this tab."
             />
             <p className="pt-1 text-xs text-zinc-400">
               {entries.length.toLocaleString()} lines parsed · {filtered.length.toLocaleString()}{" "}
@@ -206,7 +206,7 @@ export function LogAnalyzer() {
                     >
                       <td className="w-12 px-1 py-1 text-right text-zinc-400">{e.line}</td>
                       <td className="w-24 px-1 py-1 whitespace-nowrap text-zinc-500">
-                        {e.timestampRaw ?? "—"}
+                        {e.timestampRaw ?? "-"}
                       </td>
                       <td className="w-20 px-1 py-1">
                         <span
@@ -238,7 +238,7 @@ export function LogAnalyzer() {
 
         <Panel title="Repeated messages">
           {repeated.length === 0 ? (
-            <p className="text-sm text-zinc-500">Nothing parsed yet — paste logs above.</p>
+            <p className="text-sm text-zinc-500">Nothing parsed yet, paste logs above.</p>
           ) : (
             <ul className="space-y-1">
               {repeated.map((r) => (
@@ -263,7 +263,7 @@ export function LogAnalyzer() {
           <p className="pt-3 text-xs leading-relaxed text-zinc-500">
             Detection is heuristic: Spring/Node ISO lines, bracketed levels, syslog, and JSON logs
             are recognized; anything else is kept as UNKNOWN rather than dropped. Lowest severity
-            shown: {LEVEL_ORDER[minLevel] >= 0 ? minLevel : "—"}.
+            shown: {LEVEL_ORDER[minLevel] >= 0 ? minLevel : "-"}.
           </p>
           <div className="pt-2">
             <Button variant="ghost" className="h-7 text-xs" onClick={() => setText(SAMPLE_LOGS)}>

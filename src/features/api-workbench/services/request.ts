@@ -27,7 +27,7 @@ export async function sendRequest(
     };
   if (!/^https?:\/\//i.test(url))
     return {
-      error: `URL must start with http:// or https:// — got “${url.slice(0, 40)}”.`,
+      error: `URL must start with http:// or https://, got “${url.slice(0, 40)}”.`,
       requestUrl: url,
     };
 
