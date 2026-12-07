@@ -1,5 +1,7 @@
 # Benchcrate
 
+**Live:** [benchcrate.rohitpatil.net](https://benchcrate.rohitpatil.net)
+
 A premium, **local-first** developer utilities platform that runs entirely in the browser. No backend, no accounts, no cloud processing, the only network traffic is HTTP requests you explicitly send from API Workbench.
 
 ## Modules
