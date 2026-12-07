@@ -191,7 +191,7 @@ function Shell() {
           <div
             role="tablist"
             aria-label="Open tools"
-            className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+            className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
           >
             {tabs.map((id) => {
               const m = metaOf(id);
