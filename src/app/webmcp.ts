@@ -8,9 +8,10 @@
 import { registerWebMcpTools, type WebMcpToolDefinition } from "@/lib/webmcp";
 import { cronPreviewTool } from "@/features/cron-builder/utils/webmcp";
 import { formatJsonTool } from "@/features/json-studio/utils/webmcp";
+import { base64DecodeTool, base64EncodeTool } from "@/features/encoding-lab/utils/webmcp";
 
 export function allWebMcpTools(): WebMcpToolDefinition[] {
-  return [cronPreviewTool(), formatJsonTool()];
+  return [cronPreviewTool(), formatJsonTool(), base64EncodeTool(), base64DecodeTool()];
 }
 
 export function registerAllWebMcpTools(doc: Document = document): boolean {
