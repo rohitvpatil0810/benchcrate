@@ -12,12 +12,14 @@ describe("custom Select", () => {
         <option value="UTC">UTC</option>
       </Select>,
     );
-    const trigger = screen.getByLabelText("Timezone");
+    // The accessible name carries the current selection, not just the field name.
+    const trigger = screen.getByLabelText("Timezone: Local (Asia/Kolkata)");
     expect(trigger.textContent).toContain("Local (Asia/Kolkata)");
 
     fireEvent.click(trigger);
     fireEvent.click(screen.getByText("UTC"));
     expect(onChange).toHaveBeenCalled();
     expect(trigger.textContent).toContain("UTC");
+    expect(screen.getByLabelText("Timezone: UTC")).toBe(trigger);
   });
 });

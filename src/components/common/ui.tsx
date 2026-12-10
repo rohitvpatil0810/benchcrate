@@ -207,6 +207,13 @@ export function Select({
 
   const isMono = className?.includes("font-mono");
 
+  // A button's aria-label replaces its text content as the accessible name,
+  // and the content is where the selected option is shown. Fold the current
+  // value into the label ("Timezone: UTC") so assistive tech announces the
+  // selection on the closed picker, not just the field name.
+  const triggerLabel =
+    ariaLabel && !ariaLabelledBy && selected ? `${ariaLabel}: ${selected.label}` : ariaLabel;
+
   return (
     <span ref={rootRef} className={cx("relative inline-block align-top", className ?? "w-full")}>
       <button
@@ -214,7 +221,7 @@ export function Select({
         type="button"
         id={id ?? triggerId}
         disabled={disabled}
-        aria-label={ariaLabel}
+        aria-label={triggerLabel}
         aria-labelledby={ariaLabelledBy}
         aria-haspopup="listbox"
         aria-expanded={open}
